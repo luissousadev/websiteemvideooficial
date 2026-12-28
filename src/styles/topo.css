@@ -1,0 +1,107 @@
+#top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: linear-gradient(#141414f2 60%, #14141400);
+}
+#top .w {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 24px;
+}
+#top .logo {
+  padding: 0;
+}
+#top .logo img {
+  height: 52px;
+  width: auto;
+}
+#nav {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+#nav a {
+  /* propriedades separadas: com "font:", o minificador perde a largura da letra */
+  font-family: "Saira Variable", Poppins, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  font-stretch: expanded;
+  text-decoration: none;
+  padding: 11px 15px;
+  border-radius: 30px;
+}
+#nav a svg {
+  display: none;
+}
+#nav a:hover {
+  color: #8fdcec;
+}
+#nav a[aria-current="page"] {
+  color: #5cc9e0;
+}
+#nav .ct {
+  border: 1.5px solid var(--a);
+  padding-inline: 26px;
+  margin-left: 8px;
+}
+#mb {
+  display: none;
+  width: 48px;
+  padding: 0;
+}
+#mb svg {
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 860px) {
+  #mb {
+    display: inline-flex;
+  }
+  #nav {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: min(290px, 78vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 70px 18px 24px;
+    background: linear-gradient(#3a3a3a, #202020);
+    box-shadow: -8px 12px 40px #000a;
+  }
+  #nav.aberto {
+    display: flex;
+  }
+  #nav a {
+    border-radius: 6px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 16px;
+  }
+  #nav a svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  #nav a[aria-current="page"] {
+    background: var(--a);
+    color: #fff;
+  }
+  #nav .ct {
+    border: 0;
+    margin: 0;
+    padding-inline: 16px;
+  }
+  #mb {
+    z-index: 2;
+  }
+  body.menu main,
+  body.menu footer {
+    filter: blur(5px);
+  }
+}

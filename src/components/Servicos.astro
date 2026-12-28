@@ -1,0 +1,37 @@
+---
+import { servicos } from "../content/site";
+import "../styles/servicos.css";
+import Faixa from "./Faixa.astro";
+import Icone from "./Icone.astro";
+---
+
+<section id="servicos" class="w" aria-label="Serviços">
+  <div class="cards sl" id="cards">
+    {
+      servicos.map((s, i) => (
+        <article class="card">
+          <header>
+            <em>{s.area}</em>
+            <h3>{s.titulo}</h3>
+          </header>
+          <ul>
+            {s.itens.map((x) => (
+              <li>
+                <Icone nome="circle-check" />
+                {x}
+              </li>
+            ))}
+          </ul>
+          <button class="pri" data-servico={i}>
+            entrar em contato
+          </button>
+        </article>
+      ))
+    }
+  </div>
+  <div class="ars">
+    <button class="ar" data-mover="-1" aria-label="Serviço anterior"><Icone nome="chevron-left" /></button>
+    <button class="ar" data-mover="1" aria-label="Próximo serviço"><Icone nome="chevron-right" /></button>
+  </div>
+  <Faixa />
+</section>

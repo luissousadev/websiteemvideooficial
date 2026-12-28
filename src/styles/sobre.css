@@ -1,0 +1,27 @@
+.bio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 40px 0 30px;
+}
+.bio p + p {
+  margin-top: 20px;
+}
+.bio h1 {
+  margin-bottom: 18px;
+}
+.bio img {
+  justify-self: center;
+  max-width: 520px;
+  width: 100%;
+  mix-blend-mode: lighten;
+  -webkit-mask: linear-gradient(#0000, #000 3%, #000 80%, #0000);
+  mask: linear-gradient(#0000, #000 3%, #000 80%, #0000);
+}
+@media (max-width: 760px) {
+  .bio {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+}

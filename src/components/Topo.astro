@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import simbolo from "../assets/simbolo.png";
+import { menu, site } from "../content/site";
+import "../styles/topo.css";
+import Icone from "./Icone.astro";
+
+const pagina = Astro.url.pathname.replace(/\.html$|\/$/g, "") || "/";
+---
+
+<header id="top">
+  <div class="w">
+    <a class="btn logo" href="/" aria-label={`${site.nome}, início`}>
+      <Image src={simbolo} alt="" width={112} loading="eager" />
+    </a>
+    <button id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><Icone nome="menu" /></button>
+    <nav id="nav" aria-label="Principal">
+      {
+        menu.map((m) => (
+          <a href={m.link} class:list={{ ct: m.link === "/contatos" }} aria-current={m.link === pagina ? "page" : undefined}>
+            <Icone nome={m.icone} />
+            {m.nome}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import busto from "../assets/busto.png";
+import icone from "../assets/luis-icone.jpg";
+import "../styles/chat.css";
+import Icone from "./Icone.astro";
+---
+
+<button id="fab" aria-label="Conversar com o Luis, assistente de IA">
+  <img src={icone.src} width="72" height="72" alt="" />
+  <span class="on"></span>
+  <span class="ty" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<section id="chat" role="dialog" aria-label="Conversa com o Luis" hidden>
+  <header id="ch">
+    <span><img src={icone.src} width="46" height="46" alt="" /><i class="on"></i></span>
+    <div>
+      <h2>Luis</h2>
+      <p id="stat">Assistente de IA</p>
+    </div>
+    <button id="re">Recomeçar</button>
+    <button id="cx">Fechar</button>
+  </header>
+  <div id="log" role="log" aria-live="polite" tabindex="0">
+    <div class="hi">
+      <Image src={busto} alt="" />
+      <p>Respondo sobre serviços, experiência e projetos.</p>
+    </div>
+  </div>
+  <div id="chips"></div>
+  <form id="say">
+    <input id="q" autocomplete="off" maxlength="300" placeholder="Escreva sua pergunta" aria-label="Escreva sua pergunta" />
+    <button id="send" aria-label="Enviar"><Icone nome="paper-plane" /></button>
+  </form>
+  <p id="sim">Respostas automáticas. Para detalhes, fale com o Luis.</p>
+</section>

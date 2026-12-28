@@ -1,0 +1,69 @@
+---
+import { Image } from "astro:assets";
+import busto from "../assets/busto.png";
+import retratos from "../assets/retratos.jpg";
+import sentado from "../assets/sentado.jpg";
+import unisales from "../assets/unisales.jpg";
+import { contatos, falasDoVideo, inicio, linkWhatsapp, projetos, servicos, site, sobre, visiveis } from "../content/site";
+import "../styles/dialogos.css";
+---
+
+<!-- Uma cena por grupo de frases de falasDoVideo, na mesma ordem -->
+<template data-cena><div class="gl"></div><Image src={retratos} alt="" loading="eager" /></template>
+<template data-cena><Image src={sentado} alt="" loading="eager" /></template>
+<template data-cena>
+  <div class="gl"></div>
+  <div class="tri dis">{servicos.map((s) => <b>{s.titulo}</b>)}</div>
+</template>
+<template data-cena><Image src={unisales} alt="" loading="eager" /></template>
+<template data-cena><div class="gl"></div><Image src={busto} alt="" loading="eager" /></template>
+
+<dialog id="film" aria-label="Site em vídeo">
+  <div id="fs"></div>
+  <button id="fx">Fechar</button>
+  <div id="fb">
+    <div id="fy" class="dis"></div>
+    <div id="fe2" class="row" hidden>
+      <button class="pri" id="fq">vamos conversar</button>
+      <button class="lin" data-filme>assistir de novo</button>
+    </div>
+    <div id="fc">
+      <button id="fp" aria-label="Reproduzir"></button>
+      <div id="sg">
+        {falasDoVideo.map((_, i) => <button data-c={i} aria-label={`Ir para a cena ${i + 1}`}><i><b /></i></button>)}
+      </div>
+      <span id="tm"></span>
+      <button class="t2" id="fv" aria-pressed="false" hidden>Ligar narração</button>
+      <button class="t2" data-texto>Ler em texto</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="texto" aria-label="Versão em texto">
+  <article>
+    <div class="row">
+      <button id="tx">Voltar ao site</button>
+      <button data-filme>Assistir em vídeo</button>
+    </div>
+    <h2 class="tt">{site.nome}</h2>
+    <p>{inicio.texto}</p>
+    <h2>Sobre</h2>
+    {sobre.map((p) => <p>{p}</p>)}
+    <h2>Serviços</h2>
+    {servicos.map((s) => (
+      <>
+        <p><b>{s.titulo}</b></p>
+        <ul>{s.itens.map((x) => <li>{x}</li>)}</ul>
+      </>
+    ))}
+    <h2>Projetos</h2>
+    {visiveis(projetos).map((p) => <p><b>{p.nome}</b>, {p.tipo.toLowerCase()}. {p.texto}</p>)}
+    <h2>Contato</h2>
+    <p>
+      <a href={linkWhatsapp()}>WhatsApp {contatos.whatsappTexto}</a>, <a href={contatos.instagram}>Instagram {contatos.instagramTexto}</a>
+      e <a href={contatos.linkedin}>LinkedIn</a>.
+    </p>
+  </article>
+</dialog>
+
+<div id="tst" role="status" hidden></div>

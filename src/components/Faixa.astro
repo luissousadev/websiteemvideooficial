@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import busto from "../assets/busto.png";
+import "../styles/faixa.css";
+import Icone from "./Icone.astro";
+---
+
+<div class="faixa">
+  <h2>Conheça minhas redes sociais!</h2>
+  <a class="btn" href="/contatos"><Icone nome="square-instagram" />é só clicar!</a>
+  <Image src={busto} alt="Luis Sousa de terno, em preto e branco" />
+</div>

@@ -1,0 +1,50 @@
+#contatos {
+  display: grid;
+  justify-items: center;
+  padding: 50px 0 100px;
+  background: radial-gradient(circle at 50% 110px, #0a4c5a 0, #0000 230px);
+}
+#contatos img {
+  height: 78px;
+  width: auto;
+}
+#contatos .btn {
+  margin: 22px 0 36px;
+  background: #0004;
+}
+.lk {
+  width: min(430px, 100%);
+  display: grid;
+  gap: 18px;
+}
+.lk > * {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  padding: 12px 20px;
+  border: 1px solid #777;
+  border-right-color: #0000;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #1b1b1b 62px, #4a4a4a 63px, #151515 70%);
+  text-align: left;
+  color: #fff;
+  font: 500 17px Poppins;
+}
+.lk > *:hover {
+  border-color: #22a3bd;
+}
+.lk small {
+  display: block;
+  font-size: 13px;
+  color: #c3c9cb;
+  line-height: 1.2;
+}
+.lk span {
+  flex: 1;
+  padding-left: 10px;
+}
+.lk svg:last-child {
+  width: 13px;
+}

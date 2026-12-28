@@ -1,0 +1,136 @@
+#tempo {
+  padding: 60px 0 110px;
+}
+#tempo .cab p {
+  max-width: 32em;
+  margin-inline: auto;
+}
+#tempo .row {
+  justify-content: center;
+  margin-top: 24px;
+}
+#tempo .row button {
+  border: 1px solid #fff9;
+  opacity: 0.6;
+}
+#tempo .row button[aria-pressed="true"] {
+  opacity: 1;
+}
+#fe[aria-pressed="true"] {
+  border-color: var(--a);
+  background: linear-gradient(90deg, #007a94, #0c4f5c 45%, #007a94);
+}
+#ft2[aria-pressed="true"] {
+  background: #333;
+}
+.lt {
+  position: relative;
+  display: grid;
+  gap: 26px;
+}
+.lt::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 130px;
+  bottom: 130px;
+  width: 2px;
+  margin-left: -1px;
+  background: #cfd6d8;
+}
+.par {
+  display: grid;
+  grid-template-columns: 1fr 70px 1fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+}
+.par .m:last-child {
+  order: 3;
+}
+.par:nth-child(even) .m:first-child {
+  order: 3;
+}
+.par:nth-child(even) .m:last-child {
+  order: 1;
+}
+.par:nth-child(odd) .m:first-child {
+  order: 1;
+}
+.par .no {
+  order: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: radial-gradient(#22a3bd 32%, #121212 38%);
+  justify-self: center;
+  z-index: 1;
+}
+.m {
+  border-radius: 7px;
+  padding: 26px 28px;
+  min-height: 220px;
+  transition:
+    filter 0.35s,
+    opacity 0.35s;
+}
+.m.e {
+  background: var(--grad);
+}
+.m.t {
+  background: #292929;
+}
+.m i {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #fff3;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+.m.t i {
+  background: #17363e;
+  color: #1fb1d2;
+}
+.m i svg {
+  width: 34px;
+  height: 34px;
+}
+.m h3 {
+  font: 500 21px Poppins;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+.m p {
+  font-size: 15.5px;
+}
+.lt.so-e .t,
+.lt.so-t .e {
+  filter: blur(5px);
+  opacity: 0.25;
+}
+@media (max-width: 760px) {
+  .lt::before {
+    left: 14px;
+    top: 60px;
+    bottom: 60px;
+  }
+  .par {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .par .no {
+    grid-row: 1/3;
+    order: 0 !important;
+  }
+  .par .m {
+    order: 1 !important;
+    min-height: 0;
+  }
+  .lt.so-e .t,
+  .lt.so-t .e {
+    display: none;
+  }
+}

@@ -1,0 +1,27 @@
+.pontos {
+  border-block: 1px solid #777;
+}
+.pontos .w {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding: 28px 0;
+}
+.pontos p {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: #0b4b57;
+  color: #1fb1d2;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 18px;
+}

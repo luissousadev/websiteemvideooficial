@@ -1,0 +1,20 @@
+---
+import { diferenciais } from "../content/site";
+import "../styles/pontos.css";
+import Icone from "./Icone.astro";
+---
+
+<section class="pontos" aria-label="Diferenciais">
+  <div class="w sl">
+    {
+      diferenciais.map((d) => (
+        <p>
+          <span class="ic">
+            <Icone nome={d.icone} />
+          </span>
+          {d.texto}
+        </p>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import { Image } from "astro:assets";
+import retratos from "../assets/retratos.jpg";
+import { inicio } from "../content/site";
+import "../styles/inicio.css";
+import Icone from "./Icone.astro";
+---
+
+<section id="home" class="w hero">
+  <div>
+    <h1>Transformando caos digital em <em>soluções com propósito</em></h1>
+    <p>{inicio.texto}</p>
+    <div class="row">
+      <button class="pri" data-conversar>vamos conversar</button>
+      <button class="pl" data-filme><Icone nome="video" />saiba mais</button>
+      <button class="tx" data-texto>ler em texto</button>
+    </div>
+  </div>
+  <Image src={retratos} alt="Três retratos de Luis Sousa, de terno e gravata, em preto e branco" loading="eager" fetchpriority="high" />
+</section>

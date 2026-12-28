@@ -1,0 +1,61 @@
+---
+import "@fontsource-variable/saira/wdth.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "../styles/base.css";
+import Chat from "../components/Chat.astro";
+import Filme from "../components/Filme.astro";
+import Rodape from "../components/Rodape.astro";
+import Topo from "../components/Topo.astro";
+import { contatos, site } from "../content/site";
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  indexar?: boolean;
+}
+const { titulo, descricao = site.descricao, indexar = true } = Astro.props;
+const tituloFinal = titulo ? `${titulo} | ${site.nome}` : site.titulo;
+const endereco = new URL(Astro.url.pathname, Astro.site);
+const pessoa = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.nome,
+  jobTitle: "Engenheiro de software",
+  url: Astro.site,
+  sameAs: [contatos.linkedin, contatos.instagram],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{tituloFinal}</title>
+    <meta name="description" content={descricao} />
+    {indexar ? <link rel="canonical" href={endereco} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={tituloFinal} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={endereco} />
+    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#141414" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(pessoa)} />
+  </head>
+  <body>
+    <Topo />
+    <main><slot /></main>
+    <Rodape />
+    <Chat />
+    <Filme />
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

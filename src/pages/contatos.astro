@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import simbolo from "../assets/simbolo.png";
+import Icone from "../components/Icone.astro";
+import { contatos, linkWhatsapp } from "../content/site";
+import Base from "../layouts/Base.astro";
+import "../styles/contatos.css";
+
+const links = [
+  { nome: "LinkedIn", icone: "linkedin", link: contatos.linkedin },
+  { nome: "WhatsApp", icone: "whatsapp", link: linkWhatsapp() },
+  { nome: "Instagram", icone: "instagram", link: contatos.instagram },
+];
+---
+
+<Base titulo="Contatos" descricao="Fale com Luis Sousa pelo WhatsApp, Instagram ou LinkedIn.">
+  <section id="contatos" class="w">
+    <h1 class="sr">Contatos</h1>
+    <Image src={simbolo} alt="" loading="eager" />
+    <a class="btn lin" href="/">voltar para home</a>
+    <div class="lk">
+      {
+        links.map((l) => (
+          <a href={l.link} target="_blank" rel="noopener">
+            <Icone nome={l.icone} />
+            <span>
+              <small>Social</small>
+              {l.nome}
+            </span>
+            <Icone nome="chevron-right" />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

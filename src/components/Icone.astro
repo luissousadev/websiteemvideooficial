@@ -1,0 +1,11 @@
+---
+// Ícones de src/icons (Font Awesome Free, licença CC BY 4.0, e os do próprio site)
+const arquivos = import.meta.glob<string>("../icons/*.svg", { query: "?raw", import: "default", eager: true });
+interface Props {
+  nome: string;
+}
+const svg = arquivos[`../icons/${Astro.props.nome}.svg`];
+if (!svg) throw new Error(`Ícone não encontrado: ${Astro.props.nome}`);
+---
+
+<Fragment set:html={svg} />

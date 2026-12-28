@@ -1,0 +1,31 @@
+---
+import { depoimentos, visiveis } from "../content/site";
+import "../styles/depoimentos.css";
+import Icone from "./Icone.astro";
+
+const lista = visiveis(depoimentos);
+---
+
+{
+  lista.length > 0 && (
+    <section id="depoimentos" class="w">
+      <h2>Veja o que os clientes dizem</h2>
+      <div class="deps sl">
+        {lista.map((d) => (
+          <div>
+            <div class="q">
+              <i>
+                <Icone nome="user" />
+              </i>
+              <span>
+                <b>{d.nome}</b>
+                <small>{d.perfil}</small>
+              </span>
+            </div>
+            <p>{d.texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

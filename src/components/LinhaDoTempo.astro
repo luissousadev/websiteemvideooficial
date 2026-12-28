@@ -1,0 +1,51 @@
+---
+import { linhaDoTempo, visiveis } from "../content/site";
+import "../styles/tempo.css";
+import Icone from "./Icone.astro";
+
+const e = visiveis(linhaDoTempo.empreendedorismo);
+const t = visiveis(linhaDoTempo.carreira);
+const linhas = Array.from({ length: Math.max(e.length, t.length) }, (_, i) => [e[i], t[i]]);
+---
+
+<section id="tempo" class="w">
+  <div class="cab">
+    <h2>Linha do <em>tempo</em></h2>
+    <p>Uma trajetória marcada pela curiosidade, espírito empreendedor e paixão em transformar tecnologia em soluções vivas.</p>
+    <div class="row">
+      <button id="fe" aria-pressed="true">empreendedorismo</button>
+      <button id="ft2" aria-pressed="true">carreira tec</button>
+    </div>
+  </div>
+  <div class="lt" id="lt">
+    {
+      linhas.map(([a, b]) => (
+        <div class="par">
+          {a ? (
+            <article class="m e">
+              <i>
+                <Icone nome="undefined" />
+              </i>
+              <h3>{a.titulo}</h3>
+              <p>{a.texto}</p>
+            </article>
+          ) : (
+            <span class="m" />
+          )}
+          <span class="no" />
+          {b ? (
+            <article class="m t">
+              <i>
+                <Icone nome="microchip" />
+              </i>
+              <h3>{b.titulo}</h3>
+              <p>{b.texto}</p>
+            </article>
+          ) : (
+            <span class="m" />
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>
