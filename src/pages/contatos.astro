@@ -7,9 +7,9 @@ import Base from "../layouts/Base.astro";
 import "../styles/contatos.css";
 
 const links = [
-  { nome: "LinkedIn", icone: "linkedin", link: contatos.linkedin },
-  { nome: "WhatsApp", icone: "whatsapp", link: linkWhatsapp() },
-  { nome: "Instagram", icone: "instagram", link: contatos.instagram },
+  { nome: "LinkedIn", icone: "linkedin", link: contatos.linkedin, detalhe: contatos.linkedinTexto },
+  { nome: "WhatsApp", icone: "whatsapp", link: linkWhatsapp(), detalhe: contatos.whatsappTexto },
+  { nome: "Instagram", icone: "instagram", link: contatos.instagram, detalhe: contatos.instagramTexto },
 ];
 ---
 
@@ -24,8 +24,8 @@ const links = [
           <a href={l.link} target="_blank" rel="noopener">
             <Icone nome={l.icone} />
             <span>
-              <small>Social</small>
               {l.nome}
+              <small>{l.detalhe}</small>
             </span>
             <Icone nome="chevron-right" />
           </a>

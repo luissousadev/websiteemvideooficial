@@ -23,6 +23,7 @@ export const contatos = {
   instagram: "https://www.instagram.com/luissousa.dev",
   instagramTexto: "@luissousa.dev",
   linkedin: "https://www.linkedin.com/in/luis-sousa-dev/",
+  linkedinTexto: "luis-sousa-dev",
 };
 export const linkWhatsapp = (mensagem = "") =>
   `https://wa.me/${contatos.whatsapp}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
