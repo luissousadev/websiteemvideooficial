@@ -1,5 +1,5 @@
 // Menu do celular, carrosséis e filtro da linha do tempo.
-import { $, calmo, todos } from "./dom";
+import { $ } from "./dom";
 
 export function iniciarPagina() {
   const nav = $("nav");
@@ -16,23 +16,6 @@ export function iniciarPagina() {
     if (alvo.closest("#nav a") || !alvo.closest("#top")) menu(false);
   });
   addEventListener("keydown", (e) => e.key === "Escape" && menu(false));
-
-  // Serviços no celular
-  for (const b of todos("[data-mover]"))
-    b.addEventListener("click", () => {
-      const c = $("cards");
-      c.scrollBy({ left: Number(b.dataset.mover) * c.clientWidth, behavior: calmo ? "auto" : "smooth" });
-    });
-
-  // Projetos
-  const casos = todos(".caso [data-caso]");
-  let atual = 0;
-  const mostrar = (i: number) => {
-    atual = (i + casos.length) % casos.length;
-    casos.forEach((c, j) => (c.hidden = j !== atual));
-  };
-  document.getElementById("ca")?.addEventListener("click", () => mostrar(atual - 1));
-  document.getElementById("cp")?.addEventListener("click", () => mostrar(atual + 1));
 
   // Linha do tempo: com os dois ligados, mostra tudo
   const linha = document.getElementById("lt");

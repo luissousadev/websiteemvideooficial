@@ -1,50 +1,51 @@
-#depoimentos {
-  background: linear-gradient(100deg, #007a94, #06262d 58%, #0a0e18);
-  border-radius: 14px;
-  padding: 44px clamp(20px, 6vw, 90px) 40px;
-  border-top: 1px solid #444;
+.aval {
+  background: #f2f2f2;
+  color: #0a0a0a;
 }
-#depoimentos h2 {
-  text-align: center;
-  font-size: clamp(28px, 3.1vw, 38px);
-  margin-bottom: 46px;
+.aval .intro {
+  max-width: 44em;
+  margin: -14px 0 34px;
+  color: #333;
 }
 .deps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
 }
-.deps b {
-  display: block;
-  line-height: 1.2;
+.deps figure {
+  margin: 0;
 }
-.deps small {
-  font-size: 14px;
-  color: #b4cdd3;
+.est {
+  font-size: 22px;
+  letter-spacing: 3px;
 }
-.deps .q {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  margin-bottom: 16px;
+.deps blockquote {
+  margin: 10px 0 16px;
+  font: 500 clamp(19px, 2vw, 23px)/1.45 Poppins;
+  letter-spacing: -0.01em;
 }
-.deps i {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #0c0c0c;
-  border: 3px solid #111;
-  color: #6fb9c8;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  flex: none;
+.deps figcaption,
+.fonte {
+  font-size: 15px;
+  color: #444;
 }
-.deps p {
-  font-size: 16px;
-  color: #e3eef0;
+.deps figcaption b {
+  color: #0a0a0a;
 }
-#depoimentos .pl {
-  display: flex;
-  margin: 34px auto 0;
+.fonte {
+  margin-top: 34px;
+}
+.fonte a {
+  color: #0a0a0a;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.aval :focus-visible {
+  outline-color: #0a0a0a;
+}
+@media (max-width: 760px) {
+  .deps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
 }

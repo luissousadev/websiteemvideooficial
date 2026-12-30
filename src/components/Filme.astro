@@ -4,7 +4,7 @@ import busto from "../assets/busto.png";
 import retratos from "../assets/retratos.jpg";
 import sentado from "../assets/sentado.jpg";
 import unisales from "../assets/unisales.jpg";
-import { contatos, falasDoVideo, inicio, linkWhatsapp, projetos, servicos, site, sobre, visiveis } from "../content/site";
+import { avaliacoes, contatos, falasDoVideo, inicio, linkWhatsapp, projetos, servicos, site, sobre, visiveis } from "../content/site";
 import "../styles/dialogos.css";
 ---
 
@@ -46,7 +46,7 @@ import "../styles/dialogos.css";
       <button data-filme>Assistir em vídeo</button>
     </div>
     <h2 class="tt">{site.nome}</h2>
-    <p>{inicio.texto}</p>
+    <p>{inicio.cargo}. {inicio.texto}</p>
     <h2>Sobre</h2>
     {sobre.map((p) => <p>{p}</p>)}
     <h2>Serviços</h2>
@@ -57,7 +57,9 @@ import "../styles/dialogos.css";
       </>
     ))}
     <h2>Projetos</h2>
-    {visiveis(projetos).map((p) => <p><b>{p.nome}</b>, {p.tipo.toLowerCase()}. {p.texto}</p>)}
+    {visiveis(projetos).map((p) => <p><b>{p.nome}</b>: {p.texto}</p>)}
+    <h2>Avaliações</h2>
+    {visiveis(avaliacoes).map((a) => <p>“{a.texto}” {a.autor}, {a.origem}, via Upwork.</p>)}
     <h2>Contato</h2>
     <p>
       <a href={linkWhatsapp()}>WhatsApp {contatos.whatsappTexto}</a>, <a href={contatos.instagram}>Instagram {contatos.instagramTexto}</a>

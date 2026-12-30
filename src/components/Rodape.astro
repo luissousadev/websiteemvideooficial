@@ -1,29 +1,13 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../assets/logo.png";
-import { contatos, linkWhatsapp, site } from "../content/site";
+import { site } from "../content/site";
 import "../styles/rodape.css";
-import Icone from "./Icone.astro";
 ---
 
 <footer>
-  <div class="w f">
-    <div>
-      <Image src={logo} alt={`${site.nome}, software engineer`} width={580} />
-      <h3>Atenção</h3>
-      <p>
-        Não importa o quanto você bate, mas o quanto aguenta apanhar. A vida é simples desde que aceitemos os desafios e
-        desequilíbrios. Porém, só o tempo amadurece e proporciona essa sabedoria de existência – e isso dói.
-      </p>
-    </div>
-    <div>
-      <h3>Contatos</h3>
-      <div class="soc">
-        <a class="btn" href={linkWhatsapp()} target="_blank" rel="noopener" aria-label="WhatsApp"><Icone nome="whatsapp" /></a>
-        <a class="btn" href={contatos.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icone nome="instagram" /></a>
-        <a class="btn" href={contatos.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icone nome="linkedin" /></a>
-      </div>
-    </div>
+  <div class="dir">
+    <span>Prefere outro formato?</span>
+    <button data-filme>Assistir em vídeo</button>
+    <button data-texto>Ler em texto</button>
+    <span class="copy">Todos os direitos reservados © {site.nome} {new Date().getFullYear()}</span>
   </div>
-  <div class="dir">Todos os direitos reservados © {site.nome} {new Date().getFullYear()}</div>
 </footer>

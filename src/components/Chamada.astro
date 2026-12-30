@@ -1,0 +1,20 @@
+---
+import { contatos, linkWhatsapp } from "../content/site";
+import "../styles/chamada.css";
+import Icone from "./Icone.astro";
+---
+
+<section class="chamada">
+  <div class="w">
+    <h2>Tem uma ideia ou um sistema para resolver?</h2>
+    <p>Me conte em poucas linhas. A conversa é direto comigo.</p>
+    <div class="row">
+      <a class="btn" href={linkWhatsapp("Oi, Luis! Vim pelo seu site e quero conversar sobre um projeto.")} target="_blank" rel="noopener">
+        <Icone nome="whatsapp" />Chamar no WhatsApp
+      </a>
+      <a href={contatos.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={contatos.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={contatos.github} target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>

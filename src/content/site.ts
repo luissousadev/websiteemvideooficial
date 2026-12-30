@@ -3,18 +3,24 @@
 // Itens com `rascunho: true` aparecem só no `npm run dev`. No site publicado eles somem,
 // então nenhum texto de exemplo vai ao ar. Preencheu? Apague a linha `rascunho`.
 import type { ImageMetadata } from "astro";
+import aurora from "../assets/projeto-aurora.jpg";
+import clinicas from "../assets/projeto-clinicas.jpg";
+import escola from "../assets/projeto-escola.jpg";
+import estoque from "../assets/projeto-estoque.jpg";
+import pagamentos from "../assets/projeto-pagamentos.jpg";
 import unisales from "../assets/unisales.jpg";
 
 interface Rascunho {
   rascunho?: boolean;
 }
-export const visiveis = <T extends Rascunho>(lista: T[]) => lista.filter((x) => import.meta.env.DEV || !x.rascunho);
+export const visiveis = <T extends Rascunho>(lista: T[]) =>
+  lista.filter((x) => import.meta.env.DEV || !x.rascunho);
 
 export const site = {
   nome: "Luis Sousa",
-  titulo: "Luis Sousa | Engenheiro de software",
+  titulo: "Luis Sousa | Software Developer",
   descricao:
-    "Engenheiro de software com mais de 22 anos em tecnologia. Consultoria, aplicativos, sistemas web, integrações e IA.",
+    "Software Developer com mais de 22 anos em tecnologia. Consultoria, aplicativos, sistemas web, integrações e IA.",
 };
 
 export const contatos = {
@@ -24,19 +30,30 @@ export const contatos = {
   instagramTexto: "@luissousa.dev",
   linkedin: "https://www.linkedin.com/in/luis-sousa-dev/",
   linkedinTexto: "luis-sousa-dev",
+  github: "https://github.com/luissousadev",
+  upwork: "https://www.upwork.com/freelancers/~01cd650e550a80cf68",
 };
 export const linkWhatsapp = (mensagem = "") =>
   `https://wa.me/${contatos.whatsapp}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
 
+/** Primeira tela: quem é e o que faz, em uma leitura rápida */
 export const inicio = {
+  cargo: "Software Developer",
   texto:
-    "Sou Luis Sousa, engenheiro de software com duas décadas de experiência em tecnologia e desenvolvimento de software. Conhecido como o Mago do Código, ajudo empreendedores a traduzir ideias em soluções sólidas, escaláveis e humanas.",
+    "Transformo ideias em aplicativos, sistemas web e soluções com inteligência artificial. Do primeiro rascunho ao produto no ar.",
+  fatos: [
+    { valor: "22+ anos", texto: "em tecnologia" },
+    { valor: "16 anos", texto: "desenvolvendo sistemas" },
+    { valor: "5 estrelas", texto: "nas 2 avaliações do Upwork" },
+  ],
+  empresas: ["TOTVS", "Capgemini", "Reachr", "Undefined Technology"],
 };
 
 export const servicos = [
   {
     area: "Empreendedorismo",
     titulo: "Estratégia & Consultoria",
+    resumo: "Ajudo quem empreende a decidir o que construir, em que ordem e com qual tecnologia.",
     itens: [
       "Consultoria em transformação digital",
       "Mentoria para empreendedores",
@@ -47,8 +64,9 @@ export const servicos = [
     ],
   },
   {
-    area: "Engenharia de Software",
+    area: "Desenvolvimento de Software",
     titulo: "Soluções digitais",
+    resumo: "Construo o produto inteiro: aplicativo, sistema web, banco de dados e nuvem.",
     itens: [
       "Criação de aplicativos móveis",
       "Desenvolvimento de sistemas Web",
@@ -60,6 +78,7 @@ export const servicos = [
   {
     area: "Automação e performance",
     titulo: "Integrações e IA",
+    resumo: "Conecto sistemas que não conversam e automatizo o trabalho repetitivo.",
     itens: [
       "Assistentes virtuais e chatbots",
       "IA para análise preditiva",
@@ -69,64 +88,72 @@ export const servicos = [
   },
 ];
 
-export const diferenciais = [
+export interface Avaliacao extends Rascunho {
+  texto: string;
+  autor: string;
+  origem: string;
+}
+/** Trechos traduzidos das avaliações públicas no Upwork. Mantenha fiel ao original. */
+export const avaliacoes: Avaliacao[] = [
   {
-    icone: "hand-pointer",
     texto:
-      "Criamos soluções digitais únicas, sob medida, que traduzem a essência do seu negócio em sistemas vivos, sustentáveis e funcionais.",
+      "Trabalhar com o Luis foi como ter um cofundador técnico no time. (…) Ele é confiável, comunica com clareza e se importa em fazer as coisas direito.",
+    autor: "Cliente do SPOT",
+    origem: "App para iOS",
   },
   {
-    icone: "window-maximize",
     texto:
-      "Desenvolvimento de plataformas web e aplicativos que unem estratégia e tecnologia. Da ideia inicial ao produto pronto, com visão de futuro.",
-  },
-  {
-    icone: "code",
-    texto:
-      "Não resolvo apenas problemas técnicos. Entrego clareza, organização e inovação para que seu negócio cresça de forma estruturada e escalável.",
+      "Luis construiu o aplicativo SPOT inteiro do zero, com todas as integrações por trás dele. (…) O resultado é um produto no ar, com usuários reais.",
+    autor: "Cliente do SPOT",
+    origem: "App para Android",
   },
 ];
+export const casoSpot =
+  "O SPOT aluga cadeiras de praia por armários inteligentes no Rio de Janeiro. Fiz o aplicativo para Android e iOS, os pagamentos e a comunicação com os armários.";
 
 export interface Projeto extends Rascunho {
   nome: string;
-  tipo: string;
-  /** O desafio, o que você construiu e o resultado */
-  texto?: string;
-  /** Com o link preenchido, aparece o botão "visitar projeto" */
+  texto: string;
+  tecnologias?: string[];
+  imagem: ImageMetadata;
   link?: string;
-  imagem?: ImageMetadata;
-  alt?: string;
 }
 export const projetos: Projeto[] = [
   {
-    nome: "Projeto UniSales",
-    tipo: "Website institucional",
-    imagem: unisales,
-    alt: "Notebook com o site da UniSales aberto",
+    nome: "Gestão de estoque e vendas",
+    texto: "Controle de estoque e vendas para uma rede de lojas de celulares e acessórios.",
+    tecnologias: ["Next.js", "C#", "PostgreSQL"],
+    imagem: estoque,
   },
   {
-    nome: "Projeto 2",
-    tipo: "Tipo de projeto",
-    texto: "Exemplo: conte aqui o desafio do cliente, o que você construiu e o resultado.",
-    rascunho: true,
+    nome: "MedTrand",
+    texto: "Agendamento online, financeiro, RH e estoque para redes de clínicas.",
+    tecnologias: ["React", "C#", "SQL Server"],
+    imagem: clinicas,
   },
+  {
+    nome: "Gestão escolar",
+    texto: "Professores, alunos e responsáveis acompanham atividades e notas no mesmo lugar.",
+    tecnologias: ["React", "C#", "PostgreSQL"],
+    imagem: escola,
+  },
+  {
+    nome: "Intermediadora de pagamentos",
+    texto: "Gestão de transações para empresas que operam como gateway de pagamento.",
+    tecnologias: ["React", "C#", "Azure"],
+    imagem: pagamentos,
+  },
+  {
+    nome: "IA Aurora",
+    texto: "Agenda, prescrições e prontuários de clínicas odontológicas em um só painel.",
+    tecnologias: ["React", "C#", "PostgreSQL"],
+    imagem: aurora,
+  },
+  { nome: "UniSales", texto: "Website institucional.", imagem: unisales },
 ];
 
-export interface Depoimento extends Rascunho {
-  nome: string;
-  perfil: string;
-  texto: string;
-}
-/** Sem nenhum depoimento publicado, a seção e o item do menu somem. */
-export const depoimentos: Depoimento[] = [1, 2, 3].map(() => ({
-  nome: "Nome do cliente",
-  perfil: "Exemplo",
-  texto: "Espaço para um depoimento real: o que o cliente precisava, o que você entregou e o que mudou.",
-  rascunho: true,
-}));
-
 export const sobre = [
-  "Sou engenheiro de software com mais de 22 anos de experiência em tecnologia e 16 dedicados ao desenvolvimento de sistemas.",
+  "Sou Software Developer com mais de 22 anos de experiência em tecnologia e 16 dedicados ao desenvolvimento de sistemas.",
   "Minha trajetória começou ainda na adolescência, quando montei uma LAN house com meu pai e aprendi na prática que tecnologia vai muito além do código: é sobre visão, estratégia e impacto real.",
   "Hoje, atuo como consultor, mentor e desenvolvedor estratégico, alguém que conecta o mundo dos negócios ao plano digital. Traduzo ideias complexas em soluções claras, escaláveis e humanas, ajudando empreendedores e empresas a transformarem seus projetos em realidades vivas.",
   "Não sou apenas um programador. Sou o Mago do Código, um facilitador entre o caos e a solução, entre o invisível e o palpável. Minha missão é transformar dores digitais em resultados concretos, com sabedoria, autenticidade e propósito.",
@@ -165,7 +192,7 @@ export const linhaDoTempo: { empreendedorismo: Marco[]; carreira: Marco[] } = {
 
 /** Frases do "Assistir em vídeo", na ordem das cenas de components/Filme.astro */
 export const falasDoVideo = [
-  ["Transformando caos digital em soluções com propósito.", "Eu sou Luis Sousa, engenheiro de software."],
+  ["Transformando caos digital em soluções com propósito.", "Eu sou Luis Sousa, Software Developer."],
   [
     "São mais de 22 anos em tecnologia.",
     "Tudo começou em uma LAN house, com meu pai.",
@@ -176,15 +203,15 @@ export const falasDoVideo = [
     "Aplicativos, sistemas web e MVPs.",
     "Chatbots, automação e inteligência artificial.",
   ],
-  ["Um dos projetos: o site da UniSales."],
+  ["Já criei sistemas para clínicas, escolas e lojas."],
   ["E o seu projeto, qual é?"],
 ];
 
 export const menu = [
   { nome: "Home", link: "/", icone: "house" },
+  { nome: "O que faço", link: "/#servicos", icone: "code" },
+  { nome: "Avaliações", link: "/#avaliacoes", icone: "comment" },
+  { nome: "Projetos", link: "/#projetos", icone: "table-cells-large" },
   { nome: "Sobre", link: "/sobre", icone: "user" },
-  { nome: "Serviços", link: "/#servicos", icone: "hand-pointer" },
-  { nome: "Portfólio", link: "/#portfolio", icone: "table-cells-large" },
-  ...(visiveis(depoimentos).length ? [{ nome: "Depoimentos", link: "/#depoimentos", icone: "comment" }] : []),
-  { nome: "Contatos", link: "/contatos", icone: "phone" },
+  { nome: "Contato", link: "/contatos", icone: "phone" },
 ];

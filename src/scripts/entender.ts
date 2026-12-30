@@ -6,6 +6,8 @@ const regras: [RegExp, string][] = [
   [/quanto custa|preco|valor|orcamento|cobra/, "preco"],
   [/contato|whats|telefone|email|e-mail|linkedin|instagram|falar com/, "contato"],
   [/chatbot|\bia\b|inteligencia|automac|preditiv/, "servico2"],
+  [/avaliac|depoiment|review|confi|estrela|upwork/, "avaliacoes"],
+  [/totvs|capgemini|reachr|undefined|empresas/, "experiencia"],
   [/projeto|portfolio|case|trabalhos/, "projetos"],
   [/aplicativo|\bapp|sistema|site|mvp|\bapi/, "servico1"],
   [/mentor|consult|palestra|workshop|estrateg/, "servico0"],

@@ -2,14 +2,9 @@
   display: grid;
   justify-items: center;
   padding: 50px 0 100px;
-  background: radial-gradient(circle at 50% 110px, #0a4c5a 0, #0000 230px);
-}
-#contatos img {
-  height: 78px;
-  width: auto;
 }
 #contatos .btn {
-  margin: 22px 0 36px;
+  margin: 0 0 36px;
   background: #0004;
 }
 .lk {
@@ -33,12 +28,12 @@
   font: 500 17px Poppins;
 }
 .lk > *:hover {
-  border-color: #22a3bd;
+  border-color: #fff;
 }
 .lk small {
   display: block;
   font-size: 13px;
-  color: #c3c9cb;
+  color: #c8c8c8;
   line-height: 1.2;
 }
 .lk span {
@@ -47,4 +42,8 @@
 }
 .lk svg:last-child {
   width: 13px;
+}
+#contatos h1:not(.sr) {
+  margin-bottom: 26px;
+  text-align: center;
 }

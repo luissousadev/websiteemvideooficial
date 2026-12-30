@@ -56,14 +56,26 @@ export const respostas: Record<string, Resposta> = {
   ),
   experiencia: {
     texto: "São mais de 22 anos em tecnologia e 16 em desenvolvimento de sistemas.",
-    detalhe:
-      "Começou na adolescência, com uma LAN house montada com o pai. Hoje atua como consultor, mentor e desenvolvedor.",
-    opcoes: [{ texto: "Ver a trajetória", link: "/sobre" }, oQueFaz],
+    detalhe: "Já passou por empresas como TOTVS, Capgemini e Reachr, e fundou a Undefined Technology.",
+    opcoes: [
+      { texto: "Ver avaliações", vai: "avaliacoes" },
+      { texto: "Ver a trajetória", link: "/sobre" },
+      oQueFaz,
+    ],
+  },
+  avaliacoes: {
+    texto: "Ele tem duas avaliações no Upwork, as duas com 5 estrelas.",
+    detalhe: "As duas são do SPOT, um app de aluguel de cadeiras de praia no Rio de Janeiro.",
+    opcoes: [
+      { texto: "Ler as avaliações", link: "/#avaliacoes" },
+      { texto: "Ver projetos", vai: "projetos" },
+      orcamento,
+    ],
   },
   projetos: {
-    texto: "O destaque aqui é o site institucional da UniSales.",
+    texto: "Ele já criou sistemas para clínicas, escolas, lojas e pagamentos, além do app SPOT.",
     opcoes: [
-      { texto: "Ver no site", link: "/#portfolio" },
+      { texto: "Ver no site", link: "/#projetos" },
       { texto: "Quero um projeto assim", vai: "prazo", guarda: { tipo: "Soluções digitais" } },
     ],
   },

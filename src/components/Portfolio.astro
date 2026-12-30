@@ -2,61 +2,25 @@
 import { Image } from "astro:assets";
 import { projetos, visiveis } from "../content/site";
 import "../styles/portfolio.css";
-import Icone from "./Icone.astro";
-
-const lista = visiveis(projetos);
-const varios = lista.length > 1;
 ---
 
-<section id="portfolio" class="w">
-  <div class="cab">
-    <h2>Cases de <em>sucesso</em></h2>
-    <p>{varios ? "Confira alguns dos projetos em destaque!" : "Confira um projeto em destaque!"}</p>
-  </div>
-  <div class="caso" aria-live="polite">
+<section id="projetos" class="w bloco">
+  <h2>Projetos</h2>
+  <div class="projs">
     {
-      varios && (
-        <button class="ar" id="ca" aria-label="Projeto anterior">
-          <Icone nome="chevron-left" />
-        </button>
-      )
-    }
-    {
-      lista.map((p, i) => (
-        <article data-caso hidden={i > 0}>
-          <figure>
-            {p.imagem ? <Image src={p.imagem} alt={p.alt ?? ""} /> : <div class="vaga">Imagem do projeto</div>}
-          </figure>
-          <div class="info">
-            <h3>{p.nome}</h3>
-            <em>{p.tipo}</em>
-            {p.texto && <p>{p.texto}</p>}
-            <div class="row">
-              {p.link && (
-                <a class="btn pri" href={p.link} target="_blank" rel="noopener">
-                  visitar projeto
-                </a>
-              )}
-              <button class="pl" data-filme>
-                <Icone nome="video" />
-                ver em vídeo
-              </button>
-            </div>
-            {varios && (
-              <p class="ex">
-                {i + 1} de {lista.length}
-              </p>
-            )}
-          </div>
+      visiveis(projetos).map((p) => (
+        <article>
+          <Image src={p.imagem} alt={`Tela do projeto ${p.nome}`} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 370px" />
+          <h3>{p.nome}</h3>
+          <p>{p.texto}</p>
+          {p.tecnologias && <small>{p.tecnologias.join(", ")}</small>}
+          {p.link && (
+            <a href={p.link} target="_blank" rel="noopener">
+              Visitar projeto
+            </a>
+          )}
         </article>
       ))
-    }
-    {
-      varios && (
-        <button class="ar" id="cp" aria-label="Próximo projeto">
-          <Icone nome="chevron-right" />
-        </button>
-      )
     }
   </div>
 </section>

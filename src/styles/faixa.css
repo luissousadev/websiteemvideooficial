@@ -1,6 +1,7 @@
 .faixa {
   position: relative;
-  background: linear-gradient(90deg, #007a94, #0c5360 34%, #007a94 62%, #0a4a55);
+  background: linear-gradient(90deg, #f7f7f7, #c9c9c9);
+  color: #0a0a0a;
   border-radius: 10px;
   height: 180px;
   display: flex;
@@ -14,15 +15,15 @@
   max-width: 10em;
 }
 .faixa a {
-  background: #fff;
-  color: #0a5b6b;
+  background: #0a0a0a;
+  color: #fff;
   border-radius: 10px;
   font-size: 18px;
   padding: 15px 34px;
   flex: none;
 }
 .faixa a:hover {
-  background: #dff5fa;
+  background: #333;
 }
 .faixa img {
   position: absolute;

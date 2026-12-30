@@ -22,7 +22,7 @@ const pessoa = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.nome,
-  jobTitle: "Engenheiro de software",
+  jobTitle: "Software Developer",
   url: Astro.site,
   sameAs: [contatos.linkedin, contatos.instagram],
 };
@@ -44,7 +44,9 @@ const pessoa = {
     <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#141414" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Trocou o ícone? Mude o número do ?v= para o navegador não mostrar o antigo -->
+    <link rel="icon" type="image/png" href="/favicon.png?v=4" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(pessoa)} />
   </head>

@@ -1,16 +1,17 @@
 ---
+import Chamada from "../components/Chamada.astro";
 import Depoimentos from "../components/Depoimentos.astro";
-import Diferenciais from "../components/Diferenciais.astro";
 import Inicio from "../components/Inicio.astro";
 import Portfolio from "../components/Portfolio.astro";
 import Servicos from "../components/Servicos.astro";
 import Base from "../layouts/Base.astro";
 ---
 
+<!-- Ordem da leitura: quem é, o que faz, quem confia, o que já fez, como falar -->
 <Base>
   <Inicio />
   <Servicos />
-  <Diferenciais />
-  <Portfolio />
   <Depoimentos />
+  <Portfolio />
+  <Chamada />
 </Base>

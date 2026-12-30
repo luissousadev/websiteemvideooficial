@@ -1,20 +1,32 @@
 ---
-import { Image } from "astro:assets";
-import retratos from "../assets/retratos.jpg";
-import { inicio } from "../content/site";
+import { inicio, linkWhatsapp, site } from "../content/site";
 import "../styles/inicio.css";
 import Icone from "./Icone.astro";
 ---
 
 <section id="home" class="w hero">
-  <div>
-    <h1>Transformando caos digital em <em>soluções com propósito</em></h1>
-    <p>{inicio.texto}</p>
-    <div class="row">
-      <button class="pri" data-conversar>vamos conversar</button>
-      <button class="pl" data-filme><Icone nome="video" />saiba mais</button>
-      <button class="tx" data-texto>ler em texto</button>
-    </div>
+  <h1>{site.nome} <em>{inicio.cargo}</em></h1>
+  <p>{inicio.texto}</p>
+  <div class="row">
+    <a class="btn pri" href={linkWhatsapp("Oi, Luis! Vim pelo seu site e quero conversar.")} target="_blank" rel="noopener">
+      <Icone nome="whatsapp" />Chamar no WhatsApp
+    </a>
+    <a class="btn lin" href="/#projetos">Ver projetos</a>
   </div>
-  <Image src={retratos} alt="Três retratos de Luis Sousa, de terno e gravata, em preto e branco" loading="eager" fetchpriority="high" />
+</section>
+
+<section class="fatos" aria-label="Em números">
+  <div class="w">
+    <dl>
+      {
+        inicio.fatos.map((f) => (
+          <div>
+            <dt>{f.texto}</dt>
+            <dd class="dis">{f.valor}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p>Experiência em <b>{inicio.empresas.join(", ").replace(/, ([^,]*)$/, " e $1")}</b></p>
+  </div>
 </section>

@@ -1,30 +1,35 @@
 ---
-import { depoimentos, visiveis } from "../content/site";
+import { avaliacoes, casoSpot, contatos, visiveis } from "../content/site";
 import "../styles/depoimentos.css";
-import Icone from "./Icone.astro";
 
-const lista = visiveis(depoimentos);
+const lista = visiveis(avaliacoes);
 ---
 
 {
   lista.length > 0 && (
-    <section id="depoimentos" class="w">
-      <h2>Veja o que os clientes dizem</h2>
-      <div class="deps sl">
-        {lista.map((d) => (
-          <div>
-            <div class="q">
-              <i>
-                <Icone nome="user" />
-              </i>
-              <span>
-                <b>{d.nome}</b>
-                <small>{d.perfil}</small>
+    <section id="avaliacoes" class="aval">
+      <div class="w bloco">
+        <h2>Quem já trabalhou comigo</h2>
+        <p class="intro">{casoSpot}</p>
+        <div class="deps">
+          {lista.map((a) => (
+            <figure>
+              <span class="est" role="img" aria-label="5 de 5 estrelas">
+                ★★★★★
               </span>
-            </div>
-            <p>{d.texto}</p>
-          </div>
-        ))}
+              <blockquote>{a.texto}</blockquote>
+              <figcaption>
+                <b>{a.autor}</b> {a.origem}, via Upwork
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="fonte">
+          Trechos traduzidos do inglês.{" "}
+          <a href={contatos.upwork} target="_blank" rel="noopener">
+            Ver avaliações completas no Upwork
+          </a>
+        </p>
       </div>
     </section>
   )

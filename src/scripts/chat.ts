@@ -72,7 +72,6 @@ function pintarOpcoes() {
   const ocupado = digitando !== undefined;
   $("chips").replaceChildren(...(ocupado ? [] : (mensagens.at(-1)?.opcoes ?? [])).map(opcao));
   $<HTMLButtonElement>("send").disabled = ocupado;
-  $("stat").textContent = ocupado ? "Digitando…" : "Assistente de IA";
 }
 
 function adicionar(m: Mensagem) {
@@ -137,7 +136,6 @@ export function abrirChat(o?: Opcao) {
 export const conversar = () => abrirChat({ texto: "Vamos conversar", vai: "tipo" });
 
 export function iniciarChat() {
-  const cartao = log.firstElementChild!;
   $("fab").addEventListener("click", () => abrirChat());
   $("cx").addEventListener("click", () => {
     mostrar(false);
@@ -150,7 +148,7 @@ export function iniciarChat() {
     clearTimeout(digitando);
     mensagens = [];
     pedido = {};
-    log.replaceChildren(cartao);
+    log.replaceChildren();
     responder("inicio");
   });
   $("say").addEventListener("submit", (e) => {

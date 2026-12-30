@@ -52,7 +52,7 @@ dialog {
 #fs .gl {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 72% 42%, #07495788, #0000 55%);
+  background: radial-gradient(circle at 72% 42%, #4a4a4a88, #0000 55%);
 }
 .off #fs img {
   animation-play-state: paused;
@@ -67,7 +67,8 @@ dialog {
 }
 .tri b {
   font-weight: 700;
-  background: var(--grad);
+  background: #f2f2f2;
+  color: #0a0a0a;
   border-radius: 10px;
   padding: 24px 26px;
   font-size: clamp(20px, 2.4vw, 30px);
@@ -137,7 +138,7 @@ dialog {
   display: block;
   height: 100%;
   width: 0;
-  background: #22a3bd;
+  background: #fff;
 }
 #tm {
   font-size: 15px;
@@ -175,7 +176,7 @@ dialog {
 }
 #texto {
   background: #fff;
-  color: #14191a;
+  color: #181818;
 }
 #texto article {
   max-width: 720px;
@@ -188,17 +189,17 @@ dialog {
 #texto h2:not(.tt) {
   font-size: 25px;
   margin: 32px 0 6px;
-  color: #056579;
+  color: #111;
 }
 #texto li,
 #texto p {
   margin-bottom: 8px;
 }
 #texto button {
-  background: #0a4b57;
+  background: #111;
 }
 #texto button:hover {
-  background: #056a80;
+  background: #3a3a3a;
 }
 #tst {
   position: fixed;

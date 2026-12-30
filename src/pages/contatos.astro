@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import simbolo from "../assets/simbolo.png";
 import Icone from "../components/Icone.astro";
 import { contatos, linkWhatsapp } from "../content/site";
 import Base from "../layouts/Base.astro";
@@ -16,7 +14,6 @@ const links = [
 <Base titulo="Contatos" descricao="Fale com Luis Sousa pelo WhatsApp, Instagram ou LinkedIn.">
   <section id="contatos" class="w">
     <h1 class="sr">Contatos</h1>
-    <Image src={simbolo} alt="" loading="eager" />
     <a class="btn lin" href="/">voltar para home</a>
     <div class="lk">
       {

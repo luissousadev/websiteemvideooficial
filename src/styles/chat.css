@@ -26,8 +26,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #2fc46b;
-  border: 3px solid #fff;
+  background: #fff;
+  border: 3px solid #0a0a0a;
 }
 .ty {
   position: absolute;
@@ -36,7 +36,8 @@
   display: flex;
   gap: 4px;
   padding: 10px 11px;
-  background: var(--a);
+  background: #fff;
+  border: 2px solid #0a0a0a;
   border-radius: 16px 16px 4px 16px;
 }
 .ty i,
@@ -74,8 +75,8 @@
   bottom: 20px;
   width: 410px;
   height: min(700px, 100% - 40px);
-  background: #161819;
-  border: 1px solid #3a4548;
+  background: #181818;
+  border: 1px solid #434343;
   border-radius: 18px;
   overflow: hidden;
   display: flex;
@@ -105,41 +106,25 @@
   align-items: center;
   gap: 12px;
   padding: 12px 12px 12px 16px;
-  background: var(--grad);
+  background: #f2f2f2;
+  color: #0a0a0a;
 }
-#ch > span {
-  position: relative;
-}
-#ch img,
 .it img {
   border-radius: 50%;
 }
-#ch img {
-  width: 46px;
-  height: 46px;
-}
-#ch .on {
-  width: 15px;
-  height: 15px;
-}
-#ch div {
-  flex: 1;
-  line-height: 1.25;
-}
 #ch h2 {
-  font-size: 20px;
-}
-#ch p {
-  font-size: 14px;
-  color: #dff1f4;
+  flex: 1;
+  font-size: clamp(15px, 4.4vw, 20px);
+  white-space: nowrap;
 }
 #ch button {
   padding: 8px 11px;
   font: 500 14px Poppins;
-  background: #0003;
+  background: #0002;
+  color: #0a0a0a;
 }
 #ch button:hover {
-  background: #0006;
+  background: #0004;
 }
 #log {
   flex: 1;
@@ -153,49 +138,33 @@
 #log > * {
   flex: none;
 }
-.hi {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  align-items: end;
-  border-radius: 14px;
-  background: linear-gradient(100deg, #007a94, #0a3942);
-  overflow: hidden;
-}
-.hi img {
-  height: 112px;
-  object-fit: cover;
-  width: 130px;
-  margin-top: 12px;
-}
-.hi p {
-  align-self: center;
-  padding: 12px 14px;
-  font-size: 15px;
-  line-height: 1.45;
-}
 .me {
   align-self: flex-end;
   max-width: 82%;
-  background: var(--a);
-  background: #056a80;
+  background: #fff;
+  color: #0a0a0a;
   border-radius: 16px 16px 4px 16px;
   padding: 10px 15px;
   font-size: 16px;
   overflow-wrap: anywhere;
 }
 .it {
+  --foto: 70px; /* mesma altura do balão de duas linhas */
   display: flex;
   gap: 9px;
   align-items: flex-end;
-  max-width: 94%;
+  max-width: 100%;
 }
 .it > img {
-  width: 32px;
-  height: 32px;
+  width: var(--foto);
+  height: var(--foto);
   flex: none;
 }
 .bub {
-  background: #282c2e;
+  min-height: var(--foto);
+  display: grid;
+  align-content: center;
+  background: #2b2b2b;
   border-radius: 16px 16px 16px 4px;
   padding: 11px 15px;
   font-size: 16px;
@@ -204,12 +173,12 @@
   margin: 8px 0 0;
   padding-left: 18px;
   font-size: 15px;
-  color: #d5dcde;
+  color: #dbdbdb;
 }
 .bub p + p {
   margin-top: 7px;
   font-size: 15px;
-  color: #c6cfd1;
+  color: #cdcdcd;
 }
 .dots {
   display: flex;
@@ -219,7 +188,7 @@
 .bub blockquote {
   margin: 10px 0 0;
   padding: 12px;
-  background: #0e4a56;
+  background: #3d3d3d;
   border-radius: 10px;
   font-size: 15px;
 }
@@ -233,11 +202,11 @@
   font: 500 15px Poppins;
   padding: 9px 14px;
   border-radius: 22px;
-  border: 1.5px solid #1b8ea6;
-  color: #c9f1f9;
+  border: 1.5px solid #8a8a8a;
+  color: #fff;
 }
 #chips > :hover {
-  background: #0b4b57;
+  background: #3a3a3a;
 }
 #chips a {
   text-decoration: none;
@@ -246,12 +215,12 @@
   align-items: center;
 }
 #chips .wa {
-  background: #1f8f4e;
-  border-color: #1f8f4e;
-  color: #fff;
+  background: #fff;
+  border-color: #fff;
+  color: #0a0a0a;
 }
 #chips .wa:hover {
-  background: #25a55b;
+  background: #d4d4d4;
 }
 #say {
   display: flex;
@@ -265,20 +234,21 @@
     16px Poppins,
     sans-serif;
   color: #fff;
-  background: #24282a;
-  border: 1.5px solid #59686c;
+  background: #272727;
+  border: 1.5px solid #656565;
   border-radius: 24px;
   padding: 10px 16px;
   min-height: 46px;
 }
 #q::placeholder {
-  color: #aab4b6;
+  color: #b2b2b2;
 }
 #send {
   width: 46px;
   padding: 0;
   border-radius: 50%;
-  background: var(--a);
+  background: #fff;
+  color: #0a0a0a;
   flex: none;
 }
 #send:disabled {
@@ -287,5 +257,17 @@
 #sim {
   padding: 2px 16px 10px;
   font-size: 13px;
-  color: #a9b3b5;
+  color: #b1b1b1;
+}
+.ty i {
+  background: #0a0a0a;
+}
+.bub.dots {
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 400px) {
+  .it {
+    --foto: 62px;
+  }
 }

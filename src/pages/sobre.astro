@@ -1,19 +1,14 @@
 ---
-import { Image } from "astro:assets";
-import sentado from "../assets/sentado.jpg";
 import LinhaDoTempo from "../components/LinhaDoTempo.astro";
-import { site, sobre } from "../content/site";
+import { sobre } from "../content/site";
 import Base from "../layouts/Base.astro";
 import "../styles/sobre.css";
 ---
 
 <Base titulo="Sobre" descricao={sobre[0]}>
   <section id="sobre" class="w bio">
-    <div>
-      <h1><em>{site.nome}</em></h1>
-      {sobre.map((p) => <p>{p}</p>)}
-    </div>
-    <Image src={sentado} alt="Luis Sousa sentado em um banco alto, de terno, olhando para o lado" loading="eager" />
+    <h1 class="sr">Sobre</h1>
+    {sobre.map((p) => <p>{p}</p>)}
   </section>
   <LinhaDoTempo />
 </Base>
