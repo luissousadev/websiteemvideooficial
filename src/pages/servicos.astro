@@ -1,0 +1,59 @@
+---
+import Chamada from "../components/Chamada.astro";
+import { especialidades, servicos, servicosDeDesign } from "../content/site";
+import Base from "../layouts/Base.astro";
+import "../styles/cartoes.css";
+
+const grupos = [
+  { titulo: "Software", forte: "e inteligência artificial", lista: servicos.slice(0, 3) },
+  { titulo: "Design,", forte: "marca e marketing", lista: servicosDeDesign },
+];
+---
+
+<Base titulo="Serviços" descricao="Consultoria, aplicativos, sistemas web, integrações, IA, design, marca e marketing com Luis Sousa.">
+  <section class="w abre">
+    <h1>Simplifico e resolvo suas <em>necessidades digitais</em></h1>
+    <p>De landing pages e e-commerce a plataformas em nuvem, SaaS, chatbots e aplicativos para Android e iOS.</p>
+  </section>
+  {
+    grupos.map((g) => (
+      <section class="w bloco">
+        <h2>
+          {g.titulo} <em>{g.forte}</em>
+        </h2>
+        <div class="cartoes">
+          {g.lista.map((s) => (
+            <article>
+              <h3>{s.titulo}</h3>
+              <p>{s.resumo}</p>
+              <ul class="itens">
+                {s.itens.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+  <section class="w bloco">
+    <h2>Tecnologias <em>que eu uso</em></h2>
+    <div class="cartoes">
+      {
+        especialidades.map((e) => (
+          <article>
+            <h3>{e.titulo}</h3>
+            <p>{e.texto}</p>
+            <ul class="tags">
+              {e.tecnologias.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <Chamada />
+</Base>

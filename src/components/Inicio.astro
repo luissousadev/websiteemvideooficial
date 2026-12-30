@@ -4,15 +4,22 @@ import "../styles/inicio.css";
 import Icone from "./Icone.astro";
 ---
 
-<section id="home" class="w hero">
-  <h1>{site.nome} <em>{inicio.cargo}</em></h1>
-  <p>{inicio.texto}</p>
-  <div class="row">
-    <a class="btn pri" href={linkWhatsapp("Oi, Luis! Vim pelo seu site e quero conversar.")} target="_blank" rel="noopener">
-      <Icone nome="whatsapp" />Chamar no WhatsApp
-    </a>
-    <a class="btn lin" href="/#projetos">Ver projetos</a>
+<section id="home" class="hero">
+  <canvas id="campo" aria-hidden="true"></canvas>
+  <div class="w">
+    <h1>{site.nome} <em>{inicio.cargo}</em></h1>
+    <p>{inicio.texto}</p>
+    <div class="row">
+      <a class="btn pri seta" href={linkWhatsapp("Oi, Luis! Vim pelo seu site e quero conversar.")} target="_blank" rel="noopener">
+        Chamar no WhatsApp<span><Icone nome="whatsapp" /></span>
+      </a>
+      <a class="btn lin" href="/#projetos">Ver projetos</a>
+    </div>
   </div>
+  <button id="pausa" aria-label="Pausar o fundo">
+    <Icone nome="pause" />
+    <Icone nome="play" />
+  </button>
 </section>
 
 <section class="fatos" aria-label="Em números">
@@ -27,6 +34,11 @@ import Icone from "./Icone.astro";
         ))
       }
     </dl>
-    <p>Experiência em <b>{inicio.empresas.join(", ").replace(/, ([^,]*)$/, " e $1")}</b></p>
+    <div class="emp">
+      <p>Experiência em</p>
+      <ul>
+        {inicio.empresas.map((e) => <li>{e}</li>)}
+      </ul>
+    </div>
   </div>
 </section>

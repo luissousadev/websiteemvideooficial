@@ -1,10 +1,10 @@
 .dir {
-  background: #1e1e1e;
+  border-top: 1px solid var(--linha);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 14px;
-  padding: 10px max(20px, calc((100% - 1180px) / 2));
+  padding: 18px max(20px, calc((100% - 1180px) / 2));
   font-size: 14px;
   color: #aaa;
 }

@@ -187,6 +187,7 @@ dialog {
   margin: 28px 0 10px;
 }
 #texto h2:not(.tt) {
+  font-weight: 600;
   font-size: 25px;
   margin: 32px 0 6px;
   color: #111;

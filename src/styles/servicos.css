@@ -1,27 +1,72 @@
 .servs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px;
+  gap: 20px;
 }
 .servs article {
-  border-top: 2px solid #fff;
-  padding-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  min-height: 500px;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 28px;
+}
+.servs h3 {
+  font-size: clamp(27px, 3.6vw, 48px);
 }
 .servs p {
-  margin: 10px 0 18px;
+  margin: 16px 0 28px;
+  max-width: 30em;
+  font-size: 18px;
+  color: #cfcfcf;
 }
-.servs ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 7px;
-  font-size: 15px;
-  color: #b5b5b5;
+.mais {
+  margin-top: 32px;
+}
+.mais a {
+  font-weight: 500;
+  text-underline-offset: 5px;
+}
+.des {
+  width: 100%;
+  max-width: 420px;
+  justify-self: end;
+}
+.luz {
+  stroke-dasharray: 8 192;
+  stroke-dashoffset: 8;
+  stroke-linecap: round;
+  animation: luz 4s linear infinite;
+}
+@keyframes luz {
+  to {
+    stroke-dashoffset: -192;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luz {
+    display: none;
+  }
+}
+/* Os cartões se empilham enquanto a página rola */
+@media (min-width: 861px) and (min-height: 640px) {
+  .servs article {
+    position: sticky;
+    top: calc(92px + var(--i) * 16px);
+    box-shadow: 0 -18px 50px #080808;
+  }
 }
 @media (max-width: 860px) {
-  .servs {
+  .servs article {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 28px;
+    min-height: 0;
+  }
+  .des {
+    order: -1;
+    max-width: 230px;
+    justify-self: start;
   }
 }

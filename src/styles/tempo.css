@@ -10,7 +10,7 @@
   margin-top: 24px;
 }
 #tempo .row button {
-  border: 1px solid #fff9;
+  border: 1px solid var(--linha-forte);
   opacity: 0.6;
 }
 #tempo .row button[aria-pressed="true"] {
@@ -37,7 +37,7 @@
   bottom: 130px;
   width: 2px;
   margin-left: -1px;
-  background: #d5d5d5;
+  background: var(--linha-forte);
 }
 .par {
   display: grid;
@@ -64,13 +64,13 @@
   height: 28px;
   border-radius: 50%;
   border: 2px solid #fff;
-  background: radial-gradient(#fff 32%, #121212 38%);
+  background: radial-gradient(#fff 32%, #080808 38%);
   justify-self: center;
   z-index: 1;
 }
 .m {
-  border-radius: 7px;
-  padding: 26px 28px;
+  border-radius: var(--raio);
+  padding: 30px 32px;
   min-height: 220px;
   transition:
     filter 0.35s,
@@ -81,7 +81,8 @@
   color: #0a0a0a;
 }
 .m.t {
-  background: #292929;
+  background: var(--painel);
+  border: 1px solid var(--linha);
 }
 .m i {
   width: 62px;
@@ -94,7 +95,7 @@
   margin-bottom: 12px;
 }
 .m.t i {
-  background: #444;
+  background: #262626;
   color: #fff;
 }
 .m i svg {
@@ -102,8 +103,9 @@
   height: 34px;
 }
 .m h3 {
-  font: 500 21px Poppins;
-  letter-spacing: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin-bottom: 8px;
 }
 .m p {

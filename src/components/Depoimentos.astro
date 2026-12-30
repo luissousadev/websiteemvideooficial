@@ -9,8 +9,8 @@ const lista = visiveis(avaliacoes);
   lista.length > 0 && (
     <section id="avaliacoes" class="aval">
       <div class="w bloco">
-        <h2>Quem já trabalhou comigo</h2>
-        <p class="intro">{casoSpot}</p>
+        <h2>Quem já <em>trabalhou comigo</em></h2>
+        <p class="intro">Mais de 50 avaliações positivas na Workana e 5 estrelas nas 2 avaliações do Upwork.</p>
         <div class="deps">
           {lista.map((a) => (
             <figure>
@@ -19,15 +19,20 @@ const lista = visiveis(avaliacoes);
               </span>
               <blockquote>{a.texto}</blockquote>
               <figcaption>
-                <b>{a.autor}</b> {a.origem}, via Upwork
+                <b>{a.autor}</b> {a.origem}, via {a.plataforma}
               </figcaption>
             </figure>
           ))}
         </div>
         <p class="fonte">
-          Trechos traduzidos do inglês.{" "}
+          {casoSpot} As avaliações do Upwork são trechos traduzidos do inglês.
+        </p>
+        <p class="fonte">
           <a href={contatos.upwork} target="_blank" rel="noopener">
-            Ver avaliações completas no Upwork
+            Ver no Upwork
+          </a>
+          <a href={contatos.workana} target="_blank" rel="noopener">
+            Ver na Workana
           </a>
         </p>
       </div>

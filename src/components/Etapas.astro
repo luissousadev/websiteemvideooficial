@@ -1,0 +1,28 @@
+---
+// As seis versões de um projeto. Com "resumo", mostra só os nomes (página inicial).
+import { etapas } from "../content/site";
+import "../styles/etapas.css";
+
+interface Props {
+  resumo?: boolean;
+}
+const { resumo = false } = Astro.props;
+---
+
+<section id="etapas" class="w bloco">
+  <h2>Você acompanha <em>cada versão</em></h2>
+  <ol class:list={["etapas", { resumo }]}>
+    {
+      etapas.map((e, i) => (
+        <li>
+          <span class="dis" aria-hidden="true">
+            {i}
+          </span>
+          <h3>{e.nome}</h3>
+          {!resumo && <p>{e.texto}</p>}
+        </li>
+      ))
+    }
+  </ol>
+  {resumo && <p class="mais"><a href="/como-trabalho">Ver como eu trabalho e as formas de contratar</a></p>}
+</section>

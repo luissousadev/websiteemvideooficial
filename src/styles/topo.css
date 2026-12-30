@@ -2,13 +2,15 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: linear-gradient(#141414f2 60%, #14141400);
+  background: #080808d9;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--linha);
 }
 #top .w {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 0 24px;
+  padding: 10px 0;
 }
 #nav {
   display: flex;
@@ -18,7 +20,7 @@
 #nav a {
   /* propriedades separadas: com "font:", o minificador perde a largura da letra */
   font-family: "Saira Variable", Poppins, sans-serif;
-  font-weight: 600;
+  font-weight: 450;
   font-size: 15px;
   line-height: 1.2;
   font-stretch: expanded;
@@ -36,7 +38,7 @@
   color: #fff;
 }
 #nav .ct {
-  border: 1.5px solid #8a8a8a;
+  border: 1px solid var(--linha-forte);
   padding-inline: 26px;
   margin-left: 8px;
 }
@@ -63,15 +65,17 @@
     align-items: stretch;
     gap: 4px;
     padding: 70px 18px 24px;
-    background: linear-gradient(#3a3a3a, #202020);
-    border-radius: 0 0 14px 14px;
+    background: #121212;
+    border: 1px solid var(--linha);
+    border-top: 0;
+    border-radius: 0 0 var(--raio) var(--raio);
     box-shadow: 0 12px 40px #000a;
   }
   #nav.aberto {
     display: flex;
   }
   #nav a {
-    border-radius: 6px;
+    border-radius: 14px;
     display: flex;
     gap: 16px;
     align-items: center;

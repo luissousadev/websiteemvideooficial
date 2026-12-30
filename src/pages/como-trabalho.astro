@@ -1,0 +1,64 @@
+---
+import Chamada from "../components/Chamada.astro";
+import Etapas from "../components/Etapas.astro";
+import { contratacoes, linkWhatsapp, metodo, reais, ritmos } from "../content/site";
+import Base from "../layouts/Base.astro";
+import "../styles/cartoes.css";
+
+const grupos = [
+  { id: "ritmos", titulo: "Escolha o ritmo", forte: "da entrega", lista: ritmos },
+  { id: "contratar", titulo: "Três formas", forte: "de contratar", lista: contratacoes },
+];
+---
+
+<Base titulo="Como trabalho" descricao="As etapas de um projeto com Luis Sousa, os ritmos de entrega e as formas de contratar.">
+  <section class="w abre">
+    <h1>Da ideia <em>ao lançamento</em></h1>
+    <p>{metodo}</p>
+  </section>
+  <Etapas />
+  {
+    grupos.map((g) => (
+      <section id={g.id} class="w bloco">
+        <h2>
+          {g.titulo} <em>{g.forte}</em>
+        </h2>
+        <div class="cartoes">
+          {g.lista.map((c) => (
+            <article>
+              <h3>{c.nome}</h3>
+              <p class="lema">{c.lema}</p>
+              <p>{c.texto}</p>
+              <ul class="itens">
+                {c.itens.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+              {"precos" in c && (
+                <dl class="precos">
+                  {Object.entries(c.precos).map(([nome, valor]) => (
+                    <div>
+                      <dt>{nome}</dt>
+                      <dd>
+                        <b class="dis">{reais(valor)}</b>/semana
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </article>
+          ))}
+        </div>
+        {g.id === "ritmos" && (
+          <p class="nota">
+            Não sabe qual ritmo combina com o seu projeto?{" "}
+            <a href={linkWhatsapp("Oi, Luis! Vim pelo seu site e quero ajuda para escolher o ritmo de entrega.")} target="_blank" rel="noopener">
+              Me chame no WhatsApp
+            </a>
+          </p>
+        )}
+      </section>
+    ))
+  }
+  <Chamada />
+</Base>

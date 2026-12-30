@@ -1,51 +1,64 @@
 .aval {
-  background: #f2f2f2;
-  color: #0a0a0a;
+  border-block: 1px solid var(--linha);
 }
 .aval .intro {
   max-width: 44em;
-  margin: -14px 0 34px;
-  color: #333;
+  margin: calc(clamp(32px, 4.5vw, 60px) * -1 + 18px) 0 44px;
+  color: var(--sub);
 }
 .deps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
+  gap: 20px;
 }
 .deps figure {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 28px;
 }
 .est {
-  font-size: 22px;
-  letter-spacing: 3px;
+  font-size: 18px;
+  letter-spacing: 4px;
 }
 .deps blockquote {
-  margin: 10px 0 16px;
-  font: 500 clamp(19px, 2vw, 23px)/1.45 Poppins;
-  letter-spacing: -0.01em;
+  margin: 20px 0 32px;
+  font-family: "Saira Variable", Poppins, sans-serif;
+  font-stretch: expanded;
+  font-weight: 300;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+.deps figcaption {
+  margin-top: auto;
 }
 .deps figcaption,
 .fonte {
   font-size: 15px;
-  color: #444;
+  color: var(--sub);
 }
 .deps figcaption b {
-  color: #0a0a0a;
+  color: var(--ink);
+  font-weight: 600;
 }
 .fonte {
-  margin-top: 34px;
+  max-width: 50em;
+  margin-top: 28px;
+}
+.fonte + .fonte {
+  margin-top: 10px;
 }
 .fonte a {
-  color: #0a0a0a;
-  font-weight: 600;
+  margin-right: 22px;
+  color: var(--ink);
   text-underline-offset: 4px;
-}
-.aval :focus-visible {
-  outline-color: #0a0a0a;
 }
 @media (max-width: 760px) {
   .deps {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
   }
 }

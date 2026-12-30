@@ -1,7 +1,8 @@
 ---
 import LinhaDoTempo from "../components/LinhaDoTempo.astro";
-import { sobre } from "../content/site";
+import { motivos, sobre } from "../content/site";
 import Base from "../layouts/Base.astro";
+import "../styles/cartoes.css";
 import "../styles/sobre.css";
 ---
 
@@ -9,6 +10,16 @@ import "../styles/sobre.css";
   <section id="sobre" class="w bio">
     <h1 class="sr">Sobre</h1>
     {sobre.map((p) => <p>{p}</p>)}
+  </section>
+  <section class="w motivos" aria-label="Por que, como e para quem">
+    <div class="cartoes">
+      {motivos.map((m) => (
+        <article>
+          <h2>{m.titulo}</h2>
+          <p>{m.texto}</p>
+        </article>
+      ))}
+    </div>
   </section>
   <LinhaDoTempo />
 </Base>

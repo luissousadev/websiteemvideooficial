@@ -1,42 +1,49 @@
 .projs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.projs article {
+  padding: 12px 12px 28px;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 28px;
+  transition: border-color 0.25s;
+}
+.projs article:hover {
+  border-color: var(--linha-forte);
 }
 .projs img {
   width: 100%;
   aspect-ratio: 16/9;
   object-fit: cover;
   object-position: top;
-  border-radius: 8px;
+  border-radius: 17px;
   background: #1c1c1c;
 }
+.projs article > :not(img) {
+  margin-inline: 14px;
+}
 .projs h3 {
-  margin: 16px 0 6px;
-  font-size: 20px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 350;
 }
 .projs p {
   font-size: 16px;
-  color: #d6d6d6;
+  color: var(--sub);
 }
-.projs small {
-  display: block;
-  margin-top: 8px;
-  font-size: 14px;
-  color: #a5a5a5;
+.projs .tags {
+  margin-top: 18px;
 }
 .projs a {
   display: inline-block;
-  margin-top: 8px;
+  margin-top: 14px;
   font-weight: 600;
   text-underline-offset: 4px;
 }
-@media (max-width: 960px) {
-  .projs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .projs {
     grid-template-columns: minmax(0, 1fr);
   }

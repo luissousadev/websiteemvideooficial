@@ -1,0 +1,69 @@
+.etapas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 20px;
+}
+.etapas li {
+  position: relative;
+  padding: 26px 20px 0 0;
+  border-top: 1px solid var(--linha-forte);
+}
+.etapas li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.etapas .dis {
+  font-size: clamp(38px, 4.4vw, 60px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.etapas h3 {
+  margin-top: 16px;
+  font-size: clamp(20px, 1.9vw, 24px);
+  font-weight: 450;
+}
+.etapas p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--sub);
+}
+.etapas.resumo {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px 0;
+}
+.etapas.resumo li {
+  padding-right: 14px;
+}
+.etapas.resumo .dis {
+  font-size: 34px;
+}
+.etapas.resumo h3 {
+  margin-top: 12px;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 960px) {
+  .etapas.resumo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .etapas,
+  .etapas.resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 0;
+  }
+  .etapas:not(.resumo) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

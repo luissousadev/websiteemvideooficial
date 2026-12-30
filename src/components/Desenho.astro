@@ -1,0 +1,82 @@
+---
+// Desenhos em linha dos serviços: caminhos (estratégia), camadas (produto), conexões (integrações) e curva (design)
+interface Props {
+  numero: number;
+}
+const { numero } = Astro.props;
+const alturas = [40, 100, 160, 220, 280];
+const camadas = [230, 180, 130, 80];
+const pontas = [
+  [60, 60],
+  [60, 260],
+  [340, 60],
+  [340, 260],
+  [200, 34],
+  [200, 286],
+];
+---
+
+<svg class="des" viewBox="0 0 400 320" fill="none" stroke="currentColor" aria-hidden="true">
+  {
+    numero === 0 && (
+      <>
+        {alturas.map((y) => (
+          <>
+            <path d={`M50 160H110C170 160 170 ${y} 230 ${y}H340`} opacity={y === 100 ? 0 : 0.28} />
+            <circle cx="346" cy={y} r="5" opacity={y === 100 ? 0 : 0.4} />
+          </>
+        ))}
+        <path d="M50 160H110C170 160 170 100 230 100H334" stroke-width="2.5" />
+        <path class="luz" d="M50 160H110C170 160 170 100 230 100H334" pathLength="100" stroke-width="6" />
+        <circle cx="44" cy="160" r="7" fill="currentColor" />
+        <circle cx="346" cy="100" r="12" stroke-width="2.5" />
+        <circle cx="346" cy="100" r="4.5" fill="currentColor" />
+      </>
+    )
+  }
+  {
+    numero === 1 &&
+      camadas.map((y, i) => (
+        <path
+          d={`M200 ${y - 58}L330 ${y}L200 ${y + 58}L70 ${y}Z`}
+          fill={i === 3 ? "#f6f6f6" : "#111"}
+          stroke-width="1.5"
+          opacity={0.4 + i * 0.2}
+        />
+      ))
+  }
+  {
+    numero === 2 && (
+      <>
+        {pontas.map(([x, y]) => {
+          const d = x === 200 ? `M200 ${y}V160` : `M${x} ${y}H${x < 200 ? 130 : 270}V160H200`;
+          return (
+            <>
+              <path d={d} opacity="0.35" />
+              <path class="luz" d={d} pathLength="100" stroke-width="3" />
+              <rect x={x - 17} y={y - 17} width="34" height="34" rx="10" fill="#111" stroke-width="1.5" />
+              <circle cx={x} cy={y} r="3.5" fill="currentColor" />
+            </>
+          );
+        })}
+        <rect x="160" y="120" width="80" height="80" rx="22" fill="#f6f6f6" />
+        <path d="M188 148l-13 12 13 12M212 148l13 12-13 12" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </>
+    )
+  }
+  {
+    numero === 3 && (
+      <>
+        <rect x="50" y="50" width="300" height="220" rx="18" opacity="0.35" />
+        <path d="M50 90H350" opacity="0.35" />
+        <path d="M90 230C130 110 250 250 310 130" stroke-width="2.5" />
+        <path class="luz" d="M90 230C130 110 250 250 310 130" pathLength="100" stroke-width="6" />
+        <path d="M90 230L130 124M310 130L250 236" opacity="0.4" stroke-dasharray="4 5" />
+        <circle cx="130" cy="124" r="6" fill="#111" stroke-width="1.5" />
+        <circle cx="250" cy="236" r="6" fill="#111" stroke-width="1.5" />
+        <rect x="81" y="221" width="18" height="18" rx="4" fill="#f6f6f6" />
+        <rect x="301" y="121" width="18" height="18" rx="4" fill="#f6f6f6" />
+      </>
+    )
+  }
+</svg>

@@ -1,23 +1,28 @@
 ---
 import { servicos } from "../content/site";
 import "../styles/servicos.css";
+import Desenho from "./Desenho.astro";
 ---
 
 <section id="servicos" class="w bloco">
-  <h2>O que eu faço</h2>
+  <h2>Da primeira ideia <em>ao produto no ar</em></h2>
   <div class="servs">
     {
-      servicos.map((s) => (
-        <article>
-          <h3>{s.titulo}</h3>
-          <p>{s.resumo}</p>
-          <ul>
-            {s.itens.map((x) => (
-              <li>{x}</li>
-            ))}
-          </ul>
+      servicos.map((s, i) => (
+        <article style={`--i:${i}`}>
+          <div>
+            <h3>{s.titulo}</h3>
+            <p>{s.resumo}</p>
+            <ul class="tags">
+              {s.itens.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+          </div>
+          <Desenho numero={i} />
         </article>
       ))
     }
   </div>
+  <p class="mais"><a href="/servicos">Ver todos os serviços e tecnologias</a></p>
 </section>

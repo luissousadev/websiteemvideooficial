@@ -1,5 +1,5 @@
 // Roteiro do assistente: o que ele responde e para onde cada opção leva.
-import { contatos, servicos } from "./site";
+import { contatos, contratacoes, etapas, reais, ritmos, servicos } from "./site";
 
 export interface Pedido {
   tipo?: string;
@@ -31,6 +31,7 @@ const outra: Opcao = { texto: "Outra pergunta", vai: "inicio" };
 const principais: Opcao[] = [
   { texto: "O que o Luis faz?", vai: "servicos" },
   { texto: "Qual a experiência dele?", vai: "experiencia" },
+  { texto: "Como ele trabalha?", vai: "metodo" },
   { texto: "Ver projetos", vai: "projetos" },
   orcamento,
 ];
@@ -38,7 +39,7 @@ const principais: Opcao[] = [
 export const respostas: Record<string, Resposta> = {
   inicio: { texto: "Oi! Eu sou a versão IA do Luis Sousa. O que você quer saber?", opcoes: principais },
   servicos: {
-    texto: "Ele trabalha em três frentes. Qual combina com você?",
+    texto: "Ele trabalha em quatro frentes. Qual combina com você?",
     opcoes: servicos.map((s, i) => ({ texto: s.titulo, vai: `servico${i}` })),
   },
   ...Object.fromEntries(
@@ -54,6 +55,16 @@ export const respostas: Record<string, Resposta> = {
       },
     ]),
   ),
+  metodo: {
+    texto: "O projeto evolui em versões, da ideia ao lançamento:",
+    lista: etapas.map((e) => e.nome),
+    opcoes: [{ texto: "Ver cada etapa", link: "/como-trabalho" }, { texto: "Formas de contratar", vai: "contratar" }, orcamento],
+  },
+  contratar: {
+    texto: "Dá para contratar o Luis de três formas:",
+    lista: contratacoes.map((c) => `${c.nome}: ${c.texto}`),
+    opcoes: [{ texto: "Ver detalhes", link: "/como-trabalho#contratar" }, orcamento],
+  },
   experiencia: {
     texto: "São mais de 22 anos em tecnologia e 16 em desenvolvimento de sistemas.",
     detalhe: "Já passou por empresas como TOTVS, Capgemini e Reachr, e fundou a Undefined Technology.",
@@ -64,8 +75,8 @@ export const respostas: Record<string, Resposta> = {
     ],
   },
   avaliacoes: {
-    texto: "Ele tem duas avaliações no Upwork, as duas com 5 estrelas.",
-    detalhe: "As duas são do SPOT, um app de aluguel de cadeiras de praia no Rio de Janeiro.",
+    texto: "São mais de 50 avaliações positivas na Workana e duas no Upwork, as duas com 5 estrelas.",
+    detalhe: "As do Upwork são do SPOT, um app de aluguel de cadeiras de praia no Rio de Janeiro.",
     opcoes: [
       { texto: "Ler as avaliações", link: "/#avaliacoes" },
       { texto: "Ver projetos", vai: "projetos" },
@@ -73,16 +84,18 @@ export const respostas: Record<string, Resposta> = {
     ],
   },
   projetos: {
-    texto: "Ele já criou sistemas para clínicas, escolas, lojas e pagamentos, além do app SPOT.",
+    texto: "Ele já criou sistemas para clínicas, escolas, lojas, pagamentos e estatísticas esportivas, além do app SPOT.",
     opcoes: [
       { texto: "Ver no site", link: "/#projetos" },
       { texto: "Quero um projeto assim", vai: "prazo", guarda: { tipo: "Soluções digitais" } },
     ],
   },
   preco: {
-    texto: "Eu não tenho valores aqui: depende do projeto.",
-    detalhe: "Com duas respostas eu preparo a mensagem para você pedir o orçamento.",
-    opcoes: [{ texto: "Vamos lá", vai: "tipo" }, oQueFaz],
+    texto: "O valor é por semana e depende do ritmo de entrega:",
+    lista: ritmos.map(
+      (r) => `${r.nome}: design ${reais(r.precos.Design)}, desenvolvimento ${reais(r.precos.Desenvolvimento)}`,
+    ),
+    opcoes: [{ texto: "Comparar os ritmos", link: "/como-trabalho#ritmos" }, orcamento, oQueFaz],
   },
   tipo: {
     texto: "Vamos lá! Do que você precisa?",
