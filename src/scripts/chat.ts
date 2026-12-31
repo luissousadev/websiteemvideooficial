@@ -1,5 +1,6 @@
 // Conversa com o assistente. Ela continua ao trocar de página e some ao fechar a aba.
 import icone from "../assets/luis-icone.jpg";
+import { iniciarBotao } from "./botao";
 import { montarRecado, respostas, type Opcao, type Pedido } from "../content/conversa";
 import { linkWhatsapp, servicos } from "../content/site";
 import { $, avisar, criar, telaLarga, todos } from "./dom";
@@ -136,7 +137,7 @@ export function abrirChat(o?: Opcao) {
 export const conversar = () => abrirChat({ texto: "Vamos conversar", vai: "tipo" });
 
 export function iniciarChat() {
-  $("fab").addEventListener("click", () => abrirChat());
+  iniciarBotao(() => abrirChat());
   $("cx").addEventListener("click", () => {
     mostrar(false);
     $("fab").focus();

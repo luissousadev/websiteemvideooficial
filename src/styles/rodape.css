@@ -21,15 +21,9 @@
 .copy {
   margin-left: auto;
 }
-/* Abre espaço para o botão do chat */
-@media (max-width: 1440px) {
-  .dir {
-    padding-right: 130px;
-  }
-}
 @media (max-width: 700px) {
   .dir {
-    padding: 14px 100px 18px 20px;
+    padding: 14px 20px 18px;
   }
   .copy {
     margin: 0;
