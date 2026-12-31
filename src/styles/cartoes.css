@@ -10,7 +10,7 @@
   max-width: 34em;
   margin-top: 24px;
   font-size: clamp(17px, 1.5vw, 20px);
-  color: #cfcfcf;
+  color: #d3dadd;
 }
 .cartoes {
   display: grid;
@@ -25,6 +25,10 @@
   background: var(--painel);
   border: 1px solid var(--linha);
   border-radius: 28px;
+  transition: border-color 0.25s;
+}
+.cartoes > :hover {
+  border-color: var(--linha-forte);
 }
 .cartoes h3 {
   font-size: clamp(22px, 2.2vw, 28px);
@@ -36,6 +40,7 @@
   color: var(--sub);
 }
 .cartoes .lema {
+  color: var(--azul-claro);
   margin-top: 6px;
   font-size: 14px;
 }
@@ -52,7 +57,7 @@
   border-top: 1px solid var(--linha);
   font-size: 15px;
   line-height: 1.45;
-  color: #d6d6d6;
+  color: #d3dadd;
 }
 .cartoes .itens li:last-child {
   padding-bottom: 0;
@@ -112,7 +117,7 @@
   font-size: 21px;
   font-weight: 400;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: var(--azul-claro);
 }
 /* Cartões estreitos: o preço cabe na mesma linha */
 @media (max-width: 400px), (min-width: 1061px) and (max-width: 1180px) {

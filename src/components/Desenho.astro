@@ -39,7 +39,7 @@ const pontas = [
       camadas.map((y, i) => (
         <path
           d={`M200 ${y - 58}L330 ${y}L200 ${y + 58}L70 ${y}Z`}
-          fill={i === 3 ? "#f6f6f6" : "#111"}
+          fill={i === 3 ? "#007a93" : "#212527"}
           stroke-width="1.5"
           opacity={0.4 + i * 0.2}
         />
@@ -54,13 +54,13 @@ const pontas = [
             <>
               <path d={d} opacity="0.35" />
               <path class="luz" d={d} pathLength="100" stroke-width="3" />
-              <rect x={x - 17} y={y - 17} width="34" height="34" rx="10" fill="#111" stroke-width="1.5" />
+              <rect x={x - 17} y={y - 17} width="34" height="34" rx="10" fill="#212527" stroke-width="1.5" />
               <circle cx={x} cy={y} r="3.5" fill="currentColor" />
             </>
           );
         })}
-        <rect x="160" y="120" width="80" height="80" rx="22" fill="#f6f6f6" />
-        <path d="M188 148l-13 12 13 12M212 148l13 12-13 12" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="160" y="120" width="80" height="80" rx="22" fill="#007a93" stroke="none" />
+        <path d="M188 148l-13 12 13 12M212 148l13 12-13 12" stroke="#f9fafb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
       </>
     )
   }
@@ -72,10 +72,10 @@ const pontas = [
         <path d="M90 230C130 110 250 250 310 130" stroke-width="2.5" />
         <path class="luz" d="M90 230C130 110 250 250 310 130" pathLength="100" stroke-width="6" />
         <path d="M90 230L130 124M310 130L250 236" opacity="0.4" stroke-dasharray="4 5" />
-        <circle cx="130" cy="124" r="6" fill="#111" stroke-width="1.5" />
-        <circle cx="250" cy="236" r="6" fill="#111" stroke-width="1.5" />
-        <rect x="81" y="221" width="18" height="18" rx="4" fill="#f6f6f6" />
-        <rect x="301" y="121" width="18" height="18" rx="4" fill="#f6f6f6" />
+        <circle cx="130" cy="124" r="6" fill="#212527" stroke-width="1.5" />
+        <circle cx="250" cy="236" r="6" fill="#212527" stroke-width="1.5" />
+        <rect x="81" y="221" width="18" height="18" rx="4" fill="#3dbbd3" stroke="none" />
+        <rect x="301" y="121" width="18" height="18" rx="4" fill="#3dbbd3" stroke="none" />
       </>
     )
   }

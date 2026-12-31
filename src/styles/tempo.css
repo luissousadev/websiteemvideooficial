@@ -16,13 +16,18 @@
 #tempo .row button[aria-pressed="true"] {
   opacity: 1;
 }
+#tempo .row button:hover {
+  opacity: 1;
+  background: var(--pilula);
+  border-color: var(--pilula-borda);
+}
 #fe[aria-pressed="true"] {
-  border-color: #fff;
-  background: #fff;
-  color: #0a0a0a;
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--branco);
 }
 #ft2[aria-pressed="true"] {
-  background: #333;
+  border-color: var(--azul-claro);
 }
 .lt {
   position: relative;
@@ -63,8 +68,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid #fff;
-  background: radial-gradient(#fff 32%, #080808 38%);
+  border: 2px solid var(--azul-claro);
+  background: radial-gradient(var(--azul-claro) 32%, var(--preto) 38%);
   justify-self: center;
   z-index: 1;
 }
@@ -77,8 +82,8 @@
     opacity 0.35s;
 }
 .m.e {
-  background: #f2f2f2;
-  color: #0a0a0a;
+  background: var(--azul);
+  color: var(--branco);
 }
 .m.t {
   background: var(--painel);
@@ -88,15 +93,15 @@
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: #0a0a0a;
-  color: #fff;
+  background: var(--branco);
+  color: var(--azul);
   display: grid;
   place-items: center;
   margin-bottom: 12px;
 }
 .m.t i {
-  background: #262626;
-  color: #fff;
+  background: var(--azul-fundo);
+  color: var(--azul-claro);
 }
 .m i svg {
   width: 34px;

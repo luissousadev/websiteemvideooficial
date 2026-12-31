@@ -19,7 +19,7 @@
   object-fit: cover;
   object-position: top;
   border-radius: 17px;
-  background: #1c1c1c;
+  background: #272c2f;
 }
 .projs article > :not(img) {
   margin-inline: 14px;
@@ -42,6 +42,7 @@
   margin-top: 14px;
   font-weight: 600;
   text-underline-offset: 4px;
+  text-decoration-color: var(--azul-claro);
 }
 @media (max-width: 760px) {
   .projs {

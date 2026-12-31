@@ -1,8 +1,8 @@
 dialog {
   border: 0;
   padding: 0;
-  color: #fff;
-  background: #101010;
+  color: var(--branco);
+  background: var(--preto);
 }
 #film,
 #texto {
@@ -52,7 +52,7 @@ dialog {
 #fs .gl {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 72% 42%, #4a4a4a88, #0000 55%);
+  background: radial-gradient(circle at 72% 42%, #007a9388, #0000 55%);
 }
 .off #fs img {
   animation-play-state: paused;
@@ -67,8 +67,8 @@ dialog {
 }
 .tri b {
   font-weight: 700;
-  background: #f2f2f2;
-  color: #0a0a0a;
+  background: var(--azul);
+  color: var(--branco);
   border-radius: 10px;
   padding: 24px 26px;
   font-size: clamp(20px, 2.4vw, 30px);
@@ -81,7 +81,7 @@ dialog {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #0b0b0bf2 20%, #0b0b0b00 62%), linear-gradient(to top, #0b0b0b 12%, #0b0b0b00 45%);
+    linear-gradient(90deg, #1a1a1af2 20%, #1a1a1a00 62%), linear-gradient(to top, #1a1a1a 12%, #1a1a1a00 45%);
   pointer-events: none;
 }
 #fb {
@@ -138,7 +138,7 @@ dialog {
   display: block;
   height: 100%;
   width: 0;
-  background: #fff;
+  background: var(--azul-claro);
 }
 #tm {
   font-size: 15px;
@@ -171,12 +171,12 @@ dialog {
     top: 12%;
   }
   #film::after {
-    background: linear-gradient(to top, #0b0b0b 34%, #0b0b0b00 66%);
+    background: linear-gradient(to top, #1a1a1a 34%, #1a1a1a00 66%);
   }
 }
 #texto {
-  background: #fff;
-  color: #181818;
+  background: var(--preto);
+  color: var(--branco);
 }
 #texto article {
   max-width: 720px;
@@ -190,17 +190,18 @@ dialog {
   font-weight: 600;
   font-size: 25px;
   margin: 32px 0 6px;
-  color: #111;
+  color: var(--azul-claro);
 }
 #texto li,
 #texto p {
   margin-bottom: 8px;
 }
 #texto button {
-  background: #111;
+  border: 1px solid var(--linha-forte);
 }
 #texto button:hover {
-  background: #3a3a3a;
+  background: var(--pilula);
+  border-color: var(--pilula-borda);
 }
 #tst {
   position: fixed;
@@ -210,8 +211,8 @@ dialog {
   translate: -50%;
   width: max-content;
   max-width: calc(100% - 40px);
-  background: #fff;
-  color: #111;
+  background: var(--branco);
+  color: var(--preto);
   border-radius: 10px;
   padding: 13px 18px;
   font-size: 15px;
@@ -219,4 +220,11 @@ dialog {
 }
 #texto .tt {
   font-size: clamp(32px, 4.4vw, 52px);
+}
+#fq {
+  background: var(--azul-degrade);
+  color: var(--branco);
+}
+#fq:hover {
+  background: var(--azul);
 }

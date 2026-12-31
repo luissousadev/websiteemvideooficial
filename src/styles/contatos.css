@@ -23,16 +23,17 @@
   background: var(--painel);
   transition: border-color 0.2s;
   text-align: left;
-  color: #fff;
+  color: var(--branco);
   font: 500 17px Poppins;
 }
 .lk > *:hover {
-  border-color: #fff;
+  background: var(--pilula);
+  border-color: var(--pilula-borda);
 }
 .lk small {
   display: block;
   font-size: 13px;
-  color: #c8c8c8;
+  color: var(--sub);
   line-height: 1.2;
 }
 .lk span {
@@ -45,4 +46,10 @@
 #contatos h1:not(.sr) {
   margin-bottom: 26px;
   text-align: center;
+}
+.lk svg {
+  color: var(--azul-claro);
+}
+.lk > :hover svg {
+  color: var(--azul-claro);
 }

@@ -12,7 +12,7 @@ const pagina = Astro.url.pathname.replace(/\.html$|\/$/g, "") || "/";
     <nav id="nav" aria-label="Principal">
       {
         menu.map((m) => (
-          <a href={m.link} class:list={{ ct: m.link === "/contatos" }} aria-current={m.link === pagina ? "page" : undefined}>
+          <a href={m.link} class:list={{ ct: m.link === "/contatos", ativo: m.link === pagina }} aria-current={m.link === pagina ? "page" : undefined}>
             <Icone nome={m.icone} />
             {m.nome}
           </a>

@@ -1,7 +1,14 @@
 ---
+import type { ImageMetadata } from "astro";
 import { inicio, linkWhatsapp, site } from "../content/site";
 import "../styles/inicio.css";
 import Icone from "./Icone.astro";
+
+const logos = import.meta.glob<{ default: ImageMetadata }>("../assets/empresas/*.webp", { eager: true });
+const empresas = inicio.empresas.map(({ nome, logo }) => ({
+  nome,
+  img: logos[`../assets/empresas/${logo}.webp`].default,
+}));
 ---
 
 <section id="home" class="hero">
@@ -34,11 +41,31 @@ import Icone from "./Icone.astro";
         ))
       }
     </dl>
-    <div class="emp">
-      <p>Experiência em</p>
-      <ul>
-        {inicio.empresas.map((e) => <li>{e}</li>)}
-      </ul>
+  </div>
+  <div class="emp">
+    <h2>Empresas que <em>já me contrataram</em></h2>
+    <div class="passa">
+      {
+        [false, true].map((copia) => (
+          <ul aria-hidden={copia ? "true" : undefined}>
+            {empresas.map(({ nome, img }) => (
+              <li>
+                <img
+                  src={img.src}
+                  alt={copia ? "" : nome}
+                  width={Math.round(img.width / 2)}
+                  height={Math.round(img.height / 2)}
+                  decoding="async"
+                />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
     </div>
+    <button id="pausa-emp" aria-label="Pausar as logos">
+      <Icone nome="pause" />
+      <Icone nome="play" />
+    </button>
   </div>
 </section>

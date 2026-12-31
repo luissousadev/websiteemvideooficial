@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #080808d9;
+  background: #1a1a1ae0;
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--linha);
 }
@@ -25,22 +25,28 @@
   line-height: 1.2;
   font-stretch: expanded;
   text-decoration: none;
-  padding: 11px 15px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
   border-radius: 30px;
+  color: #c3cbce;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 #nav a svg {
   display: none;
 }
-#nav a:hover {
-  color: #fff;
-}
-#nav a[aria-current="page"] {
-  color: #fff;
-}
 #nav .ct {
-  border: 1px solid var(--linha-forte);
+  border-color: var(--linha-forte);
   padding-inline: 26px;
   margin-left: 8px;
+}
+#nav a:hover,
+#nav a.ativo {
+  background: var(--pilula);
+  border-color: var(--pilula-borda);
+  color: var(--branco);
 }
 #mb {
   display: none;
@@ -65,7 +71,7 @@
     align-items: stretch;
     gap: 4px;
     padding: 70px 18px 24px;
-    background: #121212;
+    background: #1e2224;
     border: 1px solid var(--linha);
     border-top: 0;
     border-radius: 0 0 var(--raio) var(--raio);
@@ -86,12 +92,10 @@
     width: 18px;
     height: 18px;
   }
-  #nav a[aria-current="page"] {
-    background: #fff;
-    color: #0a0a0a;
+  #nav .ct:not(.ativo, :hover) {
+    border-color: transparent;
   }
   #nav .ct {
-    border: 0;
     margin: 0;
     padding-inline: 16px;
   }
@@ -102,10 +106,4 @@
   body.menu footer {
     filter: blur(5px);
   }
-}
-#nav a:not([aria-current]) {
-  color: #b8b8b8;
-}
-#nav a:not([aria-current]):hover {
-  color: #fff;
 }

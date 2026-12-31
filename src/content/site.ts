@@ -46,10 +46,31 @@ export const inicio = {
     "Transformo ideias em aplicativos, sistemas web e soluções com inteligência artificial. Do primeiro rascunho ao produto no ar.",
   fatos: [
     { valor: "22+", texto: "anos em tecnologia" },
-    { valor: "16", texto: "anos desenvolvendo sistemas" },
-    { valor: "50+", texto: "avaliações positivas na Workana" },
+    { valor: "16+", texto: "anos desenvolvendo sistemas" },
+    { valor: "135+", texto: "projetos entregues" },
+    { valor: "110+", texto: "feedbacks na Workana e Upwork" },
   ],
-  empresas: ["TOTVS", "Capgemini", "Reachr", "Undefined Technology"],
+  // `logo` é o nome do arquivo em src/assets/empresas (branco, fundo transparente, 2x o tamanho exibido).
+  empresas: [
+    { nome: "TOTVS", logo: "totvs" },
+    { nome: "Capgemini", logo: "capgemini" },
+    { nome: "Reachr", logo: "reachr" },
+    { nome: "LINX", logo: "linx" },
+    { nome: "Mercedes", logo: "mercedes" },
+    { nome: "Crefisa", logo: "crefisa" },
+    { nome: "GOL Linhas Aéreas", logo: "gol" },
+    { nome: "CM Capital", logo: "cm-capital" },
+    { nome: "Rede Globo", logo: "globo" },
+    { nome: "Banco BTG", logo: "btg" },
+    { nome: "Banco ABC", logo: "abc" },
+    { nome: "Banco Mercantil", logo: "mercantil" },
+    { nome: "Banco Fibra", logo: "fibra" },
+    { nome: "Sírio-Libanês", logo: "sirio-libanes" },
+    { nome: "WeVets", logo: "wevets" },
+    { nome: "iFood", logo: "ifood" },
+    { nome: "Prodesp", logo: "prodesp" },
+    { nome: "Avansys Tecnologia", logo: "avansys" },
+  ],
 };
 
 export interface Servico {
@@ -337,7 +358,7 @@ export const projetos: Projeto[] = [
 ];
 
 export const sobre = [
-  "Sou Software Developer, bacharel em Ciência da Computação, com mais de 22 anos em tecnologia e 16 dedicados ao desenvolvimento de sistemas.",
+  "Sou Software Developer, bacharel em Ciência da Computação, com mais de 22 anos em tecnologia e mais de 16 dedicados ao desenvolvimento de sistemas.",
   "Minha trajetória começou ainda na adolescência, quando montei uma LAN house com meu pai e aprendi na prática que tecnologia vai muito além do código: é sobre visão, estratégia e impacto real.",
   "Hoje, atuo como consultor, mentor e desenvolvedor estratégico, alguém que conecta o mundo dos negócios ao plano digital. Traduzo ideias complexas em soluções claras, escaláveis e humanas, ajudando empreendedores e empresas a transformarem seus projetos em realidades vivas.",
   "Não sou apenas um programador. Sou o Mago do Código, um facilitador entre o caos e a solução, entre o invisível e o palpável. Minha missão é transformar dores digitais em resultados concretos, com sabedoria, autenticidade e propósito.",

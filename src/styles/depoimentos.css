@@ -23,6 +23,7 @@
 .est {
   font-size: 18px;
   letter-spacing: 4px;
+  color: var(--azul-claro);
 }
 .deps blockquote {
   margin: 20px 0 32px;

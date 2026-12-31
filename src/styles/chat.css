@@ -13,7 +13,7 @@
   width: var(--lado);
   height: var(--lado);
   padding: 5px;
-  background: #fff;
+  background: var(--branco);
   border-radius: 50% 50% 50% 12px;
   box-shadow: 0 6px 24px #000b;
   transition: transform 0.18s;
@@ -48,8 +48,8 @@ body.menu #fab {
   width: 23px;
   height: 23px;
   border-radius: 50%;
-  background: #fff;
-  border: 3px solid #0a0a0a;
+  background: var(--azul-claro);
+  border: 3px solid var(--preto);
 }
 .ty {
   position: absolute;
@@ -58,8 +58,8 @@ body.menu #fab {
   display: flex;
   gap: 5px;
   padding: 11px 13px;
-  background: #fff;
-  border: 2px solid #0a0a0a;
+  background: var(--branco);
+  border: 2px solid var(--preto);
   border-radius: 16px 16px 4px 16px;
 }
 .ty i,
@@ -67,7 +67,7 @@ body.menu #fab {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--azul-claro);
   animation: ty 1.3s ease-in-out infinite;
 }
 .ty i:nth-child(2),
@@ -97,7 +97,7 @@ body.menu #fab {
   bottom: 20px;
   width: 410px;
   height: min(700px, 100% - 40px);
-  background: #0e0e0e;
+  background: var(--preto);
   border: 1px solid var(--linha-forte);
   border-radius: var(--raio);
   overflow: hidden;
@@ -150,7 +150,8 @@ body.menu #fab {
   border: 1px solid var(--linha);
 }
 #ch button:hover {
-  border-color: #fff;
+  background: var(--pilula);
+  border-color: var(--pilula-borda);
 }
 #log {
   flex: 1;
@@ -167,8 +168,8 @@ body.menu #fab {
 .me {
   align-self: flex-end;
   max-width: 82%;
-  background: #fff;
-  color: #0a0a0a;
+  background: var(--azul);
+  color: var(--branco);
   border-radius: 16px 16px 4px 16px;
   padding: 10px 15px;
   font-size: 16px;
@@ -190,7 +191,7 @@ body.menu #fab {
   min-height: var(--foto);
   display: grid;
   align-content: center;
-  background: #1e1e1e;
+  background: #272c2f;
   border-radius: 16px 16px 16px 4px;
   padding: 11px 15px;
   font-size: 16px;
@@ -199,12 +200,12 @@ body.menu #fab {
   margin: 8px 0 0;
   padding-left: 18px;
   font-size: 15px;
-  color: #dbdbdb;
+  color: #d3dadd;
 }
 .bub p + p {
   margin-top: 7px;
   font-size: 15px;
-  color: #cdcdcd;
+  color: #d3dadd;
 }
 .dots {
   display: flex;
@@ -214,7 +215,7 @@ body.menu #fab {
 .bub blockquote {
   margin: 10px 0 0;
   padding: 12px;
-  background: #3d3d3d;
+  background: var(--azul-fundo);
   border-radius: 10px;
   font-size: 15px;
 }
@@ -228,11 +229,11 @@ body.menu #fab {
   font: 500 15px Poppins;
   padding: 9px 14px;
   border-radius: 22px;
-  border: 1.5px solid #8a8a8a;
-  color: #fff;
+  border: 1.5px solid var(--azul-claro);
+  color: var(--branco);
 }
 #chips > :hover {
-  background: #3a3a3a;
+  background: var(--pilula);
 }
 #chips a {
   text-decoration: none;
@@ -241,54 +242,59 @@ body.menu #fab {
   align-items: center;
 }
 #chips .wa {
-  background: #fff;
-  border-color: #fff;
-  color: #0a0a0a;
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--preto);
 }
 #chips .wa:hover {
-  background: #d4d4d4;
+  background: var(--verde-claro);
 }
 #say {
   display: flex;
   gap: 8px;
   padding: 10px 16px 4px;
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--linha);
 }
 #q {
   flex: 1;
   font:
     16px Poppins,
     sans-serif;
-  color: #fff;
-  background: #272727;
-  border: 1.5px solid #656565;
+  color: var(--branco);
+  background: #272c2f;
+  border: 1.5px solid #6f7c81;
   border-radius: 24px;
   padding: 10px 16px;
   min-height: 46px;
 }
 #q::placeholder {
-  color: #b2b2b2;
+  color: var(--sub);
 }
 #send {
   width: 46px;
   padding: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #0a0a0a;
+  background: var(--azul-degrade);
+  color: var(--branco);
+  box-shadow: var(--brilho);
   flex: none;
 }
+#send:hover {
+  background: var(--azul);
+}
 #send:disabled {
+  box-shadow: none;
   opacity: 0.45;
 }
 #sim {
   padding: 2px 16px 10px;
   font-size: 13px;
-  color: #b1b1b1;
+  color: var(--sub);
 }
 .ty i {
   width: 8px;
   height: 8px;
-  background: #0a0a0a;
+  background: var(--azul);
 }
 .bub.dots {
   display: flex;

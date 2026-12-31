@@ -1,11 +1,25 @@
 :root {
   color-scheme: dark;
-  --fundo: #080808;
-  --painel: #111;
-  --linha: #ffffff21;
-  --linha-forte: #ffffff52;
-  --ink: #f6f6f6;
-  --sub: #adadad;
+  /* Paleta da marca */
+  --azul: #007a93; /* Azul Sabedoria Ativa: fundos e formas */
+  --verde: #22c55e; /* Verde Flow: só nos botões do WhatsApp */
+  --preto: #1a1a1a; /* Preto Profundo */
+  --branco: #f9fafb; /* Branco Suave */
+  /* Tons derivados da paleta */
+  --azul-claro: #3dbbd3; /* o azul da marca, clareado para textos e linhas finas */
+  --azul-fundo: #0e3a44;
+  --azul-degrade: linear-gradient(135deg, #0089a5, #00667b);
+  /* Pílula do menu e dos botões: ao passar o mouse e no item ativo */
+  --pilula: #007a9347;
+  --pilula-borda: #3dbbd3a6;
+  --brilho: 0 0 18px #3dbbd36b;
+  --verde-claro: #4ade80;
+  --fundo: var(--preto);
+  --painel: #212527;
+  --linha: #f9fafb1f;
+  --linha-forte: #3dbbd36b;
+  --ink: var(--branco);
+  --sub: #b3babd;
   --raio: 24px;
 }
 * {
@@ -84,7 +98,7 @@ button,
   line-height: 1.2;
   font-stretch: expanded;
   letter-spacing: -0.01em;
-  color: #fff;
+  color: var(--branco);
   background: none;
   border: 0;
   border-radius: 99px;
@@ -98,20 +112,26 @@ button,
   gap: 9px;
 }
 .pri {
-  background: #fff;
-  color: #0a0a0a;
-  transition: background 0.2s;
+  background: var(--verde);
+  color: var(--preto);
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
 }
 .pri:hover {
-  background: #d4d4d4;
+  background: var(--verde-claro);
+  box-shadow: 0 0 0 4px #22c55e40;
 }
 .lin {
   border: 1px solid var(--linha-forte);
-  background: #0808088c;
-  transition: border-color 0.2s;
+  background: #1a1a1a8c;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 .lin:hover {
-  border-color: #fff;
+  background: var(--pilula);
+  border-color: var(--pilula-borda);
 }
 .pl {
   padding: 6px 4px;
@@ -122,10 +142,10 @@ button,
   flex: none;
 }
 .pl:hover {
-  color: #bdbdbd;
+  color: var(--azul-claro);
 }
 :focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--azul-claro);
   outline-offset: 3px;
 }
 svg.i {
@@ -199,7 +219,20 @@ main {
   font-size: 14px;
   line-height: 1.3;
   padding: 7px 14px;
-  border: 1px solid var(--linha);
+  border: 1px solid #007a9399;
+  background: #007a9324;
   border-radius: 99px;
-  color: #d6d6d6;
+  color: #d3dadd;
+}
+/* Links no meio do texto */
+main p a:not(.btn),
+main li a:not(.btn) {
+  text-decoration-color: var(--azul-claro);
+}
+main p a:not(.btn):hover {
+  color: var(--azul-claro);
+}
+::selection {
+  background: var(--azul);
+  color: var(--branco);
 }

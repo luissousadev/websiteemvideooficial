@@ -66,7 +66,7 @@ export const respostas: Record<string, Resposta> = {
     opcoes: [{ texto: "Ver detalhes", link: "/como-trabalho#contratar" }, orcamento],
   },
   experiencia: {
-    texto: "São mais de 22 anos em tecnologia e 16 em desenvolvimento de sistemas.",
+    texto: "São mais de 22 anos em tecnologia e mais de 16 em desenvolvimento de sistemas.",
     detalhe: "Já passou por empresas como TOTVS, Capgemini e Reachr, e fundou a Undefined Technology.",
     opcoes: [
       { texto: "Ver avaliações", vai: "avaliacoes" },
@@ -75,7 +75,7 @@ export const respostas: Record<string, Resposta> = {
     ],
   },
   avaliacoes: {
-    texto: "São mais de 50 avaliações positivas na Workana e duas no Upwork, as duas com 5 estrelas.",
+    texto: "São mais de 110 feedbacks na Workana e no Upwork.",
     detalhe: "As do Upwork são do SPOT, um app de aluguel de cadeiras de praia no Rio de Janeiro.",
     opcoes: [
       { texto: "Ler as avaliações", link: "/#avaliacoes" },

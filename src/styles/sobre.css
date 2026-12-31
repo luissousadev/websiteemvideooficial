@@ -19,7 +19,7 @@
   margin-bottom: 40px;
 }
 .bio p ~ p {
-  color: #cfcfcf;
+  color: #d3dadd;
 }
 .motivos {
   padding-bottom: clamp(40px, 6vw, 80px);
