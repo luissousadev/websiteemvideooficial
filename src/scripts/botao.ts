@@ -88,6 +88,10 @@ export function iniciarBotao(abrir: () => void) {
     irPara(botao.offsetLeft + passo[0], botao.offsetTop + passo[1]);
   });
 
+  // Nas páginas com campo de texto, o botão começa no canto para não cobrir o que a pessoa escreve
+  const noCanto = document.body.classList.contains("chat-canto");
+  if (noCanto) colocar(1, 1);
+
   // O lugar escolhido vale só até a próxima carga: toda página abre com o botão no centro da tela.
   // Ao voltar pelo histórico, o navegador pode devolver a página como estava; aqui ela também recomeça.
   addEventListener("pageshow", (e) => {
@@ -96,5 +100,6 @@ export function iniciarBotao(abrir: () => void) {
     for (const nome of ["--fx", "--fy"]) document.documentElement.style.removeProperty(nome);
     $("chat").classList.remove("esq");
     arrumar();
+    if (noCanto) colocar(1, 1);
   });
 }

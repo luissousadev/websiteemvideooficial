@@ -14,8 +14,10 @@ interface Props {
   titulo?: string;
   descricao?: string;
   indexar?: boolean;
+  /** O botão do chat começa no canto, e não no centro: páginas com campo de texto */
+  chatNoCanto?: boolean;
 }
-const { titulo, descricao = site.descricao, indexar = true } = Astro.props;
+const { titulo, descricao = site.descricao, indexar = true, chatNoCanto = false } = Astro.props;
 const tituloFinal = titulo ? `${titulo} | ${site.nome}` : site.titulo;
 const endereco = new URL(Astro.url.pathname, Astro.site);
 const pessoa = {
@@ -51,7 +53,7 @@ const pessoa = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(pessoa)} />
   </head>
-  <body>
+  <body class:list={{ "chat-canto": chatNoCanto }}>
     <Topo />
     <main><slot /></main>
     <Rodape />

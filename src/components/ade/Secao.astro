@@ -1,0 +1,38 @@
+---
+// Uma seção da página montada: título, itens do catálogo e o caminho para a página completa.
+// Sem `ids`, sai vazia: é a forma usada pela página sob medida, que põe os itens depois.
+import { componentes, type Componente } from "../../ade/contrato";
+import "../../styles/cartoes.css";
+import "../../styles/contatos.css";
+import "../../styles/depoimentos.css";
+import "../../styles/etapas.css";
+import "../../styles/inicio.css";
+import "../../styles/portfolio.css";
+import Bloco from "./Bloco.astro";
+
+interface Props {
+  componente: Componente;
+  ids?: string[];
+}
+const { componente, ids = [] } = Astro.props;
+const { titulo, forte, link, ver } = componentes[componente];
+
+const grade: Partial<Record<Componente, { tag: string; classe: string }>> = {
+  case_study: { tag: "div", classe: "projs" },
+  testimonials: { tag: "div", classe: "deps" },
+  process_steps: { tag: "ol", classe: "etapas" },
+  facts: { tag: "dl", classe: "numeros" },
+  companies: { tag: "div", classe: "" },
+  contact_channels: { tag: "div", classe: "lk" },
+  about: { tag: "div", classe: "textos" },
+  client_story: { tag: "div", classe: "historia" },
+};
+const { tag, classe } = grade[componente] ?? { tag: "div", classe: "cartoes" };
+const Grade = tag as "div";
+---
+
+<section class="w bloco montado" data-componente={componente}>
+  <h2>{titulo} <em>{forte}</em></h2>
+  <Grade class={classe} data-grade>{ids.map((id) => <Bloco id={id} />)}</Grade>
+  <p class="mais"><a href={link}>{ver}</a></p>
+</section>

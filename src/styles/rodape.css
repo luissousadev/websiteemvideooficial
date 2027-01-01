@@ -8,14 +8,16 @@
   font-size: 14px;
   color: var(--sub);
 }
-.dir button {
+.dir button,
+.dir a {
   font: 500 14px Poppins;
   padding: 8px 2px;
   text-decoration: underline;
   text-underline-offset: 4px;
   color: #d3dadd;
 }
-.dir button:hover {
+.dir button:hover,
+.dir a:hover {
   color: var(--azul-claro);
 }
 .copy {

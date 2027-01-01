@@ -1,0 +1,26 @@
+---
+// Chamada final das páginas adaptadas. A mensagem do WhatsApp diz de qual jornada a pessoa veio.
+import { linkWhatsapp } from "../../content/site";
+import "../../styles/chamada.css";
+import Icone from "../Icone.astro";
+
+interface Props {
+  titulo: [string, string];
+  rotulo: string;
+  mensagem: string;
+}
+const { titulo, rotulo, mensagem } = Astro.props;
+---
+
+<section class="chamada">
+  <div class="w">
+    <h2>{titulo[0]} <em>{titulo[1]}</em></h2>
+    <p>A conversa é direto comigo, pelo WhatsApp.</p>
+    <div class="row">
+      <a class="btn" href={linkWhatsapp(mensagem)} target="_blank" rel="noopener" data-final>
+        <Icone nome="whatsapp" /><span>{rotulo}</span>
+      </a>
+      <a href="/contatos">Outros contatos</a>
+    </div>
+  </div>
+</section>

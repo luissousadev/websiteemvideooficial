@@ -1,0 +1,45 @@
+---
+import { nomeDe, personas, type Persona } from "../../ade/personas";
+import Final from "../../components/ade/Final.astro";
+import Jornadas from "../../components/ade/Jornadas.astro";
+import Secao from "../../components/ade/Secao.astro";
+import Base from "../../layouts/Base.astro";
+import "../../styles/ade.css";
+
+export const getStaticPaths = () => personas.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+interface Props {
+  p: Persona;
+}
+const { p } = Astro.props;
+---
+
+<Base titulo={nomeDe(p)} descricao={`${p.publico} ${p.promessa}`} chatNoCanto>
+  <Jornadas atual="perfis" />
+  <section class="w abre">
+    <p class="para">{p.publico}</p>
+    <h1>{p.rotulo[0]} <em>{p.rotulo[1]}</em></h1>
+    <p>{p.promessa}</p>
+  </section>
+  <section class="w duvidas" aria-label="Dúvidas comuns">
+    <dl>
+      {
+        p.duvidas.map((d) => (
+          <div>
+            <dt>{d.pergunta}</dt>
+            <dd>{d.resposta}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+  {p.secoes.map((s) => <Secao componente={s.component} ids={s.contentIds} />)}
+  <Final titulo={p.cta.titulo} rotulo={p.cta.label} mensagem={p.cta.mensagem} />
+  <nav class="w trocar" aria-label="Outros perfis">
+    <h2>Não é bem isso?</h2>
+    <ul class="idas">
+      {personas.filter((x) => x !== p).map((x) => <li><a href={`/perfis/${x.slug}`}>{nomeDe(x)}</a></li>)}
+      <li><a href="/perfis#combinar">Combinar dois ou mais perfis</a></li>
+      <li><a href="/sob-medida">Descrever com as minhas palavras</a></li>
+    </ul>
+  </nav>
+</Base>

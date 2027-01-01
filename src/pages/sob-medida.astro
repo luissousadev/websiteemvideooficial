@@ -1,0 +1,98 @@
+---
+import { catalogo, buscar } from "../ade/catalogo";
+import { componentes, type Componente } from "../ade/contrato";
+import { nomeDe, personas } from "../ade/personas";
+import Bloco from "../components/ade/Bloco.astro";
+import Final from "../components/ade/Final.astro";
+import Jornadas from "../components/ade/Jornadas.astro";
+import Secao from "../components/ade/Secao.astro";
+import Base from "../layouts/Base.astro";
+import "../styles/ade.css";
+
+const exemplos = [
+  "Tenho uma clínica e quero um sistema de agendamento. Quanto custa?",
+  "Quero criar um aplicativo do zero, mas não sei por onde começar",
+  "Meu time precisa de reforço em React e C#",
+  "Quero automatizar o atendimento com um chatbot, só um resumo",
+];
+const ajustes = [
+  { nome: "Mais resumido", frase: "Quero um resumo" },
+  { nome: "Mais detalhes", frase: "Quero mais detalhes" },
+  { nome: "Incluir preços", frase: "Inclua preços" },
+  { nome: "Sem preços", frase: "Sem preços" },
+  { nome: "Ver avaliações", frase: "Inclua avaliações" },
+  { nome: "Ver tecnologias", frase: "Inclua tecnologias" },
+];
+---
+
+<Base titulo="Sob medida" descricao="Descreva o que você procura e veja uma página montada com o conteúdo do site de Luis Sousa que responde ao seu pedido." chatNoCanto>
+  <Jornadas atual="sob-medida" />
+  <section class="w abre pedido">
+    <h1>Me conte <em>o que você procura</em></h1>
+    <p>Escreva do seu jeito. Eu separo o que responde ao seu pedido e monto uma página com isso.</p>
+    <form id="ade-form">
+      <label class="sr" for="ade-texto">O que você procura?</label>
+      <textarea id="ade-texto" rows="3" maxlength="400" required placeholder="Ex.: tenho uma loja e quero controlar o estoque"></textarea>
+      <button class="lin">Montar a minha página</button>
+    </form>
+    <div id="ade-exemplos">
+      <p>Ou comece por um exemplo:</p>
+      <ul class="opcoes">{exemplos.map((x) => <li><button type="button" data-frase={x}>{x}</button></li>)}</ul>
+    </div>
+    <p class="aviso" id="ade-aviso">
+      Versão de teste: a página é montada por regras, com textos que já estão neste site. Ainda não é um modelo de IA. O que você escreve não sai do seu navegador.
+    </p>
+    <noscript><p class="aviso">Esta página precisa de JavaScript. Sem ele, veja os <a href="/perfis">perfis prontos</a> ou o <a href="/">site completo</a>.</p></noscript>
+  </section>
+
+  <p id="ade-status" class="sr" role="status"></p>
+
+  <section id="ade-duvida" class="w" hidden>
+    <h2 tabindex="-1">Me ajude a <em>entender melhor</em></h2>
+    <p>Não encontrei no site algo ligado a esse pedido. Qual destes chega mais perto?</p>
+    <ul class="idas">
+      {personas.map((p) => <li><a href={`/perfis/${p.slug}`}>{nomeDe(p)}</a></li>)}
+      <li><a href="/">Ver o site completo</a></li>
+      <li><a href="/contatos">Perguntar direto ao Luis</a></li>
+    </ul>
+  </section>
+
+  <div id="ade-pagina" hidden>
+    <section class="w cabeca">
+      <p class="para" id="ade-modo"></p>
+      <h2 id="ade-intencao" tabindex="-1"></h2>
+      <div id="ade-ajustes">
+        <ul class="opcoes" aria-label="Ajustar a página">
+          {ajustes.map((a) => <li><button type="button" data-ajuste={a.frase}>{a.nome}</button></li>)}
+        </ul>
+        <form id="ade-refinar">
+          <label class="sr" for="ade-ajuste">O que mudar nesta página?</label>
+          <input id="ade-ajuste" maxlength="200" required autocomplete="off" placeholder="O que mudar?" />
+          <button class="lin">Ajustar</button>
+        </form>
+      </div>
+      <div class="row">
+        <button type="button" class="texto" id="ade-voltar">Desfazer o último ajuste</button>
+        <button type="button" class="texto" id="ade-reiniciar">Começar de novo</button>
+      </div>
+    </section>
+    <div id="ade-secoes"></div>
+    <div id="ade-final"><Final titulo={["Ficou com", "alguma dúvida?"]} rotulo="Chamar no WhatsApp" mensagem="Oi, Luis! Vim pelo seu site." /></div>
+    <section class="w trocar">
+      <details>
+        <summary>Como esta página foi montada</summary>
+        <p id="ade-como"></p>
+        <p>Todos os textos vêm das páginas do site. Cada seção tem um link para a página de origem.</p>
+        {import.meta.env.DEV && <pre id="ade-contrato" tabindex="0" aria-label="Contrato em JSON (aparece só no localhost)" />}
+      </details>
+    </section>
+  </div>
+
+  {(Object.keys(componentes) as Componente[]).map((c) => <template data-secao={c}><Secao componente={c} /></template>)}
+  {catalogo.filter((x) => buscar(x.id)).map((x) => <template data-conteudo={x.id}><Bloco id={x.id} /></template>)}
+</Base>
+<script>
+  import { iniciarSobMedida } from "../scripts/sob-medida";
+
+  iniciarSobMedida();
+</script>

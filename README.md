@@ -25,6 +25,20 @@ npm run preview  # mostra o site como vai ao ar
 | Fotos e logos | `src/assets/` |
 | Imagem mostrada ao compartilhar o link | `public/og.jpg` |
 
+### Experiência adaptativa (ADE)
+
+O site tem três formas de ver o mesmo conteúdo: o site completo, as jornadas por perfil (`/perfis`) e a página sob medida (`/sob-medida`).
+
+| Para mudar | Arquivo |
+| --- | --- |
+| Perfis: textos, dúvidas, seções e chamada | `src/ade/personas.ts` |
+| Temas que a página sob medida reconhece | `src/ade/regras.ts` |
+| Componentes permitidos e validação | `src/ade/contrato.ts` |
+| Códigos, públicos e data de revisão do conteúdo | `src/ade/catalogo.ts` |
+| Ligação com um modelo de IA | `src/ade/orquestrar.ts` |
+
+Hoje a página sob medida é montada por regras, sem modelo de IA. Para ligar um, crie um endpoint no servidor e informe o caminho em `PUBLIC_ADE_ENDPOINT`. Se ele falhar ou responder algo fora do contrato, as regras assumem.
+
 ### Rascunhos
 
 Em `site.ts`, itens com `rascunho: true` aparecem no `npm run dev`, mas não vão ao ar. Preencha o texto e apague essa linha para publicar. Sem depoimentos publicados, a seção e o item do menu somem.
