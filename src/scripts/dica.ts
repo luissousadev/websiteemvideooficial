@@ -1,4 +1,4 @@
-// Balão ao lado do botão do chat: convida para a conversa e conta que dá para arrastar.
+// Balão junto do botão do chat (embaixo no centro da tela, ao lado depois de arrastar): convida para a conversa e conta que dá para arrastar.
 // Fica 5 segundos na tela, some por 5 e volta. Quem fecha no × não o vê mais surgir sozinho naquela visita.
 // No computador, também aparece ao passar o mouse ou focar o botão.
 import { $, calmo, telaLarga, todos } from "./dom";
@@ -6,8 +6,8 @@ import { $, calmo, telaLarga, todos } from "./dom";
 const CHAVE = "balao-fechado";
 const ESPERA = 2500;
 /** Tamanho aproximado do balão */
-const LARGURA = 146;
-const ALTURA = 90;
+const LARGURA = 135;
+const ALTURA = 105;
 const DURACAO = 5000;
 const INTERVALO = 5000;
 /** Abaixo desta largura o balão quase sempre fica sobre o conteúdo */
@@ -36,6 +36,8 @@ function podeSurgir() {
   if (botao.classList.contains("solto") || document.querySelector("dialog[open]")) return false;
   // Sem espaço ao lado do conteúdo: só com a página parada
   if (!temEspaco() && performance.now() - rolou < 700) return false;
+  // No centro da tela, lugar em que o botão começa, o balão abre embaixo dele e sempre cabe
+  if (!botao.classList.contains("movido")) return true;
   const { left, right, top, bottom } = botao.getBoundingClientRect();
   const aEsquerda = !$("dica").classList.contains("esq");
   const x = aEsquerda ? left - 16 - LARGURA : right + 16;
@@ -74,7 +76,10 @@ export function iniciarDica(abrir: () => void) {
   const botao = $("fab");
   const dica = $("dica");
 
-  $("dica-ir").addEventListener("click", abrir);
+  // O balão inteiro abre o chat, menos o ×
+  dica.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest("#dica-x")) abrir();
+  });
   $("dica-x").addEventListener("click", () => {
     parado = true;
     try {

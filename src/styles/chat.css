@@ -1,8 +1,8 @@
-/* Botão flutuante: começa no meio da lateral direita, e a pessoa pode arrastar (scripts/botao.ts).
+/* Botão flutuante: começa no centro exato da tela, e a pessoa pode arrastar (scripts/botao.ts).
    --fx e --fy vão de 0 a 1 dentro da área livre, então ele nunca sai da tela. */
 #fab,
 #dica {
-  --lado: 98px;
+  --lado: 108px;
   --esq: 32px;
   --dir: max(12px, 2vw);
   --cima: 92px;
@@ -11,6 +11,10 @@
   --y: calc(50% - var(--lado) / 2);
   position: fixed;
   z-index: 6;
+}
+#fab:not(.movido),
+#fab:not(.movido) ~ #dica {
+  --x: calc(50% - var(--lado) / 2);
 }
 #fab {
   left: var(--x);
@@ -76,8 +80,9 @@ body.menu #dica {
 #dica {
   top: calc(var(--y) + var(--lado) / 2);
   right: calc(100% - var(--x) + 16px);
-  width: max-content;
-  padding: 5px 9px 6px;
+  cursor: pointer;
+  width: 134px;
+  padding: 6px;
   background: var(--branco);
   color: var(--preto);
   border: 1px solid #007a9373;
@@ -106,6 +111,14 @@ body.menu #dica {
   left: calc(var(--x) + var(--lado) + 16px);
   border-radius: 12px 12px 12px 4px;
 }
+/* Com o botão no centro, o balão abre embaixo dele, também centralizado */
+#fab:not(.movido) ~ #dica {
+  top: calc(var(--y) + var(--lado) + 22px);
+  right: auto;
+  left: 50%;
+  translate: -50% 50%;
+  border-radius: 12px;
+}
 #dica button {
   min-height: 0;
   background: none;
@@ -118,34 +131,35 @@ body.menu #dica {
   display: block;
   width: 100%;
   padding: 0;
-  white-space: nowrap;
-  font: 600 14.5px/1.35 Poppins, sans-serif;
+  font: 600 11.4px/1.35 Poppins, sans-serif;
 }
-#dica-ir:hover {
+#dica:hover #dica-ir:not(:has(~ #dica-x:hover)) {
   color: var(--azul);
 }
 #dica p {
-  margin: 4px 0 0;
-  padding-top: 4px;
+  margin: 5px 0 0;
+  padding-top: 5px;
   border-top: 1px solid #007a9340;
   color: #41494c;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 11px;
+  line-height: 1.4;
 }
-/* Cada linha preenche a largura toda; as duas mais curtas são um nada maiores para não sobrar buraco entre as palavras */
-#dica p span {
+/* Duas linhas no título e três no aviso, todas na mesma largura; no aviso, as mais curtas têm letra um pouco maior para não sobrar buraco entre as palavras */
+#dica span {
   display: block;
   white-space: nowrap;
-}
-#dica p span:not(:last-child) {
-  font-size: 12.9px;
-  letter-spacing: 0.035em;
-  line-height: 1.26;
-}
-#dica-ir,
-#dica p span {
   text-align: justify;
   text-align-last: justify;
+}
+#dica-ir span:last-child {
+  letter-spacing: -0.02em;
+}
+#dica p span:first-child {
+  font-size: 11.4px;
+}
+#dica p span:nth-child(2) {
+  font-size: 12.4px;
+  letter-spacing: 0.05em;
 }
 #dica #dica-x {
   position: absolute;
@@ -223,16 +237,11 @@ body.menu #dica {
   }
   #fab,
   #dica {
-    --lado: 79px;
+    --lado: 87px;
   }
   .on {
     width: 19px;
     height: 19px;
-  }
-  /* No celular, desce só o bastante para não cobrir o botão do WhatsApp */
-  #fab:not(.movido),
-  #fab:not(.movido) ~ #dica {
-    --y: min(max(50% - var(--lado) / 2, 470px), 100% - var(--lado) - 16px);
   }
 }
 #ch {
