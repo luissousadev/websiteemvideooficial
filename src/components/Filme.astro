@@ -1,22 +1,22 @@
 ---
 import { Image } from "astro:assets";
-import busto from "../assets/busto.png";
+import busto from "../assets/busto.jpg";
+import retrato from "../assets/retrato.jpg";
 import retratos from "../assets/retratos.jpg";
-import sentado from "../assets/sentado.jpg";
 import unisales from "../assets/unisales.jpg";
 import { avaliacoes, contatos, contratacoes, etapas, falasDoVideo, inicio, linkWhatsapp, projetos, servicos, site, sobre, visiveis } from "../content/site";
 import "../styles/dialogos.css";
 ---
 
 <!-- Uma cena por grupo de frases de falasDoVideo, na mesma ordem -->
-<template data-cena><div class="gl"></div><Image src={retratos} alt="" loading="eager" /></template>
-<template data-cena><Image src={sentado} alt="" loading="eager" /></template>
+<template data-cena><div class="gl"></div><Image src={retratos} alt="" loading="eager" quality={90} /></template>
+<template data-cena><div class="gl"></div><Image src={retrato} class="some" alt="" loading="eager" quality={90} /></template>
 <template data-cena>
   <div class="gl"></div>
   <div class="tri dis">{servicos.slice(0, 3).map((s) => <b>{s.titulo}</b>)}</div>
 </template>
 <template data-cena><Image src={unisales} alt="" loading="eager" /></template>
-<template data-cena><div class="gl"></div><Image src={busto} alt="" loading="eager" /></template>
+<template data-cena><div class="gl"></div><Image src={busto} class="some" alt="" loading="eager" quality={90} /></template>
 
 <dialog id="film" aria-label="Site em vídeo">
   <div id="fs"></div>

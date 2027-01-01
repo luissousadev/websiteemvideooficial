@@ -49,6 +49,15 @@ dialog {
     scale: 1.09;
   }
 }
+/* Retratos sem moldura: as bordas da foto somem no fundo */
+#fs img.some {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 9%, #000 72%, transparent 98%);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 9%, #000 72%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
 #fs .gl {
   position: absolute;
   inset: 0;
