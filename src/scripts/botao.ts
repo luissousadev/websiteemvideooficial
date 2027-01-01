@@ -1,7 +1,7 @@
-// Botão do chat: um clique abre a conversa; segurar e arrastar (ou as setas do teclado) muda o lugar.
+// Botão do chat: um clique abre a conversa; segurar e arrastar (ou as setas do teclado) muda o lugar até a próxima carga.
+import { recolher } from "./dica";
 import { $ } from "./dom";
 
-const CHAVE = "lugar-do-chat";
 const limitar = (n: number) => Math.min(1, Math.max(0, n));
 
 export function iniciarBotao(abrir: () => void) {
@@ -14,16 +14,11 @@ export function iniciarBotao(abrir: () => void) {
   const colocar = (x: number, y: number) => {
     lugar = { x: limitar(x), y: limitar(y) };
     botao.classList.add("movido");
-    botao.style.setProperty("--fx", String(lugar.x));
-    botao.style.setProperty("--fy", String(lugar.y));
-    $("chat").classList.toggle("esq", lugar.x < 0.5);
-  };
-  const guardar = () => {
-    try {
-      localStorage.setItem(CHAVE, JSON.stringify(lugar));
-    } catch {
-      // Sem armazenamento, o botão volta ao lugar padrão na próxima página
-    }
+    // Na raiz, para o balão da dica acompanhar o botão
+    const raiz = document.documentElement.style;
+    raiz.setProperty("--fx", String(lugar.x));
+    raiz.setProperty("--fy", String(lugar.y));
+    for (const id of ["chat", "dica"]) $(id).classList.toggle("esq", lugar.x < 0.5);
   };
   /** Recebe o canto do botão em pixels e guarda como fração da área livre */
   const irPara = (esquerda: number, topo: number) => {
@@ -41,13 +36,13 @@ export function iniciarBotao(abrir: () => void) {
   };
   const soltar = () => {
     clearTimeout(segurar);
-    if (arrastou) guardar();
     inicio = undefined;
     botao.classList.remove("solto");
   };
   const pegar = () => {
     arrastou = true;
     botao.classList.add("solto");
+    recolher();
   };
 
   botao.addEventListener("pointerdown", (e) => {
@@ -78,13 +73,14 @@ export function iniciarBotao(abrir: () => void) {
     if (!passo) return;
     e.preventDefault();
     irPara(botao.offsetLeft + passo[0], botao.offsetTop + passo[1]);
-    guardar();
   });
 
-  try {
-    const d = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
-    if (Number.isFinite(d?.x) && Number.isFinite(d?.y)) colocar(d.x, d.y);
-  } catch {
-    // Nada guardado
-  }
+  // O lugar escolhido vale só até a próxima carga: toda página abre com o botão no meio da tela.
+  // Ao voltar pelo histórico, o navegador pode devolver a página como estava; aqui ela também recomeça.
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    botao.classList.remove("movido");
+    for (const nome of ["--fx", "--fy"]) document.documentElement.style.removeProperty(nome);
+    for (const id of ["chat", "dica"]) $(id).classList.remove("esq");
+  });
 }

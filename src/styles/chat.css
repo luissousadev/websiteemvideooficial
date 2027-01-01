@@ -1,15 +1,20 @@
 /* Botão flutuante: começa no meio da lateral direita, e a pessoa pode arrastar (scripts/botao.ts).
    --fx e --fy vão de 0 a 1 dentro da área livre, então ele nunca sai da tela. */
-#fab {
+#fab,
+#dica {
   --lado: 92px;
   --esq: 32px;
   --dir: max(12px, 2vw);
   --cima: 92px;
   --baixo: 16px;
+  --x: calc(var(--esq) + var(--fx, 1) * (100% - var(--esq) - var(--dir) - var(--lado)));
+  --y: calc(50% - var(--lado) / 2);
   position: fixed;
   z-index: 6;
-  left: calc(var(--esq) + var(--fx, 1) * (100% - var(--esq) - var(--dir) - var(--lado)));
-  top: calc(50% - var(--lado) / 2);
+}
+#fab {
+  left: var(--x);
+  top: var(--y);
   width: var(--lado);
   height: var(--lado);
   padding: 5px;
@@ -22,8 +27,9 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-#fab.movido {
-  top: calc(var(--cima) + var(--fy) * (100% - var(--cima) - var(--baixo) - var(--lado)));
+#fab.movido,
+#fab.movido ~ #dica {
+  --y: calc(var(--cima) + var(--fy) * (100% - var(--cima) - var(--baixo) - var(--lado)));
 }
 #fab:hover {
   transform: scale(1.07);
@@ -32,7 +38,8 @@
   transform: scale(1.12);
   cursor: grabbing;
 }
-body.menu #fab {
+body.menu #fab,
+body.menu #dica {
   visibility: hidden;
 }
 #fab img {
@@ -61,6 +68,104 @@ body.menu #fab {
   background: var(--branco);
   border: 2px solid var(--preto);
   border-radius: 16px 16px 4px 16px;
+}
+/* Balão da dica (scripts/dica.ts): fica do lado de dentro da tela e toma o lugar dos três pontos */
+#dica {
+  top: calc(var(--y) + var(--lado) / 2);
+  right: calc(100% - var(--x) + 16px);
+  width: max-content;
+  padding: 5px 9px 6px;
+  background: var(--branco);
+  color: var(--preto);
+  border: 1px solid #007a9373;
+  border-radius: 12px 12px 4px 12px;
+  box-shadow: 0 6px 20px #0008;
+  transform: translateY(-50%);
+  /* Entra e sai devagar; navegador antigo só troca sem transição */
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    display 0.7s allow-discrete;
+}
+#dica[hidden] {
+  opacity: 0;
+  transform: translateY(calc(-50% + 6px));
+  pointer-events: none;
+}
+@starting-style {
+  #dica:not([hidden]) {
+    opacity: 0;
+    transform: translateY(calc(-50% + 6px));
+  }
+}
+#dica.esq {
+  right: auto;
+  left: calc(var(--x) + var(--lado) + 16px);
+  border-radius: 12px 12px 12px 4px;
+}
+.ty {
+  transition: opacity 0.7s ease;
+}
+#fab:has(~ #dica:not([hidden])) .ty {
+  opacity: 0;
+}
+#dica button {
+  min-height: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  box-shadow: none;
+}
+#dica-ir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  white-space: nowrap;
+  font: 600 14.5px/1.35 Poppins, sans-serif;
+}
+#dica-ir:hover {
+  color: var(--azul);
+}
+#dica p {
+  margin: 4px 0 0;
+  padding-top: 4px;
+  border-top: 1px solid #007a9340;
+  color: #41494c;
+  font-size: 12px;
+  line-height: 1.35;
+}
+/* Cada linha preenche a largura toda; as duas mais curtas são um nada maiores para não sobrar buraco entre as palavras */
+#dica p span {
+  display: block;
+  white-space: nowrap;
+}
+#dica p span:not(:last-child) {
+  font-size: 12.9px;
+  letter-spacing: 0.035em;
+  line-height: 1.26;
+}
+#dica-ir,
+#dica p span {
+  text-align: justify;
+  text-align-last: justify;
+}
+#dica #dica-x {
+  position: absolute;
+  /* Na quina, para não reservar espaço dentro do balão */
+  top: -16px;
+  right: -13px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--branco);
+  border: 1px solid #007a9373;
+  border-radius: 50%;
+  font: 400 16px/1 Poppins, sans-serif;
+  color: #4b5356;
+}
+#dica #dica-x:hover {
+  color: var(--azul);
 }
 .ty i,
 .dots i {
@@ -119,12 +224,14 @@ body.menu #fab {
     border: 0;
     border-radius: 0;
   }
-  #fab {
+  #fab,
+  #dica {
     --lado: 76px;
   }
   /* No celular, desce só o bastante para não cobrir o botão do WhatsApp */
-  #fab:not(.movido) {
-    top: min(max(50% - var(--lado) / 2, 470px), 100% - var(--lado) - 16px);
+  #fab:not(.movido),
+  #fab:not(.movido) ~ #dica {
+    --y: min(max(50% - var(--lado) / 2, 470px), 100% - var(--lado) - 16px);
   }
 }
 #ch {
