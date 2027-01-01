@@ -15,6 +15,7 @@ const temEspaco = () => innerWidth >= 1300;
 
 let ciclo: number | undefined;
 let parado = false;
+let preso = false;
 let rolou = 0;
 
 function esconder() {
@@ -23,11 +24,32 @@ function esconder() {
 }
 function esconderEm(ms: number) {
   clearTimeout(ciclo);
+  if (preso) return;
   ciclo = window.setTimeout(esconder, ms);
 }
 function mostrar() {
   clearTimeout(ciclo);
+  if ($("dica").hidden) arrumar();
   $("dica").hidden = false;
+}
+
+/** Põe o balão do lado de dentro da tela, conforme o lugar do botão */
+export function arrumar() {
+  const { classList } = $("dica");
+  classList.remove("embaixo");
+  classList.toggle("esq", $("chat").classList.contains("esq"));
+}
+/** A pessoa pegou o balão: ele fica na tela enquanto durar */
+export function manter() {
+  preso = true;
+  clearTimeout(ciclo);
+}
+/** A pessoa soltou o balão: se ficou inteiro na tela, espera um pouco antes de sair */
+export function largar() {
+  preso = false;
+  const { left, right, top, bottom } = $("dica").getBoundingClientRect();
+  const { clientWidth, clientHeight } = document.documentElement;
+  esconderEm(left < 0 || top < 0 || right > clientWidth || bottom > clientHeight ? 0 : 2500);
 }
 
 function podeSurgir() {
@@ -61,6 +83,7 @@ function agendar(ms: number) {
   clearTimeout(ciclo);
   if (parado) return;
   ciclo = window.setTimeout(() => {
+    arrumar();
     if (!podeSurgir()) return agendar(1000);
     mostrar();
     esconderEm(DURACAO);
@@ -72,14 +95,10 @@ function agendar(ms: number) {
 /** Tira o balão da frente: o chat abriu ou o botão está sendo arrastado */
 export const recolher = esconder;
 
-export function iniciarDica(abrir: () => void) {
+export function iniciarDica() {
   const botao = $("fab");
   const dica = $("dica");
 
-  // O balão inteiro abre o chat, menos o ×
-  dica.addEventListener("click", (e) => {
-    if (!(e.target as Element).closest("#dica-x")) abrir();
-  });
   $("dica-x").addEventListener("click", () => {
     parado = true;
     try {

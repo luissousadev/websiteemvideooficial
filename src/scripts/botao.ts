@@ -1,13 +1,14 @@
-// Botão do chat: um clique abre a conversa; segurar e arrastar (ou as setas do teclado) muda o lugar até a próxima carga.
-import { recolher } from "./dica";
+// Botão do chat e seu balão: um clique abre a conversa; segurar e arrastar (ou as setas do teclado) muda o lugar até a próxima carga.
+import { arrumar, largar, manter, recolher } from "./dica";
 import { $ } from "./dom";
 
 const limitar = (n: number) => Math.min(1, Math.max(0, n));
 
 export function iniciarBotao(abrir: () => void) {
   const botao = $("fab");
+  const dica = $("dica");
   let lugar = { x: 0.5, y: 0.5 };
-  let inicio: { id: number; px: number; py: number; dx: number; dy: number } | undefined;
+  let inicio: { id: number; peloBalao: boolean; px: number; py: number; dx: number; dy: number } | undefined;
   let arrastou = false;
   let segurar: number | undefined;
 
@@ -18,7 +19,9 @@ export function iniciarBotao(abrir: () => void) {
     const raiz = document.documentElement.style;
     raiz.setProperty("--fx", String(lugar.x));
     raiz.setProperty("--fy", String(lugar.y));
-    for (const id of ["chat", "dica"]) $(id).classList.toggle("esq", lugar.x < 0.5);
+    $("chat").classList.toggle("esq", lugar.x < 0.5);
+    // Arrastado pelo balão, ele segue debaixo do dedo, sem trocar de lado no caminho
+    if (!inicio?.peloBalao) arrumar();
   };
   /** Recebe o canto do botão em pixels e guarda como fração da área livre */
   const irPara = (esquerda: number, topo: number) => {
@@ -36,40 +39,48 @@ export function iniciarBotao(abrir: () => void) {
   };
   const soltar = () => {
     clearTimeout(segurar);
+    if (inicio?.peloBalao) largar();
     inicio = undefined;
     botao.classList.remove("solto");
   };
   const pegar = () => {
     arrastou = true;
     botao.classList.add("solto");
-    recolher();
+    if (!inicio?.peloBalao) recolher();
+    else if (!botao.classList.contains("movido")) dica.classList.add("embaixo");
   };
 
-  botao.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 || !e.isPrimary) return;
-    arrastou = false;
-    inicio = { id: e.pointerId, px: e.clientX, py: e.clientY, dx: e.clientX - botao.offsetLeft, dy: e.clientY - botao.offsetTop };
-    botao.setPointerCapture(e.pointerId);
-    segurar = window.setTimeout(pegar, 350);
-  });
-  botao.addEventListener("pointermove", (e) => {
-    if (e.pointerId !== inicio?.id) return;
-    if (!arrastou) {
-      if (Math.hypot(e.clientX - inicio.px, e.clientY - inicio.py) < 6) return;
-      pegar();
-    }
-    irPara(e.clientX - inicio.dx, e.clientY - inicio.dy);
-  });
-  botao.addEventListener("pointerup", soltar);
-  botao.addEventListener("pointercancel", soltar);
-  botao.addEventListener("contextmenu", (e) => inicio && e.preventDefault());
+  for (const alca of [botao, dica]) {
+    const noFechar = (e: Event) => (e.target as Element).closest("#dica-x") !== null;
+    alca.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      arrastou = false;
+      if (noFechar(e)) return;
+      const peloBalao = alca === dica;
+      inicio = { id: e.pointerId, peloBalao, px: e.clientX, py: e.clientY, dx: e.clientX - botao.offsetLeft, dy: e.clientY - botao.offsetTop };
+      alca.setPointerCapture(e.pointerId);
+      if (peloBalao) manter();
+      segurar = window.setTimeout(pegar, 350);
+    });
+    alca.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== inicio?.id) return;
+      if (!arrastou) {
+        if (Math.hypot(e.clientX - inicio.px, e.clientY - inicio.py) < 6) return;
+        pegar();
+      }
+      irPara(e.clientX - inicio.dx, e.clientY - inicio.dy);
+    });
+    alca.addEventListener("pointerup", soltar);
+    alca.addEventListener("pointercancel", soltar);
+    alca.addEventListener("contextmenu", (e) => inicio && e.preventDefault());
+    alca.addEventListener("click", (e) => {
+      // Soltar depois de arrastar não abre o chat (detail 0 = Enter ou espaço)
+      if (noFechar(e) || (arrastou && e.detail !== 0)) return;
+      abrir();
+    });
+  }
   // No centro, o botão fica sobre links e textos: sem isto, o navegador arrastaria o link de baixo no lugar do botão
   for (const tipo of ["dragstart", "selectstart"]) document.addEventListener(tipo, (e) => inicio && e.preventDefault());
-  botao.addEventListener("click", (e) => {
-    // Soltar depois de arrastar não abre o chat (detail 0 = Enter ou espaço)
-    if (arrastou && e.detail !== 0) return;
-    abrir();
-  });
   botao.addEventListener("keydown", (e) => {
     const passo = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
     if (!passo) return;
@@ -83,6 +94,7 @@ export function iniciarBotao(abrir: () => void) {
     if (!e.persisted) return;
     botao.classList.remove("movido");
     for (const nome of ["--fx", "--fy"]) document.documentElement.style.removeProperty(nome);
-    for (const id of ["chat", "dica"]) $(id).classList.remove("esq");
+    $("chat").classList.remove("esq");
+    arrumar();
   });
 }

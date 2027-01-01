@@ -142,7 +142,7 @@ export const conversar = () => abrirChat({ texto: "Vamos conversar", vai: "tipo"
 
 export function iniciarChat() {
   iniciarBotao(() => abrirChat());
-  iniciarDica(() => abrirChat());
+  iniciarDica();
   $("cx").addEventListener("click", () => {
     mostrar(false);
     $("fab").focus();

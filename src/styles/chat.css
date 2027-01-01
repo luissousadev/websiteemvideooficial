@@ -41,6 +41,10 @@
   transform: scale(1.12);
   cursor: grabbing;
 }
+#fab.solto ~ #dica,
+#fab.solto ~ #dica button {
+  cursor: grabbing;
+}
 body.menu #fab,
 body.menu #dica {
   visibility: hidden;
@@ -81,6 +85,10 @@ body.menu #dica {
   top: calc(var(--y) + var(--lado) / 2);
   right: calc(100% - var(--x) + 16px);
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   width: 134px;
   padding: 6px;
   background: var(--branco);
@@ -112,10 +120,11 @@ body.menu #dica {
   border-radius: 12px 12px 12px 4px;
 }
 /* Com o botão no centro, o balão abre embaixo dele, também centralizado */
-#fab:not(.movido) ~ #dica {
+#fab:not(.movido) ~ #dica,
+#fab ~ #dica.embaixo {
   top: calc(var(--y) + var(--lado) + 22px);
   right: auto;
-  left: 50%;
+  left: calc(var(--x) + var(--lado) / 2);
   translate: -50% 50%;
   border-radius: 12px;
 }
@@ -141,10 +150,10 @@ body.menu #dica {
   padding-top: 5px;
   border-top: 1px solid #007a9340;
   color: #41494c;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.4;
 }
-/* Duas linhas no título e três no aviso, todas na mesma largura; no aviso, as mais curtas têm letra um pouco maior para não sobrar buraco entre as palavras */
+/* Duas linhas no título e três no aviso, todas na mesma largura, com o mesmo tamanho de letra dentro de cada texto */
 #dica span {
   display: block;
   white-space: nowrap;
@@ -153,13 +162,6 @@ body.menu #dica {
 }
 #dica-ir span:last-child {
   letter-spacing: -0.02em;
-}
-#dica p span:first-child {
-  font-size: 11.4px;
-}
-#dica p span:nth-child(2) {
-  font-size: 12.4px;
-  letter-spacing: 0.05em;
 }
 #dica #dica-x {
   position: absolute;
