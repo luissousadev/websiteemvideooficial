@@ -65,6 +65,8 @@ const FEITO_ANTES = /\bja (?:ajud|entreg|reduz|resolv|atend|fiz|cri|melhor|traba
 const NUMEROS_DO_SITE = new Set([...inicio.fatos.map((f) => f.valor.replace(/\D/g, "")), "1.0"]);
 const numeros = (t: string) => t.match(/\d+(?:[.,]\d+)*/g) ?? [];
 
+/** O trabalho é por hora e progressivo: o Luis não vende uma versão fechada */
+const POR_VERSAO = /\bmvp\b|\b(primeira|1a) (versao|entrega)\b|\bversao (mais )?(basica|minima|inicial|simples|enxuta|essencial)\b/;
 /** Confere um texto escrito pela IA */
 export function textoSeguro(x: unknown, max: number, frases: string[]): x is string {
   if (typeof x !== "string" || !x.trim() || x.length > max || PROIBIDO.test(simples(x)) || FEITO_ANTES.test(simples(x))) return false;
@@ -97,7 +99,7 @@ export function conferir(x: unknown, frases: string[]): Proposta | null {
   for (const q of perguntas) {
     const r = x.respostas[q];
     // Título e texto andam juntos: se um não serve, os dois vêm da reserva
-    if (objeto(r) && textoSeguro(r.titulo, 120, frases) && textoSeguro(r.texto, 620, frases) && !(q === "quanto" && /\bhoras?\b/i.test(r.texto))) p.respostas[q] = { titulo: r.titulo.trim(), texto: r.texto.trim() };
+    if (objeto(r) && textoSeguro(r.titulo, 120, frases) && textoSeguro(r.texto, 620, frases) && !(q === "quanto" && /\bhoras?\b/i.test(r.texto)) && !((q === "oque" || q === "quanto") && POR_VERSAO.test(simples(`${r.titulo} ${r.texto}`)))) p.respostas[q] = { titulo: r.titulo.trim(), texto: r.texto.trim() };
     else trocados++;
   }
   if (trocados > 3) return null;
@@ -175,7 +177,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
     titulo: "Veja como posso resolver isso com você",
     abertura: "Separei o que faço, como trabalho e quanto custa, para você decidir com calma se faz sentido conversar.",
     respostas: {
-      oque: { titulo: s.titulo, texto: s.corpo.split(". ")[0] + "." },
+      oque: { titulo: s.titulo, texto: s.corpo.split(". ")[0].replace(/\.$/, "") + "." },
       porque: { titulo: "Um parceiro, não só um sistema", texto: motivos[1].texto },
       quem: { titulo: "Você fala direto comigo", texto: sobre[0] },
       onde: SO_DESIGN.includes(tipo)
