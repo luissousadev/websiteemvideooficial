@@ -1,7 +1,7 @@
 ---
 import Chamada from "../components/Chamada.astro";
 import Etapas from "../components/Etapas.astro";
-import { contratacoes, linkWhatsapp, metodo, reais, ritmos } from "../content/site";
+import { contratacoes, linkWhatsapp, metodo, reais, ritmos, semana } from "../content/site";
 import Base from "../layouts/Base.astro";
 import "../styles/cartoes.css";
 
@@ -23,6 +23,11 @@ const grupos = [
         <h2>
           {g.titulo} <em>{g.forte}</em>
         </h2>
+        {g.id === "ritmos" && (
+          <p class="nota">
+            {semana.reuniao} {semana.hora}
+          </p>
+        )}
         <div class="cartoes">
           {g.lista.map((c) => (
             <article>

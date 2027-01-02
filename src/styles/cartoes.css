@@ -69,6 +69,11 @@
   margin-top: 24px;
   color: var(--sub);
 }
+.bloco > .nota:has(+ .cartoes) {
+  max-width: 46em;
+  margin: 0 0 32px;
+  color: #d3dadd;
+}
 .nota a {
   color: var(--ink);
   text-underline-offset: 4px;
