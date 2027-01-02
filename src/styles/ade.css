@@ -640,3 +640,9 @@ button.texto:hover {
     align-items: start;
   }
 }
+.prova .rotulo {
+  color: var(--sub);
+}
+.prova .logos {
+  gap: 26px 34px;
+}

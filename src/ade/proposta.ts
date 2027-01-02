@@ -2,7 +2,7 @@
 // A IA escreve os textos, mas números, prazos, preços e nomes de empresas só entram se vierem do site ou da própria pessoa.
 import { contratacoes, inicio, metodo, motivos, sobre } from "../content/site";
 import { buscar } from "./catalogo";
-import { frentes, tamanhos, type Frente, type Tamanho } from "./orcamento";
+import type { Frente, Tamanho } from "./orcamento";
 import { ler, montar, simples, type Pedido } from "./regras";
 
 export const perguntas = ["oque", "porque", "quem", "onde", "quando", "como", "quanto"] as const;
@@ -24,6 +24,10 @@ export interface Resposta {
 export interface Proposta {
   mode: "5w2h";
   locale: "pt-BR";
+  /** Escolhidos pela IA ou pelas regras. Deles saem as provas e a estimativa. */
+  tipo: Tipo;
+  comDesign: boolean;
+  pequeno: boolean;
   /** O problema da pessoa, em poucas palavras. Vai também na mensagem do WhatsApp. */
   intent: string;
   titulo: string;
@@ -36,28 +40,51 @@ export interface Proposta {
   pergunta: { texto: string; opcoes: string[] } | null;
 }
 
+/** O tipo de projeto decide o serviço, a forma de contratar e o tamanho. A IA só escolhe o tipo. */
+type Plano = { servico: string; contrato: string; tamanho: Tamanho; frentes: Frente[] };
+const plano = (servico: string, contrato: string, tamanho: Tamanho, ...f: Frente[]): Plano => ({ servico, contrato, tamanho, frentes: f });
+const planos = {
+  site: plano("svc-02", "con-02", "pequeno", "Design", "Desenvolvimento"),
+  sistema: plano("svc-02", "con-02", "medio", "Design", "Desenvolvimento"),
+  plataforma: plano("svc-02", "con-02", "grande", "Design", "Desenvolvimento"),
+  automacao: plano("svc-03", "con-02", "pequeno", "Desenvolvimento"),
+  time: plano("svc-02", "con-01", "continuo", "Desenvolvimento"),
+  consultoria: plano("svc-01", "con-02", "continuo", "Desenvolvimento"),
+  sociedade: plano("svc-01", "con-03", "medio", "Design", "Desenvolvimento"),
+  design: plano("svc-04", "con-02", "pequeno", "Design"),
+  marca: plano("svc-05", "con-02", "pequeno", "Design"),
+  marketing: plano("svc-06", "con-02", "continuo", "Design"),
+};
+export type Tipo = keyof typeof planos;
+export const tipos = Object.keys(planos) as Tipo[];
+
 const objeto = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 const PROIBIDO =
-  /[<>{}]|https?:|www\.|R\$|%|\breais\b|garant|desconto|promocao|gratis|gratuit|sem custo|ultimas vagas|\b(?:uma?|duas?|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|doze|poucos|poucas)\s+(?:horas?|dias?|semanas?|mes|meses|anos?)\b/i;
+  /[<>{}]|https?:|www\.|R\$|%|\breais\b|garant(?:ia|id|o\b|imos)|desconto|promocao|gratis|gratuit|sem custo|ultimas vagas|\b(?:uma?|duas?|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|doze|poucos|poucas)\s+(?:horas?|dias?|semanas?|mes|meses|anos?)\b/i;
+/** Resultado ou cliente anterior: isso só aparece nos projetos e nas avaliações do site */
+const FEITO_ANTES = /\bja (?:ajud|entreg|reduz|resolv|atend|fiz|cri|melhor|trabalh|implement|desenvolv)|\b(?:ajudei|reduzi|atendi)\b|\b(?:outr[oa]s|divers[oa]s|varias|varios|muit[oa]s) (?:unidades|empresas|clientes|clinicas|equipes|times|lojas|negocios|projetos)|meus clientes/;
 const NUMEROS_DO_SITE = new Set([...inicio.fatos.map((f) => f.valor.replace(/\D/g, "")), "1.0"]);
 const numeros = (t: string) => t.match(/\d+(?:[.,]\d+)*/g) ?? [];
 
 /** Confere um texto escrito pela IA */
 export function textoSeguro(x: unknown, max: number, frases: string[]): x is string {
-  if (typeof x !== "string" || !x.trim() || x.length > max || PROIBIDO.test(simples(x))) return false;
+  if (typeof x !== "string" || !x.trim() || x.length > max || PROIBIDO.test(simples(x)) || FEITO_ANTES.test(simples(x))) return false;
   const pedido = frases.join(" ");
   const dela = new Set(numeros(pedido));
   if (numeros(x).some((n) => !NUMEROS_DO_SITE.has(n) && !dela.has(n))) return false;
   // As empresas aparecem só na lista do site, para a IA não atribuir um trabalho a elas
   return !inicio.empresas.some(({ nome }) => new RegExp(`\\b${simples(nome)}\\b`).test(simples(x)) && !simples(pedido).includes(simples(nome)));
 }
-const codigos = (x: unknown, grupos: string[], max: number) =>
-  (Array.isArray(x) ? [...new Set(x)] : []).filter((id): id is string => typeof id === "string" && grupos.includes(id.slice(0, 3)) && !!buscar(id)).slice(0, max);
+const contratoDe = (c: string) => contratacoes[Number(c.slice(-1)) - 1];
+const comoDe = (contrato: string): Resposta => {
+  const c = contratoDe(contrato);
+  return { titulo: c.nome, texto: `${c.texto} ${c.itens.slice(0, 3).join(". ")}.` };
+};
 
 /** Junta a resposta da IA com a reserva, campo a campo. Devolve null se pouco se aproveitar. */
 export function conferir(x: unknown, frases: string[]): Proposta | null {
-  if (!objeto(x) || !objeto(x.respostas) || !objeto(x.provas) || !objeto(x.estimativa)) return null;
-  const p = propor({ frases }, true)!;
+  if (!objeto(x) || !objeto(x.respostas) || !tipos.includes(x.tipo as Tipo)) return null;
+  const p = propor({ frases }, { tipo: x.tipo as Tipo, comDesign: x.comDesign === true, pequeno: x.pequeno === true })!;
   let trocados = 0;
   const texto = (v: unknown, max: number, reserva: string) => {
     if (textoSeguro(v, max, frases)) return v.trim();
@@ -76,71 +103,83 @@ export function conferir(x: unknown, frases: string[]): Proposta | null {
   }
   if (trocados > 3) return null;
 
-  const { servico, casos, tecnologias, contrato } = x.provas;
-  p.provas = {
-    servico: codigos([servico], ["svc"], 1)[0] ?? p.provas.servico,
-    casos: codigos(casos, ["cas", "avl", "spt"], 2),
-    tecnologias: codigos(tecnologias, ["tec"], 2),
-    contrato: codigos([contrato], ["con"], 1)[0] ?? p.provas.contrato,
-  };
-  const { tamanho, frentes: f } = x.estimativa;
-  const escolhidas = frentes.filter((y) => Array.isArray(f) && f.includes(y));
-  if (tamanhos.includes(tamanho as Tamanho) && escolhidas.length) p.estimativa = { tamanho: tamanho as Tamanho, frentes: escolhidas };
-
   const q = x.pergunta;
-  p.pergunta =
-    objeto(q) && textoSeguro(q.texto, 160, frases) && Array.isArray(q.opcoes) && q.opcoes.length >= 2 && q.opcoes.every((o) => textoSeguro(o, 70, frases))
-      ? { texto: q.texto, opcoes: q.opcoes.slice(0, 4) }
-      : null;
+  const opcoes = objeto(q) && Array.isArray(q.opcoes) ? q.opcoes.filter((o): o is string => typeof o === "string" && o.length <= 70 && !PROIBIDO.test(simples(o))) : [];
+  // Já respondida, ou conversa longa o bastante: melhor chamar para o WhatsApp
+  const nova = objeto(q) && textoSeguro(q.texto, 160, frases) && frases.length < 4 && !frases.some((f) => f.startsWith(q.texto as string));
+  p.pergunta = nova && opcoes.length >= 2 ? { texto: q.texto as string, opcoes: opcoes.slice(0, 4) } : null;
   return p;
 }
 
-const CONTINUOS = ["reforço para o time", "consultoria e mentoria", "marketing e divulgação"];
-const MENORES = ["site", "integração de sistemas", "marca e identidade", "design e experiência de uso"];
-const SO_DESIGN = ["marca e identidade", "design e experiência de uso", "marketing e divulgação"];
+const POR_ASSUNTO: [string, Tipo][] = [
+  ["sociedade", "sociedade"],
+  ["reforço para o time", "time"],
+  ["uma ideia nova", "sistema"],
+  ["aplicativo", "sistema"],
+  ["clínica e saúde", "sistema"],
+  ["loja e estoque", "sistema"],
+  ["escola e cursos", "sistema"],
+  ["pagamentos", "sistema"],
+  ["gestão agrícola", "sistema"],
+  ["esporte", "sistema"],
+  ["integração de sistemas", "automacao"],
+  ["inteligência artificial e automação", "automacao"],
+  ["sistema que já existe", "sistema"],
+  ["site", "site"],
+  ["consultoria e mentoria", "consultoria"],
+  ["marca e identidade", "marca"],
+  ["design e experiência de uso", "design"],
+  ["marketing e divulgação", "marketing"],
+];
+const SO_DESIGN: Tipo[] = ["design", "marca", "marketing"];
 
-/** Escreve a apresentação por regras, com textos do site. Sem entender o pedido, devolve null (ou uma versão geral, com `sempre`). */
-export function propor(pedido: Pedido, sempre = false): Proposta | null {
+/** O que a IA já decidiu. Sem isso, as regras decidem pelo texto. */
+interface Escolha {
+  tipo: Tipo;
+  comDesign: boolean;
+  pequeno: boolean;
+}
+/** Escreve a apresentação com textos do site. Sem entender o pedido, devolve null. */
+export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
   const pagina = montar(pedido);
-  if (!pagina && !sempre) return null;
-  const ids = pagina?.sections.flatMap((s) => s.contentIds) ?? [];
-  const do_ = (grupo: string) => ids.filter((id) => id.startsWith(grupo));
-  const assuntos = ler(pedido).temas.filter((t) => t.tipo === "assunto").map((t) => t.nome);
+  if (!pagina && !escolha) return null;
+  const assuntos = ler(pedido).temas.filter((t) => t.tipo === "assunto");
+  const nomes = assuntos.map((t) => t.nome);
   const todos = simples(pedido.frases.join(" "));
-  const so = (lista: string[]) => assuntos.length > 0 && assuntos.every((a) => lista.includes(a));
+  const tipo = escolha?.tipo ?? POR_ASSUNTO.find(([nome]) => nomes.includes(nome))?.[1] ?? "sistema";
+  const pequeno = escolha?.pequeno || /comecar (com )?(pequeno|menos)|gastar menos|mais barato|pouco dinheiro/.test(todos);
+  const comDesign = escolha?.comDesign || /design/.test(todos);
 
-  const servico = do_("svc")[0] ?? "svc-02";
-  // Caso só entra quando o assunto aponta para ele
-  const doAssunto = new Set(ler(pedido).temas.filter((t) => t.tipo === "assunto").flatMap((t) => t.ids));
-  const casos = [...do_("cas"), ...do_("spt"), ...do_("avl")].filter((id) => doAssunto.has(id)).slice(0, 2);
-  const contrato = so(["reforço para o time"]) ? "con-01" : assuntos.includes("sociedade") ? "con-03" : "con-02";
-  const c = contratacoes[Number(contrato.slice(-1)) - 1];
+  const { servico, contrato, tamanho, frentes } = planos[tipo];
   const s = buscar(servico)!;
-  const caso = casos.length ? buscar(casos[0])! : undefined;
-  const design = so(SO_DESIGN);
-  const querPequeno = /comecar (com )?(pequeno|menos)|gastar menos|mais barato|pouco dinheiro/.test(todos);
+  // Só entra como prova o que as regras ligam ao assunto. Sem um caso parecido, vale o que dizem do trabalho.
+  const ligados = [...new Set(assuntos.flatMap((t) => t.ids))].filter((id) => /^(cas|spt|avl)/.test(id) && buscar(id)).sort((a, b) => Number(a.startsWith("avl")) - Number(b.startsWith("avl")));
+  const casos = tipo === "time" ? ["emp-01"] : ligados.length ? ligados.slice(0, 2) : ["avl-03"];
 
   return {
     mode: "5w2h",
     locale: "pt-BR",
+    tipo,
+    comDesign,
+    pequeno,
     intent: pagina?.intent ?? "o seu projeto",
     titulo: "Veja como posso resolver isso com você",
     abertura: "Separei o que faço, como trabalho e quanto custa em média, para você decidir com calma se faz sentido conversar.",
     respostas: {
       oque: { titulo: s.titulo, texto: s.corpo.split(". ")[0] + "." },
-      porque: caso && !casos[0].startsWith("avl") ? { titulo: "Já fiz algo nessa linha", texto: caso.corpo } : { titulo: "Um parceiro, não só um sistema", texto: motivos[1].texto },
+      porque: { titulo: "Um parceiro, não só um sistema", texto: motivos[1].texto },
       quem: { titulo: "Você fala direto comigo", texto: sobre[0] },
-      onde: design
+      onde: SO_DESIGN.includes(tipo)
         ? { titulo: "Onde o seu público já está", texto: "No celular, no computador e nas redes sociais. A nossa conversa começa pelo WhatsApp." }
         : { titulo: "No celular, no computador ou na nuvem", texto: "Faço aplicativos para Android e iOS, sistemas web e plataformas em nuvem. A nossa conversa começa pelo WhatsApp." },
       quando: { titulo: "Uma versão de cada vez", texto: metodo },
-      como: { titulo: c.nome, texto: `${c.texto} ${c.itens.slice(0, 3).join(". ")}.` },
+      como: comoDe(contrato),
       quanto: { titulo: "Você escolhe o ritmo", texto: "O preço é por semana e acompanha o ritmo que combina com o seu momento. Esta é uma média para você se planejar." },
     },
-    provas: { servico, casos, tecnologias: contrato === "con-01" ? do_("tec").slice(0, 2) : [], contrato },
+    provas: { servico, casos, tecnologias: tipo === "time" ? ["tec-01", "tec-02"] : [], contrato },
     estimativa: {
-      tamanho: so(CONTINUOS) ? "continuo" : querPequeno || so(MENORES) ? "pequeno" : "medio",
-      frentes: design ? ["Design"] : so(["integração de sistemas", "reforço para o time"]) && !/design/.test(todos) ? ["Desenvolvimento"] : ["Design", "Desenvolvimento"],
+      tamanho: pequeno && tamanho !== "continuo" ? "pequeno" : tamanho,
+      frentes: comDesign && !frentes.includes("Design") ? ["Design", ...frentes] : frentes,
     },
     pergunta: null,
   };

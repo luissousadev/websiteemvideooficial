@@ -58,6 +58,12 @@ export function iniciarSobMedida() {
       secao.querySelector("[data-texto]")!.textContent = p.respostas[q].texto;
       const ids = provas[q];
       if (ids) secao.querySelector("[data-prova]")!.replaceChildren(...conteudos(ids));
+      if (q === "porque") {
+        const rotulo = document.createElement("p");
+        rotulo.className = "rotulo";
+        rotulo.textContent = ids![0].startsWith("emp") ? "Empresas que já me contrataram" : ids![0].startsWith("avl") ? "O que dizem do meu trabalho" : "Já fiz algo nessa linha";
+        secao.querySelector("[data-prova]")!.prepend(rotulo);
+      }
       secao.classList.toggle("sozinha", ids?.length === 0);
     }
     const { valor, conta } = estimar(p.estimativa.tamanho, p.estimativa.frentes);
@@ -86,6 +92,8 @@ export function iniciarSobMedida() {
       );
     }
     $("ade-voltar").hidden = frases.length < 2;
+    for (const a of todos(".indice a")) a.removeAttribute("aria-current");
+    document.querySelector(".indice ol")!.scrollTo({ left: 0 });
     explicar(COMO[origem], p);
     ver("proposta");
     $("ade-status").textContent = "Apresentação pronta.";

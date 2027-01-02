@@ -1,10 +1,8 @@
 // Conta do preço médio da apresentação. Os preços por semana vêm de content/site.ts.
 import { reais, ritmos } from "../content/site";
 
-export const tamanhos = ["pequeno", "medio", "grande", "continuo"] as const;
-export type Tamanho = (typeof tamanhos)[number];
-export const frentes = ["Design", "Desenvolvimento"] as const;
-export type Frente = (typeof frentes)[number];
+export type Tamanho = "pequeno" | "medio" | "grande" | "continuo";
+export type Frente = "Design" | "Desenvolvimento";
 
 /** PROVISÓRIO: semanas no ritmo de referência. O Luis precisa confirmar antes de publicar. */
 const SEMANAS: Record<Exclude<Tamanho, "continuo">, [number, number]> = {
