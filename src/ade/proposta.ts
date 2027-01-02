@@ -174,7 +174,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
         : { titulo: "No celular, no computador ou na nuvem", texto: "Faço aplicativos para Android e iOS, sistemas web e plataformas em nuvem. A nossa conversa começa pelo WhatsApp." },
       quando: { titulo: "Uma versão de cada vez", texto: metodo },
       como: comoDe(contrato),
-      quanto: { titulo: "Você escolhe o ritmo", texto: "O valor é sempre o mesmo, e o ritmo define quantas reuniões temos por dia. Esta é uma média para você se planejar." },
+      quanto: { titulo: "Você escolhe o ritmo", texto: "O preço de cada reunião é sempre o mesmo, e o ritmo define quantas temos por dia. Esta é uma média para você se planejar." },
     },
     provas: { servico, casos, tecnologias: tipo === "time" ? ["tec-01", "tec-02"] : [], contrato },
     estimativa: {

@@ -218,7 +218,7 @@ export const ritmos = [
 export const reais = (valor: number) => `R$ ${valor.toLocaleString("pt-BR")}`;
 export const reunioesPorDia = (n: number) => `${n} ${n === 1 ? "reunião" : "reuniões"} por dia`;
 export const entregas = {
-  valor: `O valor é sempre o mesmo: ${reais(valorHora)} por hora. O que muda é quantas reuniões de 1 hora temos por dia.`,
+  valor: `O valor é sempre o mesmo: ${reais(valorHora)} por hora. O que muda é quantas reuniões de 1 hora temos por dia, de segunda a sexta.`,
   reuniao: "Em cada reunião eu faço live code: desenvolvo ao vivo, e você acompanha.",
 };
 export const contratacoes = [
