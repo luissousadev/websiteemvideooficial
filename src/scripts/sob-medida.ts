@@ -186,7 +186,7 @@ export function iniciarSobMedida() {
 
   if (temModelo)
     $("ade-aviso").textContent =
-      "Versão de teste: o seu texto vai para a Groq, o serviço que roda a IA que escreve a apresentação. Não escreva dados pessoais. Este site não guarda o texto.";
+      "O seu texto vai para a Groq, o serviço que roda a IA que escreve a apresentação. Não escreva dados pessoais. Este site não guarda o texto.";
 
   const perfis = new URLSearchParams(location.search).getAll("perfil") as Publico[];
   const juntos = perfis.length ? combinar(perfis) : null;

@@ -66,7 +66,7 @@ const NUMEROS_DO_SITE = new Set([...inicio.fatos.map((f) => f.valor.replace(/\D/
 const numeros = (t: string) => t.match(/\d+(?:[.,]\d+)*/g) ?? [];
 
 /** O trabalho é por hora e progressivo: o Luis não vende uma versão fechada */
-const POR_VERSAO = /\bmvp\b|\b(primeira|1a) (versao|entrega)\b|\bversao (mais )?(basica|minima|inicial|simples|enxuta|essencial)\b/;
+const POR_VERSAO = /\bmvps?\b|\b(primeira|1a) (versao|entrega)\b|\bversao (mais )?(basica|minima|inicial|simples|enxuta|essencial)\b/;
 /** Confere um texto escrito pela IA */
 export function textoSeguro(x: unknown, max: number, frases: string[]): x is string {
   if (typeof x !== "string" || !x.trim() || x.length > max || PROIBIDO.test(simples(x)) || FEITO_ANTES.test(simples(x))) return false;
