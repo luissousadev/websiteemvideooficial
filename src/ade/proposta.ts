@@ -1,8 +1,8 @@
 // A apresentação em 5W2H: o formato, a validação e a versão escrita por regras, que serve de reserva.
 // A IA escreve os textos, mas números, prazos, preços e nomes de empresas só entram se vierem do site ou da própria pessoa.
-import { contratacoes, inicio, metodo, motivos, semana, sobre } from "../content/site";
+import { contratacoes, inicio, metodo, entregas, motivos, sobre } from "../content/site";
 import { buscar } from "./catalogo";
-import type { Frente, Tamanho } from "./orcamento";
+import type { Tamanho } from "./orcamento";
 import { ler, montar, simples, type Pedido } from "./regras";
 
 export const perguntas = ["oque", "porque", "quem", "onde", "quando", "como", "quanto"] as const;
@@ -36,25 +36,25 @@ export interface Proposta {
   respostas: Record<Pergunta, Resposta>;
   /** Códigos do catálogo que sustentam a apresentação */
   provas: { servico: string; casos: string[]; tecnologias: string[]; contrato: string };
-  estimativa: { tamanho: Tamanho; frentes: Frente[] };
+  estimativa: { tamanho: Tamanho };
   /** Pergunta de qualificação, com respostas prontas */
   pergunta: { texto: string; opcoes: string[] } | null;
 }
 
 /** O tipo de projeto decide o serviço, a forma de contratar e o tamanho. A IA só escolhe o tipo. */
-type Plano = { servico: string; contrato: string; tamanho: Tamanho; frentes: Frente[] };
-const plano = (servico: string, contrato: string, tamanho: Tamanho, ...f: Frente[]): Plano => ({ servico, contrato, tamanho, frentes: f });
+type Plano = { servico: string; contrato: string; tamanho: Tamanho };
+const plano = (servico: string, contrato: string, tamanho: Tamanho): Plano => ({ servico, contrato, tamanho });
 const planos = {
-  site: plano("svc-02", "con-02", "pequeno", "Design", "Desenvolvimento"),
-  sistema: plano("svc-02", "con-02", "medio", "Design", "Desenvolvimento"),
-  plataforma: plano("svc-02", "con-02", "grande", "Design", "Desenvolvimento"),
-  automacao: plano("svc-03", "con-02", "pequeno", "Desenvolvimento"),
-  time: plano("svc-02", "con-01", "continuo", "Desenvolvimento"),
-  consultoria: plano("svc-01", "con-02", "continuo", "Desenvolvimento"),
-  sociedade: plano("svc-01", "con-03", "medio", "Design", "Desenvolvimento"),
-  design: plano("svc-04", "con-02", "pequeno", "Design"),
-  marca: plano("svc-05", "con-02", "pequeno", "Design"),
-  marketing: plano("svc-06", "con-02", "continuo", "Design"),
+  site: plano("svc-02", "con-02", "pequeno"),
+  sistema: plano("svc-02", "con-02", "medio"),
+  plataforma: plano("svc-02", "con-02", "grande"),
+  automacao: plano("svc-03", "con-02", "pequeno"),
+  time: plano("svc-02", "con-01", "continuo"),
+  consultoria: plano("svc-01", "con-02", "continuo"),
+  sociedade: plano("svc-01", "con-03", "medio"),
+  design: plano("svc-04", "con-02", "pequeno"),
+  marca: plano("svc-05", "con-02", "pequeno"),
+  marketing: plano("svc-06", "con-02", "continuo"),
 };
 export type Tipo = keyof typeof planos;
 export const tipos = Object.keys(planos) as Tipo[];
@@ -79,7 +79,7 @@ export function textoSeguro(x: unknown, max: number, frases: string[]): x is str
 const contratoDe = (c: string) => contratacoes[Number(c.slice(-1)) - 1];
 const comoDe = (contrato: string): Resposta => {
   const c = contratoDe(contrato);
-  return { titulo: c.nome, texto: `${c.texto} ${c.itens.slice(0, 2).join(". ")}. ${semana.reuniao}` };
+  return { titulo: c.nome, texto: `${c.texto} ${c.itens.slice(0, 2).join(". ")}. ${entregas.reuniao}` };
 };
 
 /** Junta a resposta da IA com a reserva, campo a campo. Devolve null se pouco se aproveitar. */
@@ -150,7 +150,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
   const pequeno = /comecar (com )?(pequeno|menos)|gastar menos|mais barato|pouco dinheiro|orcamento (curto|apertado|pequeno)/.test(todos);
   const comDesign = escolha?.comDesign || /design/.test(todos);
 
-  const { servico, contrato, tamanho, frentes } = planos[tipo];
+  const { servico, contrato, tamanho } = planos[tipo];
   const s = buscar(servico)!;
   // Só entra como prova o que as regras ligam ao assunto. Sem um caso parecido, vale o que dizem do trabalho.
   const ligados = [...new Set(assuntos.flatMap((t) => t.ids))].filter((id) => /^(cas|spt|avl)/.test(id) && buscar(id)).sort((a, b) => Number(a.startsWith("avl")) - Number(b.startsWith("avl")));
@@ -174,12 +174,11 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
         : { titulo: "No celular, no computador ou na nuvem", texto: "Faço aplicativos para Android e iOS, sistemas web e plataformas em nuvem. A nossa conversa começa pelo WhatsApp." },
       quando: { titulo: "Uma versão de cada vez", texto: metodo },
       como: comoDe(contrato),
-      quanto: { titulo: "Você escolhe o ritmo", texto: "O preço é por semana e acompanha o ritmo que combina com o seu momento. Esta é uma média para você se planejar." },
+      quanto: { titulo: "Você escolhe o ritmo", texto: "O valor é sempre o mesmo, e o ritmo define quantas reuniões temos por dia. Esta é uma média para você se planejar." },
     },
     provas: { servico, casos, tecnologias: tipo === "time" ? ["tec-01", "tec-02"] : [], contrato },
     estimativa: {
       tamanho: pequeno && tamanho !== "continuo" ? "pequeno" : tamanho,
-      frentes: comDesign && !frentes.includes("Design") ? ["Design", ...frentes] : frentes,
     },
     pergunta: null,
   };

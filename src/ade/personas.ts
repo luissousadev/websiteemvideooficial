@@ -1,6 +1,6 @@
 // As jornadas por perfil. Cada uma nasce de algo que o site já oferece (campo `evidencia`).
 // Os campos de documentação (evidencia, necessidades, indicador, prioridade) não aparecem na tela.
-import { contratacoes, especialidades, etapas, reais, ritmos, servicos, servicosDeDesign } from "../content/site";
+import { contratacoes, especialidades, entregas, etapas, servicos, servicosDeDesign } from "../content/site";
 import { doGrupo, type Publico } from "./catalogo";
 import type { Acao, Secao } from "./contrato";
 
@@ -22,7 +22,6 @@ export interface Persona {
 }
 
 const [terceirizacao, , socio] = contratacoes;
-const designFlex = reais(ritmos[0].precos.Design);
 
 export const personas: Persona[] = [
   {
@@ -143,12 +142,12 @@ export const personas: Persona[] = [
     publico: "Para quem precisa de design, identidade visual ou de mais gente conhecendo o produto.",
     promessa: "Cuido da experiência de uso, da identidade visual e da divulgação do seu produto.",
     evidencia:
-      "Três dos seis grupos da página Serviços (UX/UI, Marca e Marketing) e o preço de Design separado em cada ritmo de entrega.",
-    necessidades: ["Saber o que está incluído", "Contratar só a parte de design, se for o caso", "Ver o preço de design"],
+      "Três dos seis grupos da página Serviços: UX/UI, Marca e Marketing.",
+    necessidades: ["Saber o que está incluído", "Contratar só a parte de design, se for o caso", "Ver o preço"],
     duvidas: [
       {
         pergunta: "Posso contratar só o design?",
-        resposta: `Cada ritmo de entrega tem um preço só para design, a partir de ${designFlex} por semana.`,
+        resposta: `Pode. ${entregas.valor}`,
       },
       { pergunta: "Você também cuida da divulgação?", resposta: `Sim: ${servicosDeDesign[2].itens.join(", ").toLowerCase().replace("meta ads e google ads", "Meta Ads e Google Ads")}.` },
       { pergunta: "Você faz apresentação para investidores?", resposta: "Faço pitch decks para startups e empreendedores." },

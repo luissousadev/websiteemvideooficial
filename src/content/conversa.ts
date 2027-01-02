@@ -1,5 +1,5 @@
 // Roteiro do assistente: o que ele responde e para onde cada opção leva.
-import { contatos, contratacoes, etapas, reais, ritmos, semana, servicos } from "./site";
+import { contatos, contratacoes, etapas, entregas, reais, reunioesPorDia, ritmos, servicos, valorHora } from "./site";
 
 export interface Pedido {
   tipo?: string;
@@ -91,10 +91,8 @@ export const respostas: Record<string, Resposta> = {
     ],
   },
   preco: {
-    texto: `O valor é por semana e depende do ritmo de entrega. ${semana.reuniao} ${semana.hora}`,
-    lista: ritmos.map(
-      (r) => `${r.nome}: design ${reais(r.precos.Design)}, desenvolvimento ${reais(r.precos.Desenvolvimento)}`,
-    ),
+    texto: `${entregas.valor} ${entregas.reuniao}`,
+    lista: ritmos.map((r) => `${r.nome}: ${reunioesPorDia(r.reunioes)}, ${reais(r.reunioes * valorHora)} por dia`),
     opcoes: [{ texto: "Comparar os ritmos", link: "/como-trabalho#ritmos" }, orcamento, oQueFaz],
   },
   tipo: {

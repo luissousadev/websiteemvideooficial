@@ -8,7 +8,7 @@ import "../../styles/depoimentos.css";
 import "../../styles/etapas.css";
 import "../../styles/inicio.css";
 import "../../styles/portfolio.css";
-import { semana } from "../../content/site";
+import { entregas } from "../../content/site";
 import Bloco from "./Bloco.astro";
 
 interface Props {
@@ -35,6 +35,6 @@ const Grade = tag as "div";
 <section class="w bloco montado" data-componente={componente}>
   <h2>{titulo} <em>{forte}</em></h2>
   <Grade class={classe} data-grade>{ids.map((id) => <Bloco id={id} />)}</Grade>
-  {componente === "pricing" && <p class="nota">{semana.reuniao} {semana.hora}</p>}
+  {componente === "pricing" && <p class="nota">{entregas.valor} {entregas.reuniao}</p>}
   <p class="mais"><a href={link}>{ver}</a></p>
 </section>

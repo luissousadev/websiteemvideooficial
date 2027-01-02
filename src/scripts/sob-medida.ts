@@ -66,7 +66,7 @@ export function iniciarSobMedida() {
       }
       secao.classList.toggle("sozinha", ids?.length === 0);
     }
-    const { valor, conta } = estimar(p.estimativa.tamanho, p.estimativa.frentes);
+    const { valor, conta } = estimar(p.estimativa.tamanho);
     $("p-valor").textContent = valor;
     $("p-conta").textContent = conta;
 

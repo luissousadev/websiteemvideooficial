@@ -8,7 +8,7 @@ import Final from "../components/ade/Final.astro";
 import Jornadas from "../components/ade/Jornadas.astro";
 import Secao from "../components/ade/Secao.astro";
 import Icone from "../components/Icone.astro";
-import { etapas, linkWhatsapp, semana } from "../content/site";
+import { etapas, linkWhatsapp, entregas } from "../content/site";
 import Base from "../layouts/Base.astro";
 import "../styles/ade.css";
 
@@ -84,11 +84,11 @@ const ajustes = ["Quero começar pequeno", "Já tenho um sistema", "Preciso de d
                 <p class="dis" id="p-valor" />
                 <p id="p-conta" />
                 <p class="obs">É uma estimativa para você se planejar. O valor final sai da nossa conversa.</p>
-                {import.meta.env.DEV && <p class="obs">Só no localhost: as semanas são provisórias, falta o Luis confirmar.</p>}
+                {import.meta.env.DEV && <p class="obs">Só no localhost: as semanas e os 5 dias por semana são provisórios, falta o Luis confirmar.</p>}
               </div>
             )}
           </div>
-          {q === "quanto" && <p class="inclui">{semana.reuniao} {semana.hora}</p>}
+          {q === "quanto" && <p class="inclui">{entregas.valor} {entregas.reuniao}</p>}
           {q === "quanto" && <div class="cartoes ritmos-da-proposta">{doGrupo("rit").map((id) => <Bloco id={id} />)}</div>}
         </section>
       ))

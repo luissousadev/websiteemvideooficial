@@ -3,7 +3,7 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { buscar, listaDeServicos } from "../../ade/catalogo";
-import { avaliacoes, casoSpot, contatos, contratacoes, especialidades, etapas, inicio, linkWhatsapp, projetos, reais, ritmos } from "../../content/site";
+import { avaliacoes, casoSpot, contatos, contratacoes, especialidades, etapas, inicio, linkWhatsapp, projetos, reais, reunioesPorDia, ritmos, valorHora } from "../../content/site";
 import Icone from "../Icone.astro";
 
 interface Props {
@@ -105,14 +105,12 @@ const canais = [
       <p class="lema">{ritmos[i].lema}</p>
       <p>{ritmos[i].texto}</p>
       <dl class="precos">
-        {Object.entries(ritmos[i].precos).map(([nome, valor]) => (
-          <div>
-            <dt>{nome}</dt>
-            <dd>
-              <b class="dis">{reais(valor)}</b>/semana
-            </dd>
-          </div>
-        ))}
+        <div>
+          <dt>{reunioesPorDia(ritmos[i].reunioes)}</dt>
+          <dd>
+            <b class="dis">{reais(ritmos[i].reunioes * valorHora)}</b>/dia
+          </dd>
+        </div>
       </dl>
     </article>
   )
