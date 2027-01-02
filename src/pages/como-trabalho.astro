@@ -1,7 +1,7 @@
 ---
 import Chamada from "../components/Chamada.astro";
 import Etapas from "../components/Etapas.astro";
-import { contratacoes, linkWhatsapp, metodo, reais, ritmos, semana } from "../content/site";
+import { contratacoes, linkWhatsapp, metodo, reais, reunioesPorDia, ritmos, entregas, valorHora } from "../content/site";
 import Base from "../layouts/Base.astro";
 import "../styles/cartoes.css";
 
@@ -25,7 +25,7 @@ const grupos = [
         </h2>
         {g.id === "ritmos" && (
           <p class="nota">
-            {semana.reuniao} {semana.hora}
+            {entregas.valor} {entregas.reuniao}
           </p>
         )}
         <div class="cartoes">
@@ -39,16 +39,14 @@ const grupos = [
                   <li>{x}</li>
                 ))}
               </ul>
-              {"precos" in c && (
+              {"reunioes" in c && (
                 <dl class="precos">
-                  {Object.entries(c.precos).map(([nome, valor]) => (
-                    <div>
-                      <dt>{nome}</dt>
-                      <dd>
-                        <b class="dis">{reais(valor)}</b>/semana
-                      </dd>
-                    </div>
-                  ))}
+                  <div>
+                    <dt>{reunioesPorDia(c.reunioes)}</dt>
+                    <dd>
+                      <b class="dis">{reais(c.reunioes * valorHora)}</b>/dia
+                    </dd>
+                  </div>
                 </dl>
               )}
             </article>

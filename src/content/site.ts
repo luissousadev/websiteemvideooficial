@@ -190,35 +190,36 @@ export const etapas = [
   { nome: "Beta aberta", texto: "Versão para degustação, com o primeiro grupo de usuários reais." },
   { nome: "Versão 1.0", texto: "Testada, refinada e validada por você. Pronta para um possível lançamento." },
 ];
-/** Preços em reais, por semana */
+/** O valor da hora é sempre o mesmo. O ritmo muda as reuniões de 1 hora por dia. */
+export const valorHora = 300;
 export const ritmos = [
   {
     nome: "Entrega Flex",
     lema: "O caminho da brasa",
-    precos: { Design: 300, Desenvolvimento: 1500 },
+    reunioes: 1,
     texto: "Para quem prefere evoluir com calma.",
     itens: ["Cada entrega é um passo consciente, sem pressa", "O investimento acompanha o ritmo: leve e constante"],
   },
   {
     nome: "Entrega Smart",
     lema: "O caminho da forja",
-    precos: { Design: 700, Desenvolvimento: 4000 },
+    reunioes: 2,
     texto: "Para quem busca progresso consistente, com estratégia.",
     itens: ["Fluxo equilibrado entre disciplina e fluidez", "Dedicação moderada, com prioridades no ponto certo"],
   },
   {
     nome: "Entrega Ninja",
     lema: "O caminho da lâmina viva",
-    precos: { Design: 1500, Desenvolvimento: 9000 },
+    reunioes: 3,
     texto: "Para quem já decidiu realizar.",
     itens: ["Dedicação plena e foco absoluto", "Energia direcionada com precisão, nada disperso"],
   },
 ];
 export const reais = (valor: number) => `R$ ${valor.toLocaleString("pt-BR")}`;
-/** O que entra no preço de cada semana */
-export const semana = {
-  reuniao: "Toda semana inclui uma reunião de 1 hora com live code: eu desenvolvo ao vivo, e você acompanha.",
-  hora: `A hora é a partir de ${reais(300)}. Por isso, a semana de design começa em ${reais(ritmos[0].precos.Design)}.`,
+export const reunioesPorDia = (n: number) => `${n} ${n === 1 ? "reunião" : "reuniões"} por dia`;
+export const entregas = {
+  valor: `O valor é sempre o mesmo: ${reais(valorHora)} por hora. O que muda é quantas reuniões de 1 hora temos por dia.`,
+  reuniao: "Em cada reunião eu faço live code: desenvolvo ao vivo, e você acompanha.",
 };
 export const contratacoes = [
   {
