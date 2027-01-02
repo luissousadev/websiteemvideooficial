@@ -2,7 +2,7 @@
 // A IA escreve os textos, mas números, prazos, preços e nomes de empresas só entram se vierem do site ou da própria pessoa.
 import { contratacoes, inicio, metodo, entregas, motivos, sobre } from "../content/site";
 import { buscar } from "./catalogo";
-import type { Tamanho } from "./orcamento";
+import { maior, nomesDosPortes, type Porte } from "./orcamento";
 import { ler, montar, simples, type Pedido } from "./regras";
 
 export const perguntas = ["oque", "porque", "quem", "onde", "quando", "como", "quanto"] as const;
@@ -27,7 +27,8 @@ export interface Proposta {
   /** Escolhidos pela IA ou pelas regras. Deles saem as provas e a estimativa. */
   tipo: Tipo;
   comDesign: boolean;
-  /** Quem decide é o texto da pessoa, não a IA, para o preço não cair sozinho */
+  /** Define as horas da estimativa. null: o site mostra só o valor da hora. */
+  porte: Porte | null;
   /** O problema da pessoa, em poucas palavras. Vai também na mensagem do WhatsApp. */
   intent: string;
   titulo: string;
@@ -35,25 +36,23 @@ export interface Proposta {
   respostas: Record<Pergunta, Resposta>;
   /** Códigos do catálogo que sustentam a apresentação */
   provas: { servico: string; casos: string[]; tecnologias: string[]; contrato: string };
-  estimativa: { tamanho: Tamanho };
   /** Pergunta de qualificação, com respostas prontas */
   pergunta: { texto: string; opcoes: string[] } | null;
 }
 
-/** O tipo de projeto decide o serviço, a forma de contratar e o tamanho. A IA só escolhe o tipo. */
-type Plano = { servico: string; contrato: string; tamanho: Tamanho };
-const plano = (servico: string, contrato: string, tamanho: Tamanho): Plano => ({ servico, contrato, tamanho });
+/** O tipo de projeto decide o serviço e a forma de contratar. A IA só escolhe o tipo e o porte. */
+const plano = (servico: string, contrato: string) => ({ servico, contrato });
 const planos = {
-  site: plano("svc-02", "con-02", "pequeno"),
-  sistema: plano("svc-02", "con-02", "medio"),
-  plataforma: plano("svc-02", "con-02", "grande"),
-  automacao: plano("svc-03", "con-02", "pequeno"),
-  time: plano("svc-02", "con-01", "continuo"),
-  consultoria: plano("svc-01", "con-02", "continuo"),
-  sociedade: plano("svc-01", "con-03", "medio"),
-  design: plano("svc-04", "con-02", "pequeno"),
-  marca: plano("svc-05", "con-02", "pequeno"),
-  marketing: plano("svc-06", "con-02", "continuo"),
+  site: plano("svc-02", "con-02"),
+  sistema: plano("svc-02", "con-02"),
+  plataforma: plano("svc-02", "con-02"),
+  automacao: plano("svc-03", "con-02"),
+  time: plano("svc-02", "con-01"),
+  consultoria: plano("svc-01", "con-02"),
+  sociedade: plano("svc-01", "con-03"),
+  design: plano("svc-04", "con-02"),
+  marca: plano("svc-05", "con-02"),
+  marketing: plano("svc-06", "con-02"),
 };
 export type Tipo = keyof typeof planos;
 export const tipos = Object.keys(planos) as Tipo[];
@@ -84,7 +83,7 @@ const comoDe = (contrato: string): Resposta => {
 /** Junta a resposta da IA com a reserva, campo a campo. Devolve null se pouco se aproveitar. */
 export function conferir(x: unknown, frases: string[]): Proposta | null {
   if (!objeto(x) || !objeto(x.respostas) || !tipos.includes(x.tipo as Tipo)) return null;
-  const p = propor({ frases }, { tipo: x.tipo as Tipo, comDesign: x.comDesign === true })!;
+  const p = propor({ frases }, { tipo: x.tipo as Tipo, comDesign: x.comDesign === true, porte: nomesDosPortes.find((n) => n === x.porte) })!;
   let trocados = 0;
   const texto = (v: unknown, max: number, reserva: string) => {
     if (textoSeguro(v, max, frases)) return v.trim();
@@ -137,7 +136,19 @@ const SO_DESIGN: Tipo[] = ["design", "marca", "marketing"];
 interface Escolha {
   tipo: Tipo;
   comDesign: boolean;
+  porte?: Porte;
 }
+/** Só estes tipos têm horas informadas pelo Luis */
+const COM_PORTE: Tipo[] = ["site", "sistema", "plataforma", "automacao"];
+/** Sem a IA para escolher o porte */
+const porteComum = (tipo: Tipo, t: string): Porte => (tipo === "plataforma" ? "grande" : tipo === "site" || /crm simples|landing|institucional/.test(t) ? "basico" : "simples");
+/** O menor porte que o texto da pessoa permite, para a IA não baixar o preço de um projeto grande */
+const porteDoTexto = (t: string): Porte => {
+  if (/multi[ -]?(tenant|agente|empresa)|\bfilia(l|is)\b|\bmatriz\b|(rede|plataforma) de clinicas|(varias|diversas) (clinicas|unidades)|orquestra/.test(t)) return "complexo";
+  if (/\b(erps?|e-?commerces?|lojas?|sistemas?|plataformas?)( \w+)? grandes?\b|\bgrandes? (erps?|e-?commerces?)|integrac\w+ complexas?/.test(t)) return "grande";
+  if (/e-?commerce|loja (virtual|online)|marketplace|\bats\b|\berps?\b|pagamento/.test(t)) return "simples";
+  return "basico";
+};
 /** Escreve a apresentação com textos do site. Sem entender o pedido, devolve null. */
 export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
   const pagina = montar(pedido);
@@ -148,7 +159,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
   const tipo = escolha?.tipo ?? POR_ASSUNTO.find(([nome]) => nomes.includes(nome))?.[1] ?? "sistema";
   const comDesign = escolha?.comDesign || /design/.test(todos);
 
-  const { servico, contrato, tamanho } = planos[tipo];
+  const { servico, contrato } = planos[tipo];
   const s = buscar(servico)!;
   // Só entra como prova o que as regras ligam ao assunto. Sem um caso parecido, vale o que dizem do trabalho.
   const ligados = [...new Set(assuntos.flatMap((t) => t.ids))].filter((id) => /^(cas|spt|avl)/.test(id) && buscar(id)).sort((a, b) => Number(a.startsWith("avl")) - Number(b.startsWith("avl")));
@@ -159,6 +170,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
     locale: "pt-BR",
     tipo,
     comDesign,
+    porte: COM_PORTE.includes(tipo) ? maior(porteDoTexto(todos), escolha?.porte ?? porteComum(tipo, todos)) : null,
     intent: pagina?.intent ?? "o seu projeto",
     titulo: "Veja como posso resolver isso com você",
     abertura: "Separei o que faço, como trabalho e quanto custa, para você decidir com calma se faz sentido conversar.",
@@ -174,7 +186,6 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
       quanto: { titulo: "Você escolhe o ritmo", texto: "O preço depende do tamanho do projeto. O ritmo define quantas reuniões temos por dia e muda só o prazo." },
     },
     provas: { servico, casos, tecnologias: tipo === "time" ? ["tec-01", "tec-02"] : [], contrato },
-    estimativa: { tamanho },
     pergunta: null,
   };
 }

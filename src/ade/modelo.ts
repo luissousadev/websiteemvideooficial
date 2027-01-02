@@ -2,6 +2,7 @@
 // A IA escreve a apresentação em 5W2H para o problema da pessoa. proposta.ts confere cada texto, e o preço é calculado pelo site.
 import { contratacoes, etapas, metodo, sobre } from "../content/site";
 import { buscar, doGrupo } from "./catalogo";
+import { nomesDosPortes, portes } from "./orcamento";
 import { conferir, perguntas, tipos, type Proposta } from "./proposta";
 
 const GROQ = "https://api.groq.com/openai/v1/chat/completions";
@@ -46,6 +47,8 @@ Campos:
   - site: site, landing page ou loja virtual.
   - time: a equipe de tecnologia dela precisa de mais gente para desenvolver. Aqui eu entro no time e desenvolvo junto. Não transforme em consultoria.
   - consultoria: ela pede orientação, mentoria ou auditoria. sociedade: ela procura sócio. design, marca, marketing.
+- porte: o tamanho do sistema completo que ela descreveu. Compare com estes exemplos e, na dúvida entre dois, escolha o maior. Querer começar pequeno não muda o porte. Só use complexo se ela citar várias empresas, unidades ou departamentos.
+${nomesDosPortes.map((n) => `  - ${n}: ${portes[n].exemplos}.`).join("\n")}
 - comDesign: true só se ela pedir telas novas ou design.
 - intent: o problema dela em até 10 palavras, sem ponto final. Exemplo: "Agenda da clínica sem confusão".
 - titulo: a promessa principal, em até 12 palavras, ligada ao problema.
@@ -78,6 +81,7 @@ const campos = (properties: Record<string, object>) => ({ type: "object", additi
 const esquema = campos({
   entendeu: { type: "boolean" },
   tipo: { type: "string", enum: tipos },
+  porte: { type: "string", enum: nomesDosPortes },
   comDesign: { type: "boolean" },
   intent: texto,
   titulo: texto,

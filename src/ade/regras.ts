@@ -24,7 +24,7 @@ const informacao = (nome: string, re: RegExp, ...ids: string[]): Tema => ({ nome
 export const temas: Tema[] = [
   assunto("uma ideia nova", /\bideias?\b|startup|\bmvp\b|do zero|do papel|empreend|fundador/, "svc-01", "svc-02", "spt-01", "con-02", "con-03", "avl-01"),
   assunto("aplicativo", /aplicativo|\bapps?\b|android|\bios\b|mobile/, "svc-02", "spt-01", "tec-03", "avl-02"),
-  assunto("sistema web", /sistema|plataforma|\bsaas\b|software|\bweb\b/, "svc-02"),
+  assunto("sistema web", /sistema|plataforma|\bsaas\b|software|\bweb\b|\bats\b|recrutamento/, "svc-02"),
   assunto("site", /\bsites?\b|landing|e-?commerce|loja virtual|pagina na internet/, "svc-02", "cas-08"),
   assunto("loja e estoque", /\blojas?\b|estoque|varejo|comercio|\bvendas?\b/, "cas-01", "svc-02"),
   assunto("clínica e saúde", /clinic|medic[oa]|saude|consultorio|odonto|dentista|hospital|pacient|prontuario/, "cas-02", "cas-05", "svc-02", "avl-05"),
