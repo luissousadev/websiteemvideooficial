@@ -56,6 +56,8 @@ function podeSurgir() {
   const botao = $("fab");
   if (botao.hidden || document.hidden || document.body.classList.contains("menu")) return false;
   if (botao.classList.contains("solto") || document.querySelector("dialog[open]")) return false;
+  // A pessoa está escrevendo: nada aparece por cima
+  if (document.activeElement?.matches("textarea, input")) return false;
   // Sem espaço ao lado do conteúdo: só com a página parada
   if (!temEspaco() && performance.now() - rolou < 700) return false;
   // No centro da tela, lugar em que o botão começa, o balão abre embaixo dele e sempre cabe

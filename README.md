@@ -25,6 +25,27 @@ npm run preview  # mostra o site como vai ao ar
 | Fotos e logos | `src/assets/` |
 | Imagem mostrada ao compartilhar o link | `public/og.jpg` |
 
+### Experiência adaptativa (ADE)
+
+O site tem três formas de ver o mesmo conteúdo: o site completo, as jornadas por perfil (`/perfis`) e a página sob medida (`/sob-medida`).
+
+| Para mudar | Arquivo |
+| --- | --- |
+| Perfis: textos, dúvidas, seções e chamada | `src/ade/personas.ts` |
+| Temas que a página sob medida reconhece | `src/ade/regras.ts` |
+| Apresentação em 5W2H: formato, limites e textos de reserva | `src/ade/proposta.ts` |
+| Horas de cada porte, usadas no preço médio | `src/ade/orcamento.ts` |
+| Instruções da IA | `src/ade/modelo.ts` |
+| Componentes permitidos e validação | `src/ade/contrato.ts` |
+| Códigos, públicos e data de revisão do conteúdo | `src/ade/catalogo.ts` |
+| Ligação com um modelo de IA | `src/ade/orquestrar.ts` |
+
+No site publicado, a página sob medida é montada por regras, sem modelo de IA.
+
+Para testar com IA no computador, crie uma chave em [console.groq.com/keys](https://console.groq.com/keys), copie `.env.example` para `.env`, preencha `GROQ_API_KEY` e rode `npm run dev`. A chave fica só no seu computador. Se a IA falhar, demorar ou passar do limite, as regras assumem, e o motivo aparece no terminal. O pedido à IA fica em `src/ade/modelo.ts`, e a rota local, em `ia-local.mjs`.
+
+Para usar a IA no site publicado, é preciso criar a mesma rota no servidor e informar o caminho em `PUBLIC_ADE_ENDPOINT`.
+
 ### Rascunhos
 
 Em `site.ts`, itens com `rascunho: true` aparecem no `npm run dev`, mas não vão ao ar. Preencha o texto e apague essa linha para publicar. Sem depoimentos publicados, a seção e o item do menu somem.

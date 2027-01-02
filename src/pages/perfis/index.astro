@@ -1,0 +1,48 @@
+---
+import { nomeDe, personas } from "../../ade/personas";
+import Jornadas from "../../components/ade/Jornadas.astro";
+import Base from "../../layouts/Base.astro";
+import "../../styles/ade.css";
+import "../../styles/cartoes.css";
+---
+
+<Base titulo="Escolha um perfil" descricao="Veja o site de Luis Sousa a partir do que você precisa: tirar uma ideia do papel, organizar o negócio, reforçar o time ou cuidar da marca." chatNoCanto>
+  <Jornadas atual="perfis" />
+  <section class="w abre">
+    <h1>O que você <em>quer resolver?</em></h1>
+    <p>Cada perfil mostra primeiro o que mais importa para aquele objetivo. O site completo continua disponível.</p>
+  </section>
+  <section class="w bloco" aria-label="Perfis">
+    <div class="cartoes dois">
+      {
+        personas.map((p) => (
+          <article class="perfil">
+            <h2>
+              <a href={`/perfis/${p.slug}`}>
+                {p.rotulo[0]} <em>{p.rotulo[1]}</em>
+              </a>
+            </h2>
+            <p>{p.publico}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <section id="combinar" class="w combinar">
+    <h2>Mais de um <em>combina com você?</em></h2>
+    <form action="/sob-medida">
+      <fieldset>
+        <legend>Marque os que fazem sentido, e o site junta as partes em uma página só.</legend>
+        {
+          personas.map((p) => (
+            <label>
+              <input type="checkbox" name="perfil" value={p.id} />
+              {nomeDe(p)}
+            </label>
+          ))
+        }
+      </fieldset>
+      <button class="lin">Juntar em uma página</button>
+    </form>
+  </section>
+</Base>

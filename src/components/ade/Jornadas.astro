@@ -1,0 +1,21 @@
+---
+// Barra das páginas adaptadas: troca de jornada sem perder o site completo.
+interface Props {
+  atual: "perfis" | "sob-medida";
+}
+const caminhos = [
+  { nome: "Site completo", link: "/" },
+  { nome: "Por perfil", link: "/perfis", id: "perfis" },
+  { nome: "Sob medida", link: "/sob-medida", id: "sob-medida" },
+];
+---
+
+<nav class="w jornadas" aria-label="Formas de ver o site">
+  {
+    caminhos.map((c) => (
+      <a href={c.link} aria-current={c.id === Astro.props.atual ? "true" : undefined}>
+        {c.nome}
+      </a>
+    ))
+  }
+</nav>

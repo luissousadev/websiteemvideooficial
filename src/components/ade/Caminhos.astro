@@ -1,0 +1,51 @@
+---
+// Entrada da página inicial: três caminhos com o mesmo peso. Nenhum é obrigatório.
+import { nomeDe, personas } from "../../ade/personas";
+import "../../styles/ade.css";
+import "../../styles/cartoes.css";
+
+const livres = [
+  { nome: "Serviços", link: "/servicos" },
+  { nome: "Como trabalho", link: "/como-trabalho" },
+  { nome: "Projetos", link: "/#projetos" },
+  { nome: "Sobre", link: "/sobre" },
+];
+---
+
+<section id="caminhos" class="w">
+  <h2>Por onde você <em>quer começar?</em></h2>
+  <div class="cartoes">
+    <article>
+      <h3>Explorar o site</h3>
+      <p>Veja tudo no seu ritmo.</p>
+      <ul class="idas">
+        {livres.map((x) => <li><a href={x.link}>{x.nome}</a></li>)}
+      </ul>
+    </article>
+    <article>
+      <h3>Escolher um perfil</h3>
+      <p>Vá direto ao que combina com você.</p>
+      <ul class="idas">
+        {personas.map((p) => <li><a href={`/perfis/${p.slug}`}>{nomeDe(p)}</a></li>)}
+      </ul>
+    </article>
+    <article>
+      <h3>Contar o meu problema</h3>
+      <p>Veja como posso resolver, o passo a passo e o preço médio.</p>
+      <form id="pedir" action="/sob-medida">
+        <label class="sr" for="pedir-texto">Qual problema você quer resolver?</label>
+        <textarea id="pedir-texto" rows="3" maxlength="400" placeholder="Ex.: tenho uma clínica e quero um sistema de agendamento"></textarea>
+        <button class="lin">Ver como resolver</button>
+      </form>
+    </article>
+  </div>
+</section>
+<script>
+  import { entregar } from "../../scripts/recado";
+
+  document.getElementById("pedir")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    entregar(document.querySelector<HTMLTextAreaElement>("#pedir-texto")!.value);
+    location.assign("/sob-medida");
+  });
+</script>

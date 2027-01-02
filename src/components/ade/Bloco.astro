@@ -1,0 +1,173 @@
+---
+// Um item do catálogo, desenhado com os mesmos cartões do resto do site.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { buscar, listaDeServicos } from "../../ade/catalogo";
+import { avaliacoes, casoSpot, contatos, contratacoes, especialidades, etapas, inicio, linkWhatsapp, projetos, reais, reunioesPorDia, ritmos, valorHora } from "../../content/site";
+import Icone from "../Icone.astro";
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const item = buscar(id);
+if (!item) throw new Error(`Conteúdo não publicado ou inexistente: ${id}`);
+const [grupo, numero] = id.split("-");
+const i = Number(numero) - 1;
+
+const logos = import.meta.glob<{ default: ImageMetadata }>("../../assets/empresas/*.webp", { eager: true });
+const canais = [
+  { icone: "whatsapp", link: linkWhatsapp() },
+  { icone: "linkedin", link: contatos.linkedin },
+  { icone: "instagram", link: contatos.instagram },
+];
+---
+
+{
+  grupo === "svc" && (
+    <article data-item={id}>
+      <h3>{listaDeServicos[i].titulo}</h3>
+      <p>{listaDeServicos[i].resumo}</p>
+      <ul class="itens">
+        {listaDeServicos[i].itens.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+    </article>
+  )
+}
+{
+  grupo === "cas" && (
+    <article data-item={id}>
+      <Image src={projetos[i].imagem} alt={`Tela do projeto ${projetos[i].nome}`} widths={[400, 800, 1200]} sizes="(max-width: 760px) 100vw, 580px" />
+      <h3>{projetos[i].nome}</h3>
+      <p>{projetos[i].texto}</p>
+      {projetos[i].tecnologias && (
+        <ul class="tags">
+          {projetos[i].tecnologias.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )}
+    </article>
+  )
+}
+{
+  grupo === "spt" && (
+    <article data-item={id}>
+      <h3>{item.titulo}</h3>
+      <p>{casoSpot}</p>
+    </article>
+  )
+}
+{
+  grupo === "avl" && (
+    <figure data-item={id}>
+      <span class="est" role="img" aria-label="5 de 5 estrelas">
+        ★★★★★
+      </span>
+      <blockquote>{avaliacoes[i].texto}</blockquote>
+      <figcaption>
+        <b>{avaliacoes[i].autor}</b> {avaliacoes[i].origem}, via {avaliacoes[i].plataforma}
+        {avaliacoes[i].plataforma === "Upwork" && " (trecho traduzido)"}
+      </figcaption>
+    </figure>
+  )
+}
+{
+  grupo === "tec" && (
+    <article data-item={id}>
+      <h3>{especialidades[i].titulo}</h3>
+      <p>{especialidades[i].texto}</p>
+      <ul class="tags">
+        {especialidades[i].tecnologias.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </article>
+  )
+}
+{
+  grupo === "etp" && (
+    <li data-item={id}>
+      <span class="dis" aria-hidden="true">
+        {i}
+      </span>
+      <h3>{etapas[i].nome}</h3>
+      <p>{etapas[i].texto}</p>
+    </li>
+  )
+}
+{
+  grupo === "rit" && (
+    <article data-item={id}>
+      <h3>{ritmos[i].nome}</h3>
+      <p class="lema">{ritmos[i].lema}</p>
+      <p>{ritmos[i].texto}</p>
+      <dl class="precos">
+        <div>
+          <dt>{reunioesPorDia(ritmos[i].reunioes)}</dt>
+          <dd>
+            <b class="dis">{reais(ritmos[i].reunioes * valorHora)}</b>/dia
+          </dd>
+        </div>
+      </dl>
+    </article>
+  )
+}
+{
+  grupo === "con" && (
+    <article data-item={id}>
+      <h3>{contratacoes[i].nome}</h3>
+      <p class="lema">{contratacoes[i].lema}</p>
+      <p>{contratacoes[i].texto}</p>
+      <ul class="itens">
+        {contratacoes[i].itens.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+    </article>
+  )
+}
+{
+  grupo === "fat" && (
+    <div data-item={id}>
+      <dt>{inicio.fatos[i].texto}</dt>
+      <dd class="dis">{inicio.fatos[i].valor}</dd>
+    </div>
+  )
+}
+{
+  grupo === "emp" && (
+    <ul class="logos" data-item={id}>
+      {inicio.empresas.map(({ nome, logo }) => {
+        const img = logos[`../../assets/empresas/${logo}.webp`].default;
+        return (
+          <li>
+            <img src={img.src} alt={nome} width={Math.round(img.width / 2)} height={Math.round(img.height / 2)} loading="lazy" decoding="async" />
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+{
+  grupo === "sob" && (
+    <article data-item={id}>
+      {item.titulo !== "Sobre" && <h3>{item.titulo}</h3>}
+      <p>{item.corpo}</p>
+    </article>
+  )
+}
+{
+  grupo === "ctt" && (
+    <a href={canais[i].link} target="_blank" rel="noopener" data-item={id}>
+      <Icone nome={canais[i].icone} />
+      <span>
+        {item.titulo}
+        <small>{item.corpo}</small>
+      </span>
+      <Icone nome="chevron-right" />
+    </a>
+  )
+}
