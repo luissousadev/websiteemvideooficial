@@ -37,7 +37,11 @@ O site tem três formas de ver o mesmo conteúdo: o site completo, as jornadas p
 | Códigos, públicos e data de revisão do conteúdo | `src/ade/catalogo.ts` |
 | Ligação com um modelo de IA | `src/ade/orquestrar.ts` |
 
-Hoje a página sob medida é montada por regras, sem modelo de IA. Para ligar um, crie um endpoint no servidor e informe o caminho em `PUBLIC_ADE_ENDPOINT`. Se ele falhar ou responder algo fora do contrato, as regras assumem.
+No site publicado, a página sob medida é montada por regras, sem modelo de IA.
+
+Para testar com IA no computador, crie uma chave em [console.groq.com/keys](https://console.groq.com/keys), copie `.env.example` para `.env`, preencha `GROQ_API_KEY` e rode `npm run dev`. A chave fica só no seu computador. Se a IA falhar, demorar ou passar do limite, as regras assumem, e o motivo aparece no terminal. O pedido à IA fica em `src/ade/modelo.ts`, e a rota local, em `ia-local.mjs`.
+
+Para usar a IA no site publicado, é preciso criar a mesma rota no servidor e informar o caminho em `PUBLIC_ADE_ENDPOINT`.
 
 ### Rascunhos
 

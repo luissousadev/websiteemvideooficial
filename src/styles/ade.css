@@ -381,3 +381,25 @@ button.texto:hover {
     gap: 26px 34px;
   }
 }
+
+/* Espera pela montagem. Só aparece se passar de um instante. */
+.ade-espera {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 24px;
+  padding: 12px 22px;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  background: var(--painel);
+  color: var(--branco);
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+}
+.ade-montando .ade-espera {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s 0.25s;
+}

@@ -67,9 +67,11 @@ export function iniciarSobMedida() {
   async function pedir(novas: string[]) {
     const minha = ++vez;
     $("ade-status").textContent = "Montando a sua página.";
+    document.body.classList.add("ade-montando");
     const { pagina, origem } = await compor({ frases: novas });
     // Chegou um pedido mais novo enquanto este esperava
     if (minha !== vez) return;
+    document.body.classList.remove("ade-montando");
     frases = novas;
     if (pagina) return desenhar(pagina, origem);
     ver("duvida");
@@ -99,6 +101,7 @@ export function iniciarSobMedida() {
   $("ade-voltar").addEventListener("click", () => void pedir(frases.slice(0, -1)));
   $("ade-reiniciar").addEventListener("click", () => {
     vez++;
+    document.body.classList.remove("ade-montando");
     frases = [];
     campo.value = "";
     ver("");
@@ -110,7 +113,7 @@ export function iniciarSobMedida() {
 
   if (temModelo)
     $("ade-aviso").textContent =
-      "Uma IA lê o seu pedido e escolhe quais partes do site mostrar. Não escreva dados pessoais. O texto não fica guardado.";
+      "Versão de teste: o seu texto vai para a Groq, o serviço que roda a IA, e ela escolhe quais partes do site mostrar. Não escreva dados pessoais. Este site não guarda o texto.";
 
   const perfis = new URLSearchParams(location.search).getAll("perfil") as Publico[];
   const juntos = perfis.length ? combinar(perfis) : null;

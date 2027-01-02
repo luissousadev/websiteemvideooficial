@@ -1,7 +1,6 @@
-// Ponto de ligação com a IA. Hoje a página é montada por regras, no próprio navegador.
-// Para usar um modelo, crie um endpoint no servidor e informe o caminho dele em PUBLIC_ADE_ENDPOINT (ex.: /api/ade).
-// O endpoint recebe { frases, locale } e devolve o contrato de contrato.ts. A chave do modelo fica só no servidor.
-// O servidor também deve usar validar(), limitar requisições e custo, e não guardar o texto do visitante.
+// Ponto de ligação com a IA. Sem PUBLIC_ADE_ENDPOINT, a página é montada por regras, no próprio navegador.
+// No `npm run dev`, ia-local.mjs liga o endpoint quando há uma chave no .env. No site publicado ainda não há endpoint.
+// O endpoint recebe { frases, locale } e devolve o contrato de contrato.ts, ou { mode: "ask" } se não entendeu o pedido.
 import { validar, type Apresentacao } from "./contrato";
 import { montar, type Pedido } from "./regras";
 
@@ -26,7 +25,9 @@ export async function compor(pedido: Pedido): Promise<Resultado> {
         body: JSON.stringify({ frases: pedido.frases, locale: "pt-BR" }),
         signal: AbortSignal.timeout(TEMPO_MAXIMO),
       });
-      const pagina = r.ok ? validar(await r.json()) : null;
+      const resposta = r.ok ? await r.json() : null;
+      if (resposta?.mode === "ask") return { pagina: null, origem: "modelo" };
+      const pagina = validar(resposta);
       if (pagina?.mode === "generative") return { pagina, origem: "modelo" };
     } catch {
       // Sem resposta a tempo: segue com as regras
