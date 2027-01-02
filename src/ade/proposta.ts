@@ -82,7 +82,7 @@ const comoDe = (contrato: string): Resposta => {
   return { titulo: c.nome, texto: `${c.texto} ${c.itens.slice(0, 2).join(". ")}. ${entregas.reuniao}` };
 };
 
-/** Junta a resposta da IA com a reserva, campo a campo. Devolve null se pouco se aproveitar. */
+/** Junta a resposta da IA com a reserva, campo a campo. Aceita só o começo: as perguntas que ainda não vieram ficam com a reserva. Devolve null se pouco se aproveitar. */
 export function conferir(x: unknown, frases: string[]): Proposta | null {
   if (!objeto(x) || !objeto(x.respostas) || !tipos.includes(x.tipo as Tipo)) return null;
   const p = propor({ frases }, { tipo: x.tipo as Tipo, comDesign: x.comDesign === true, porte: nomesDosPortes.find((n) => n === x.porte) })!;
@@ -98,6 +98,7 @@ export function conferir(x: unknown, frases: string[]): Proposta | null {
   p.abertura = texto(x.abertura, 480, p.abertura);
   for (const q of perguntas) {
     const r = x.respostas[q];
+    if (r === undefined) continue;
     // Título e texto andam juntos: se um não serve, os dois vêm da reserva
     if (objeto(r) && textoSeguro(r.titulo, 120, frases) && textoSeguro(r.texto, 620, frases) && !(q === "quanto" && /\bhoras?\b/i.test(r.texto)) && !((q === "oque" || q === "quanto") && POR_VERSAO.test(simples(`${r.titulo} ${r.texto}`)))) p.respostas[q] = { titulo: r.titulo.trim(), texto: r.texto.trim() };
     else trocados++;

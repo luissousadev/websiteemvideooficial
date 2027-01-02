@@ -1,4 +1,5 @@
 // Rota da IA. Roda no servidor: lê a chave, limita o uso e devolve a apresentação já conferida.
+// A resposta é uma linha de JSON por parte: o começo sai assim que fica pronto, e o resto vem depois.
 // Qualquer resposta diferente de 200 faz a página usar as regras do próprio site.
 import type { APIRoute } from "astro";
 import { getSecret } from "astro:env/server";
@@ -38,8 +39,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!frases) return responder(400);
 
   try {
-    const pagina = await pedirAoModelo(frases, chave, getSecret("GROQ_MODEL")?.trim() || undefined);
-    return responder(200, pagina === "duvida" ? { mode: "ask" } : pagina);
+    const r = await pedirAoModelo(frases, chave, getSecret("GROQ_MODEL")?.trim() || undefined);
+    if (r === "duvida") return responder(200, { mode: "ask" });
+    const linha = (x: object) => new TextEncoder().encode(JSON.stringify(x) + "\n");
+    const partes = new ReadableStream({
+      async start(saida) {
+        saida.enqueue(linha(r.comeco));
+        saida.enqueue(linha((await r.resto) ?? {}));
+        saida.close();
+      },
+    });
+    return new Response(partes, { headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
   } catch (e) {
     // Nunca escreve o texto do visitante nem a chave
     console.warn(`IA: ${e instanceof ErroDoModelo ? e.message : (e as Error)?.name === "TimeoutError" ? "demorou demais." : "não foi possível falar com a Groq."}`);

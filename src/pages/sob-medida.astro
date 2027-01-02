@@ -42,7 +42,11 @@ const ajustes = ["Quero começar pequeno", "Já tenho um sistema", "Preciso de d
   </section>
 
   <p id="ade-status" class="sr" role="status"></p>
-  <p class="ade-espera" aria-hidden="true">Preparando a sua apresentação</p>
+  <dialog id="ade-espera" aria-labelledby="ade-espera-titulo">
+    <h2 id="ade-espera-titulo" tabindex="-1">Montando a sua <em>apresentação</em></h2>
+    <span class="trilho" aria-hidden="true"></span>
+    <p>Estou lendo o que você contou. Leva poucos segundos.</p>
+  </dialog>
 
   <section id="ade-duvida" class="w" hidden>
     <h2 tabindex="-1">Me conte <em>um pouco mais</em></h2>

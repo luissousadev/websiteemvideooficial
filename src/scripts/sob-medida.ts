@@ -26,6 +26,12 @@ export function iniciarSobMedida() {
   const campo = $<HTMLTextAreaElement>("ade-texto");
   let frases: string[] = [];
   let vez = 0;
+  const espera = $<HTMLDialogElement>("ade-espera");
+  // Esc desiste do pedido e devolve a página como estava
+  espera.addEventListener("cancel", () => {
+    vez++;
+    $("ade-status").textContent = "Pedido cancelado.";
+  });
 
   const ver = (qual: "proposta" | "pagina" | "duvida" | "") => {
     for (const x of ["proposta", "pagina", "duvida"]) $(`ade-${x}`).hidden = qual !== x;
@@ -42,7 +48,7 @@ export function iniciarSobMedida() {
     if (contrato) contrato.textContent = JSON.stringify(dados, null, 2);
   };
 
-  function apresentar(p: Proposta, origem: Resultado["origem"]) {
+  function apresentar(p: Proposta, { origem, faltam }: Resultado, primeira: boolean) {
     $("p-intencao").textContent = p.intent;
     $("p-titulo").textContent = p.titulo;
     $("p-abertura").textContent = p.abertura;
@@ -54,8 +60,15 @@ export function iniciarSobMedida() {
     };
     for (const q of perguntas) {
       const secao = $(`r-${q}`);
-      secao.querySelector("[data-titulo]")!.textContent = p.respostas[q].titulo;
-      secao.querySelector("[data-texto]")!.textContent = p.respostas[q].texto;
+      const falta = faltam.includes(q);
+      secao.classList.toggle("falta", falta);
+      if (falta) {
+        secao.querySelector("[data-titulo]")!.textContent = "";
+        secao.querySelector("[data-texto]")!.textContent = "";
+      } else {
+        secao.querySelector("[data-titulo]")!.textContent = p.respostas[q].titulo;
+        secao.querySelector("[data-texto]")!.textContent = p.respostas[q].texto;
+      }
       const ids = provas[q];
       if (ids) secao.querySelector("[data-prova]")!.replaceChildren(...conteudos(ids));
       if (q === "porque") {
@@ -94,11 +107,13 @@ export function iniciarSobMedida() {
       );
     }
     $("ade-voltar").hidden = frases.length < 2;
+    explicar(COMO[origem], p);
+    $("ade-status").textContent = faltam.length ? "O começo da apresentação está pronto. O resto está chegando." : "Apresentação pronta.";
+    // O resto só preenche os espaços: quem já começou a ler não sai do lugar
+    if (!primeira) return;
     for (const a of todos(".indice a")) a.removeAttribute("aria-current");
     document.querySelector(".indice ol")!.scrollTo({ left: 0 });
-    explicar(COMO[origem], p);
     ver("proposta");
-    $("ade-status").textContent = "Apresentação pronta.";
     focar($("p-titulo"), document.querySelector<HTMLElement>(".capa")!);
   }
 
@@ -121,13 +136,21 @@ export function iniciarSobMedida() {
   async function pedir(novas: string[]) {
     const minha = ++vez;
     $("ade-status").textContent = "Preparando a sua apresentação.";
-    document.body.classList.add("ade-montando");
-    const { proposta, origem } = await compor({ frases: novas });
-    // Chegou um pedido mais novo enquanto este esperava
-    if (minha !== vez) return;
-    document.body.classList.remove("ade-montando");
-    frases = novas;
-    if (proposta) return apresentar(proposta, origem);
+    // Sem IA a resposta é imediata, e a tela de espera só piscaria
+    if (temModelo && !espera.open) espera.showModal();
+    let primeira = true;
+    for await (const r of compor({ frases: novas })) {
+      // Chegou um pedido mais novo, ou a pessoa desistiu, enquanto este esperava
+      if (minha !== vez) return;
+      if (primeira) {
+        espera.close();
+        frases = novas;
+      }
+      if (r.proposta) apresentar(r.proposta, r, primeira);
+      else break;
+      primeira = false;
+    }
+    if (!primeira) return;
     ver("duvida");
     $("ade-status").textContent = "Não entendi o problema. Escreva com outras palavras ou escolha uma das opções.";
     focar(document.querySelector<HTMLElement>("#ade-duvida h2")!);
@@ -159,7 +182,6 @@ export function iniciarSobMedida() {
   $("ade-voltar").addEventListener("click", () => void pedir(frases.slice(0, -1)));
   $("ade-reiniciar").addEventListener("click", () => {
     vez++;
-    document.body.classList.remove("ade-montando");
     frases = [];
     campo.value = "";
     ver("");
