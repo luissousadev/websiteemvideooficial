@@ -33,6 +33,9 @@ O site tem três formas de ver o mesmo conteúdo: o site completo, as jornadas p
 | --- | --- |
 | Perfis: textos, dúvidas, seções e chamada | `src/ade/personas.ts` |
 | Temas que a página sob medida reconhece | `src/ade/regras.ts` |
+| Apresentação em 5W2H: formato, limites e textos de reserva | `src/ade/proposta.ts` |
+| Semanas usadas no preço médio | `src/ade/orcamento.ts` |
+| Instruções da IA | `src/ade/modelo.ts` |
 | Componentes permitidos e validação | `src/ade/contrato.ts` |
 | Códigos, públicos e data de revisão do conteúdo | `src/ade/catalogo.ts` |
 | Ligação com um modelo de IA | `src/ade/orquestrar.ts` |

@@ -403,3 +403,240 @@ button.texto:hover {
   visibility: visible;
   transition: opacity 0.2s 0.25s;
 }
+
+/* Apresentação em 5W2H */
+.capa {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 64px);
+  border-top: 1px solid var(--linha-forte);
+  scroll-margin-top: 62px;
+}
+.capa .para {
+  margin-bottom: 16px;
+  color: var(--azul-claro);
+}
+.capa .para::first-letter {
+  text-transform: uppercase;
+}
+.capa h2 {
+  max-width: 17em;
+  font-size: clamp(34px, 5.4vw, 72px);
+  font-weight: 450;
+}
+.capa h2:focus-visible {
+  outline: 0;
+}
+#p-abertura {
+  max-width: 36em;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.7vw, 22px);
+  color: #d3dadd;
+}
+.capa .row {
+  margin-top: 32px;
+  gap: 12px 26px;
+}
+.indice {
+  position: sticky;
+  z-index: 5;
+  top: 60px;
+  background: var(--preto);
+  border-block: 1px solid var(--linha);
+}
+.indice ol {
+  list-style: none;
+  margin-block: 0;
+  padding: 10px 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.indice li {
+  flex: none;
+}
+.indice a {
+  display: block;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-size: 15px;
+  white-space: nowrap;
+  color: #c3cbce;
+  text-decoration: none;
+}
+.indice a:hover,
+.indice a[aria-current] {
+  background: var(--pilula);
+  border-color: var(--pilula-borda);
+  color: var(--branco);
+}
+.resposta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 36px clamp(36px, 6vw, 96px);
+  padding: clamp(56px, 7vw, 104px) 0;
+  border-bottom: 1px solid var(--linha);
+  scroll-margin-top: 120px;
+}
+.resposta .qual {
+  font: 250 clamp(20px, 2vw, 26px) "Saira Variable", sans-serif;
+  color: var(--azul-claro);
+}
+.fala h3 {
+  margin-top: 12px;
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 450;
+}
+.fala p[data-texto] {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: 18px;
+  color: #d3dadd;
+}
+.resposta.sozinha {
+  grid-template-columns: minmax(0, 1fr);
+}
+.resposta.sozinha .prova {
+  display: none;
+}
+.prova {
+  display: grid;
+  gap: 14px;
+}
+.prova > article,
+.prova > figure {
+  margin: 0;
+  padding: 26px;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+.prova article p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--sub);
+}
+.prova article .lema {
+  color: var(--azul-claro);
+}
+.prova article img {
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  filter: grayscale(1);
+}
+.prova .itens {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.prova .itens li {
+  padding: 10px 0;
+  border-top: 1px solid var(--linha);
+  font-size: 15px;
+  color: #d3dadd;
+}
+.prova .tags {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.prova .tags li {
+  padding: 5px 13px;
+  border: 1px solid #007a93cc;
+  border-radius: 20px;
+  background: #007a9324;
+  font-size: 14px;
+}
+.prova .est {
+  color: var(--azul-claro);
+  letter-spacing: 4px;
+}
+.prova blockquote {
+  margin: 14px 0 18px;
+  font: 300 19px/1.45 "Saira Variable", sans-serif;
+}
+.prova figcaption {
+  font-size: 14px;
+  color: var(--sub);
+}
+.prova .numeros {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 28px;
+}
+.passos {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  border-left: 1px solid var(--linha-forte);
+}
+.passos li {
+  position: relative;
+  padding-bottom: 20px;
+}
+.passos li:last-child {
+  padding-bottom: 0;
+}
+.passos li::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--azul-claro);
+}
+.passos b {
+  font-weight: 600;
+}
+.passos span {
+  display: block;
+  font-size: 15px;
+  color: var(--sub);
+}
+.conta {
+  padding: clamp(28px, 3vw, 44px);
+  border-radius: 28px;
+  background: var(--azul);
+}
+.conta .dis {
+  margin: 8px 0 14px;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 450;
+}
+.conta .obs {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.ritmos-da-proposta {
+  grid-column: 1 / -1;
+}
+.afinar {
+  padding: clamp(56px, 7vw, 104px) 0 0;
+}
+.afinar h2 {
+  max-width: 20em;
+  font-size: clamp(26px, 3vw, 40px);
+}
+.afinar button.texto {
+  margin-top: 12px;
+}
+[data-zap-final] {
+  display: block;
+  margin-top: clamp(56px, 7vw, 104px);
+}
+#ade-detalhes {
+  padding-top: clamp(36px, 5vw, 64px);
+}
+@media (max-width: 860px) {
+  .resposta {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}

@@ -1,56 +1,52 @@
 ---
-import { catalogo, buscar } from "../ade/catalogo";
+import { buscar, catalogo, doGrupo } from "../ade/catalogo";
 import { componentes, type Componente } from "../ade/contrato";
 import { nomeDe, personas } from "../ade/personas";
+import { nomeDaPergunta, perguntas } from "../ade/proposta";
 import Bloco from "../components/ade/Bloco.astro";
 import Final from "../components/ade/Final.astro";
 import Jornadas from "../components/ade/Jornadas.astro";
 import Secao from "../components/ade/Secao.astro";
+import Icone from "../components/Icone.astro";
+import { etapas, linkWhatsapp } from "../content/site";
 import Base from "../layouts/Base.astro";
 import "../styles/ade.css";
 
 const exemplos = [
-  "Tenho uma clínica e quero um sistema de agendamento. Quanto custa?",
-  "Quero criar um aplicativo do zero, mas não sei por onde começar",
-  "Meu time precisa de reforço em React e C#",
-  "Quero automatizar o atendimento com um chatbot, só um resumo",
+  "Tenho uma clínica e a agenda vive uma confusão",
+  "Minha equipe perde horas copiando dados de um sistema para outro",
+  "Tenho uma ideia de aplicativo, mas não sei por onde começar",
+  "Meu time de tecnologia não dá conta das entregas",
 ];
-const ajustes = [
-  { nome: "Mais resumido", frase: "Quero um resumo" },
-  { nome: "Mais detalhes", frase: "Quero mais detalhes" },
-  { nome: "Incluir preços", frase: "Inclua preços" },
-  { nome: "Sem preços", frase: "Sem preços" },
-  { nome: "Ver avaliações", frase: "Inclua avaliações" },
-  { nome: "Ver tecnologias", frase: "Inclua tecnologias" },
-];
+const ajustes = ["Quero começar pequeno", "Já tenho um sistema", "Preciso de design também"];
 ---
 
-<Base titulo="Sob medida" descricao="Descreva o que você procura e veja uma página montada com o conteúdo do site de Luis Sousa que responde ao seu pedido." chatNoCanto>
+<Base titulo="Sob medida" descricao="Conte o seu problema e veja uma apresentação de como Luis Sousa pode resolver, com o passo a passo e o preço médio." chatNoCanto>
   <Jornadas atual="sob-medida" />
   <section class="w abre pedido">
-    <h1>Me conte <em>o que você procura</em></h1>
-    <p>Escreva do seu jeito. Eu separo o que responde ao seu pedido e monto uma página com isso.</p>
+    <h1>Qual problema você <em>quer resolver?</em></h1>
+    <p>Conte do seu jeito. Eu mostro o que faria, por que vale a pena, o passo a passo e quanto custa em média.</p>
     <form id="ade-form">
-      <label class="sr" for="ade-texto">O que você procura?</label>
-      <textarea id="ade-texto" rows="3" maxlength="400" required placeholder="Ex.: tenho uma loja e quero controlar o estoque"></textarea>
-      <button class="lin">Montar a minha página</button>
+      <label class="sr" for="ade-texto">Qual problema você quer resolver?</label>
+      <textarea id="ade-texto" rows="3" maxlength="400" required placeholder="Ex.: perco vendas porque não sei o que tenho no estoque"></textarea>
+      <button class="lin">Ver como resolver</button>
     </form>
     <div id="ade-exemplos">
       <p>Ou comece por um exemplo:</p>
       <ul class="opcoes">{exemplos.map((x) => <li><button type="button" data-frase={x}>{x}</button></li>)}</ul>
     </div>
     <p class="aviso" id="ade-aviso">
-      Versão de teste: a página é montada por regras, com textos que já estão neste site. Ainda não é um modelo de IA. O que você escreve não sai do seu navegador.
+      Versão de teste: a apresentação é montada por regras, com textos que já estão neste site. Ainda não é um modelo de IA. O que você escreve não sai do seu navegador.
     </p>
     <noscript><p class="aviso">Esta página precisa de JavaScript. Sem ele, veja os <a href="/perfis">perfis prontos</a> ou o <a href="/">site completo</a>.</p></noscript>
   </section>
 
   <p id="ade-status" class="sr" role="status"></p>
-  <p class="ade-espera" aria-hidden="true">Montando a sua página</p>
+  <p class="ade-espera" aria-hidden="true">Preparando a sua apresentação</p>
 
   <section id="ade-duvida" class="w" hidden>
-    <h2 tabindex="-1">Me ajude a <em>entender melhor</em></h2>
-    <p>Não encontrei no site algo ligado a esse pedido. Qual destes chega mais perto?</p>
+    <h2 tabindex="-1">Me conte <em>um pouco mais</em></h2>
+    <p>Ainda não entendi qual problema resolver. Escreva com outras palavras ou escolha o que chega mais perto.</p>
     <ul class="idas">
       {personas.map((p) => <li><a href={`/perfis/${p.slug}`}>{nomeDe(p)}</a></li>)}
       <li><a href="/">Ver o site completo</a></li>
@@ -58,36 +54,77 @@ const ajustes = [
     </ul>
   </section>
 
+  <div id="ade-proposta" hidden>
+    <section class="w capa">
+      <p class="para" id="p-intencao"></p>
+      <h2 id="p-titulo" tabindex="-1"></h2>
+      <p id="p-abertura"></p>
+      <div class="row">
+        <a class="btn pri" data-zap href={linkWhatsapp()} target="_blank" rel="noopener"><Icone nome="whatsapp" />Conversar com o Luis</a>
+        <button type="button" class="texto" id="ade-reiniciar">Contar outro problema</button>
+      </div>
+    </section>
+    <nav class="indice" aria-label="Partes da apresentação">
+      <ol class="w">{perguntas.map((q) => <li><a href={`#r-${q}`}>{nomeDaPergunta[q]}</a></li>)}</ol>
+    </nav>
+    {
+      perguntas.map((q) => (
+        <section class="w resposta" id={`r-${q}`} data-resposta={q}>
+          <div class="fala">
+            <p class="qual">{nomeDaPergunta[q]}?</p>
+            <h3 data-titulo />
+            <p data-texto />
+          </div>
+          <div class="prova" data-prova>
+            {q === "quem" && <dl class="numeros">{doGrupo("fat").map((id) => <Bloco id={id} />)}</dl>}
+            {q === "quando" && <ol class="passos">{etapas.map((e) => <li><b>{e.nome}</b><span>{e.texto}</span></li>)}</ol>}
+            {q === "quanto" && (
+              <div class="conta">
+                <p>Em média</p>
+                <p class="dis" id="p-valor" />
+                <p id="p-conta" />
+                <p class="obs">É uma estimativa para você se planejar. O valor final sai da nossa conversa.</p>
+                {import.meta.env.DEV && <p class="obs">Só no localhost: as semanas são provisórias, falta o Luis confirmar.</p>}
+              </div>
+            )}
+          </div>
+          {q === "quanto" && <div class="cartoes ritmos-da-proposta">{doGrupo("rit").map((id) => <Bloco id={id} />)}</div>}
+        </section>
+      ))
+    }
+    <section class="w afinar">
+      <div id="p-pergunta" hidden>
+        <h2 id="p-pergunta-texto"></h2>
+        <ul class="opcoes" id="p-opcoes"></ul>
+      </div>
+      <h2 id="p-sem-pergunta">Quer ajustar <em>alguma coisa?</em></h2>
+      <form id="ade-refinar">
+        <label class="sr" for="ade-ajuste">O que mais devo saber?</label>
+        <input id="ade-ajuste" maxlength="200" required autocomplete="off" placeholder="O que mais devo saber?" />
+        <button class="lin">Ajustar</button>
+      </form>
+      <ul class="opcoes" aria-label="Ajustes prontos">{ajustes.map((a) => <li><button type="button" data-ajuste={a}>{a}</button></li>)}</ul>
+      <button type="button" class="texto" id="ade-voltar">Desfazer o último ajuste</button>
+    </section>
+    <div data-zap-final><Final titulo={["Vamos resolver", "isso juntos?"]} rotulo="Conversar com o Luis" mensagem="Oi, Luis! Vim pelo seu site." /></div>
+  </div>
+
   <div id="ade-pagina" hidden>
     <section class="w cabeca">
-      <p class="para" id="ade-modo"></p>
+      <p class="para">Perfis combinados</p>
       <h2 id="ade-intencao" tabindex="-1"></h2>
-      <div id="ade-ajustes">
-        <ul class="opcoes" aria-label="Ajustar a página">
-          {ajustes.map((a) => <li><button type="button" data-ajuste={a.frase}>{a.nome}</button></li>)}
-        </ul>
-        <form id="ade-refinar">
-          <label class="sr" for="ade-ajuste">O que mudar nesta página?</label>
-          <input id="ade-ajuste" maxlength="200" required autocomplete="off" placeholder="O que mudar?" />
-          <button class="lin">Ajustar</button>
-        </form>
-      </div>
-      <div class="row">
-        <button type="button" class="texto" id="ade-voltar">Desfazer o último ajuste</button>
-        <button type="button" class="texto" id="ade-reiniciar">Começar de novo</button>
-      </div>
     </section>
     <div id="ade-secoes"></div>
     <div id="ade-final"><Final titulo={["Ficou com", "alguma dúvida?"]} rotulo="Chamar no WhatsApp" mensagem="Oi, Luis! Vim pelo seu site." /></div>
-    <section class="w trocar">
-      <details>
-        <summary>Como esta página foi montada</summary>
-        <p id="ade-como"></p>
-        <p>Todos os textos vêm das páginas do site. Cada seção tem um link para a página de origem.</p>
-        {import.meta.env.DEV && <pre id="ade-contrato" tabindex="0" aria-label="Contrato em JSON (aparece só no localhost)" />}
-      </details>
-    </section>
   </div>
+
+  <section id="ade-detalhes" class="w trocar" hidden>
+    <details>
+      <summary>Como esta página foi montada</summary>
+      <p id="ade-como"></p>
+      {import.meta.env.DEV && <pre id="ade-contrato" tabindex="0" aria-label="Contrato em JSON (aparece só no localhost)" />}
+    </details>
+  </section>
 
   {(Object.keys(componentes) as Componente[]).map((c) => <template data-secao={c}><Secao componente={c} /></template>)}
   {catalogo.filter((x) => buscar(x.id)).map((x) => <template data-conteudo={x.id}><Bloco id={x.id} /></template>)}

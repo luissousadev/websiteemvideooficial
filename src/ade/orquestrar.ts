@@ -1,17 +1,17 @@
-// Ponto de ligação com a IA. Sem PUBLIC_ADE_ENDPOINT, a página é montada por regras, no próprio navegador.
+// Ponto de ligação com a IA. Sem PUBLIC_ADE_ENDPOINT, a apresentação é escrita por regras, no próprio navegador.
 // No `npm run dev`, ia-local.mjs liga o endpoint quando há uma chave no .env. No site publicado ainda não há endpoint.
-// O endpoint recebe { frases, locale } e devolve o contrato de contrato.ts, ou { mode: "ask" } se não entendeu o pedido.
-import { validar, type Apresentacao } from "./contrato";
-import { montar, type Pedido } from "./regras";
+// O endpoint recebe { frases, locale } e devolve a apresentação de proposta.ts, ou { mode: "ask" } se não entendeu o pedido.
+import { conferir, propor, type Proposta } from "./proposta";
+import type { Pedido } from "./regras";
 
 const ENDPOINT: string | undefined = import.meta.env.PUBLIC_ADE_ENDPOINT;
-const TEMPO_MAXIMO = 8000;
+const TEMPO_MAXIMO = 15000;
 /** Só caminhos do próprio site: o texto do visitante não vai para outro endereço */
 export const temModelo = Boolean(ENDPOINT?.startsWith("/") && !ENDPOINT.startsWith("//"));
 
 export interface Resultado {
   /** null: o pedido não deu pistas suficientes, e a tela faz uma pergunta */
-  pagina: Apresentacao | null;
+  proposta: Proposta | null;
   /** "reserva": o modelo falhou ou respondeu algo inválido, e as regras assumiram */
   origem: "regras" | "modelo" | "reserva";
 }
@@ -26,13 +26,12 @@ export async function compor(pedido: Pedido): Promise<Resultado> {
         signal: AbortSignal.timeout(TEMPO_MAXIMO),
       });
       const resposta = r.ok ? await r.json() : null;
-      if (resposta?.mode === "ask") return { pagina: null, origem: "modelo" };
-      const pagina = validar(resposta);
-      if (pagina?.mode === "generative") return { pagina, origem: "modelo" };
+      if (resposta?.mode === "ask") return { proposta: null, origem: "modelo" };
+      const proposta = conferir(resposta, pedido.frases);
+      if (proposta) return { proposta, origem: "modelo" };
     } catch {
       // Sem resposta a tempo: segue com as regras
     }
   }
-  const daRegra = montar(pedido);
-  return { pagina: daRegra && validar(daRegra), origem: temModelo ? "reserva" : "regras" };
+  return { proposta: propor(pedido), origem: temModelo ? "reserva" : "regras" };
 }
