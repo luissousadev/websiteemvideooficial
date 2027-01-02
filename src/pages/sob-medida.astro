@@ -25,7 +25,7 @@ const ajustes = ["Quero começar pequeno", "Já tenho um sistema", "Preciso de d
   <Jornadas atual="sob-medida" />
   <section class="w abre pedido">
     <h1>Qual problema você <em>quer resolver?</em></h1>
-    <p>Conte do seu jeito. Eu mostro o que faria, por que vale a pena, o passo a passo e quanto custa em média.</p>
+    <p>Conte do seu jeito. Eu mostro o que faria, por que vale a pena, o passo a passo e quanto custa.</p>
     <form id="ade-form">
       <label class="sr" for="ade-texto">Qual problema você quer resolver?</label>
       <textarea id="ade-texto" rows="3" maxlength="400" required placeholder="Ex.: perco vendas porque não sei o que tenho no estoque"></textarea>
@@ -80,11 +80,10 @@ const ajustes = ["Quero começar pequeno", "Já tenho um sistema", "Preciso de d
             {q === "quando" && <ol class="passos">{etapas.map((e) => <li><b>{e.nome}</b><span>{e.texto}</span></li>)}</ol>}
             {q === "quanto" && (
               <div class="conta">
-                <p>Em média</p>
+                <p id="p-rotulo" />
                 <p class="dis" id="p-valor" />
                 <p id="p-conta" />
-                <p class="obs">É uma estimativa para você se planejar. O valor final sai da nossa conversa.</p>
-                {import.meta.env.DEV && <p class="obs">Só no localhost: as semanas são provisórias, falta o Luis confirmar.</p>}
+                <p class="obs" id="p-aviso" />
               </div>
             )}
           </div>

@@ -66,12 +66,14 @@ export function iniciarSobMedida() {
       }
       secao.classList.toggle("sozinha", ids?.length === 0);
     }
-    const { valor, conta } = estimar(p.estimativa.tamanho);
+    const { rotulo, valor, conta, aviso } = estimar(p.estimativa.tamanho);
     $("p-valor").textContent = valor;
     $("p-conta").textContent = conta;
+    $("p-rotulo").textContent = rotulo;
+    $("p-aviso").textContent = aviso;
 
     // A conversa já chega ao WhatsApp com o problema e a estimativa
-    const link = linkWhatsapp(`Oi, Luis! Vi no seu site como você pode me ajudar com: ${p.intent}. A estimativa média foi de ${valor}. Quero conversar.`);
+    const link = linkWhatsapp(`Oi, Luis! Vi no seu site como você pode me ajudar com: ${p.intent}. ${rotulo}: ${valor}. Quero conversar.`);
     for (const a of todos<HTMLAnchorElement>("[data-zap], [data-zap-final] [data-final]")) a.href = link;
 
     $("p-pergunta").hidden = !p.pergunta;

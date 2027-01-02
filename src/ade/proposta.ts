@@ -28,7 +28,6 @@ export interface Proposta {
   tipo: Tipo;
   comDesign: boolean;
   /** Quem decide é o texto da pessoa, não a IA, para o preço não cair sozinho */
-  pequeno: boolean;
   /** O problema da pessoa, em poucas palavras. Vai também na mensagem do WhatsApp. */
   intent: string;
   titulo: string;
@@ -147,7 +146,6 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
   const nomes = assuntos.map((t) => t.nome);
   const todos = simples(pedido.frases.join(" "));
   const tipo = escolha?.tipo ?? POR_ASSUNTO.find(([nome]) => nomes.includes(nome))?.[1] ?? "sistema";
-  const pequeno = /comecar (com )?(pequeno|menos)|gastar menos|mais barato|pouco dinheiro|orcamento (curto|apertado|pequeno)/.test(todos);
   const comDesign = escolha?.comDesign || /design/.test(todos);
 
   const { servico, contrato, tamanho } = planos[tipo];
@@ -161,10 +159,9 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
     locale: "pt-BR",
     tipo,
     comDesign,
-    pequeno,
     intent: pagina?.intent ?? "o seu projeto",
     titulo: "Veja como posso resolver isso com você",
-    abertura: "Separei o que faço, como trabalho e quanto custa em média, para você decidir com calma se faz sentido conversar.",
+    abertura: "Separei o que faço, como trabalho e quanto custa, para você decidir com calma se faz sentido conversar.",
     respostas: {
       oque: { titulo: s.titulo, texto: s.corpo.split(". ")[0] + "." },
       porque: { titulo: "Um parceiro, não só um sistema", texto: motivos[1].texto },
@@ -174,12 +171,10 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
         : { titulo: "No celular, no computador ou na nuvem", texto: "Faço aplicativos para Android e iOS, sistemas web e plataformas em nuvem. A nossa conversa começa pelo WhatsApp." },
       quando: { titulo: "Uma versão de cada vez", texto: metodo },
       como: comoDe(contrato),
-      quanto: { titulo: "Você escolhe o ritmo", texto: "O preço de cada reunião é sempre o mesmo, e o ritmo define quantas temos por dia. Esta é uma média para você se planejar." },
+      quanto: { titulo: "Você escolhe o ritmo", texto: "O preço depende do tamanho do projeto. O ritmo define quantas reuniões temos por dia e muda só o prazo." },
     },
     provas: { servico, casos, tecnologias: tipo === "time" ? ["tec-01", "tec-02"] : [], contrato },
-    estimativa: {
-      tamanho: pequeno && tamanho !== "continuo" ? "pequeno" : tamanho,
-    },
+    estimativa: { tamanho },
     pergunta: null,
   };
 }
