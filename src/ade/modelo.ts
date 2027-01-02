@@ -54,13 +54,13 @@ ${nomesDosPortes.map((n) => `  - ${n}: ${portes[n].exemplos}.`).join("\n")}
 - titulo: a promessa principal, em até 12 palavras, ligada ao problema.
 - abertura: 2 frases que mostram que você entendeu a situação.
 - respostas: em cada uma, "titulo" com até 9 palavras, que já responde à pergunta e não é um rótulo como "Etapas de entrega", e "texto" com 2 ou 3 frases completas.
-  - oque: o que eu vou criar para ela.
+  - oque: o que eu vou criar para ela na primeira versão, com o essencial. O resto entra como evolução.
   - porque: o que o problema pode custar se continuar, e o que muda quando for resolvido.
   - quem: eu cuido do projeto. O que preciso dela, em linguagem simples.
   - onde: em que lugares e aparelhos do dia a dia dela a solução aparece. Se for uma ligação entre sistemas, ela trabalha dentro dos sistemas que a pessoa já usa.
   - quando: a ordem das entregas, começando pelo visual, que ainda não funciona e serve para ela aprovar. Depois, uma versão de teste com dados fictícios, e então a versão real. No tipo time: primeiro conheço as prioridades, depois pego as tarefas mais urgentes. Sem prazos.
   - como: como é trabalhar comigo. Se o tipo for time: entro no ecossistema dela, com autonomia e sem vínculo longo. Nos outros: cada ciclo entrega algo concreto que ela pode abrir e usar. Em todos os tipos, conte que todo dia há reunião com live code: eu desenvolvo ao vivo, ela acompanha e opina na hora. Para quem não é da área, diga "desenvolvo ao vivo, com você vendo", sem "live code".
-  - quanto: o que faz o valor subir ou descer, e por onde começar com menos. O preço de cada reunião com live code é sempre o mesmo. O total depende só do tamanho do projeto. O ritmo, que é quantas reuniões temos por dia, muda o prazo e não o total. Não escreva quantidades nem fale em horas.
+  - quanto: o que faz o valor subir ou descer, e por onde começar com menos. O preço de cada reunião com live code é sempre o mesmo. O valor mostrado ao lado é o da primeira versão, com o essencial funcionando. Depois dela, o sistema evolui por etapas: deixe isso claro. O total depende só do tamanho do projeto. O ritmo, que é quantas reuniões temos por dia, muda o prazo e não o total. Não escreva quantidades nem fale em horas.
 - pergunta: 1 pergunta de qualificação que mude a solução ou o valor, com 3 respostas curtas na voz da pessoa. Não repita nem reformule uma pergunta que apareça nos ajustes.
 Os ajustes valem na ordem, e o último tem prioridade. Use o que eles contam.
 

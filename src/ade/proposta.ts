@@ -183,7 +183,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
         : { titulo: "No celular, no computador ou na nuvem", texto: "Faço aplicativos para Android e iOS, sistemas web e plataformas em nuvem. A nossa conversa começa pelo WhatsApp." },
       quando: { titulo: "Uma versão de cada vez", texto: metodo },
       como: comoDe(contrato),
-      quanto: { titulo: "Você escolhe o ritmo", texto: "O preço depende do tamanho do projeto. O ritmo define quantas reuniões temos por dia e muda só o prazo." },
+      quanto: { titulo: "Você escolhe o ritmo", texto: "Meu foco é colocar a primeira versão no ar e evoluir depois. O preço depende do tamanho do projeto, e o ritmo muda só o prazo." },
     },
     provas: { servico, casos, tecnologias: tipo === "time" ? ["tec-01", "tec-02"] : [], contrato },
     pergunta: null,

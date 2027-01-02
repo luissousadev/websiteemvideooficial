@@ -1,7 +1,7 @@
 // Conta da apresentação: horas de trabalho vezes o valor da hora. O ritmo muda só o prazo.
 import { reais, ritmos, valorHora } from "../content/site";
 
-/** Horas e exemplos ditos pelo Luis, do menor para o maior. Tipos de projeto fora daqui mostram só o valor da hora. */
+/** Horas do MVP e exemplos ditos pelo Luis, do menor para o maior. O que vem depois é evolução, cobrada por hora. Tipos de projeto fora daqui mostram só o valor da hora. */
 export const portes = {
   basico: { horas: [2, 3], exemplos: "landing page, site institucional, CRM simples" },
   simples: {
@@ -37,9 +37,9 @@ export function estimar(porte: Porte | null): Estimativa {
   const [de, ate] = portes[porte].horas;
   const prazos = ritmos.map((r) => `${faixa(Math.ceil(de / r.reunioes), Math.ceil(ate / r.reunioes))} no ${r.nome.replace("Entrega ", "")}`);
   return {
-    rotulo: "Em média",
+    rotulo: "Primeira versão (MVP), em média",
     valor: `${reais(de * valorHora)} a ${reais(ate * valorHora)}`,
     conta: `São ${faixa(de, ate)} horas de trabalho, a ${reais(valorHora)} cada. Em dias úteis: ${prazos.join(", ").replace(/, ([^,]*)$/, " e $1")}.`,
-    aviso: "É uma estimativa para você se planejar. O valor final sai da nossa conversa.",
+    aviso: `É uma estimativa para você se planejar. Depois do MVP, o projeto evolui por etapas, sempre a ${reais(valorHora)} por hora.`,
   };
 }
