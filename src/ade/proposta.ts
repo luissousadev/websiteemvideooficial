@@ -140,7 +140,7 @@ interface Escolha {
 }
 /** Só estes tipos têm horas informadas pelo Luis */
 const COM_PORTE: Tipo[] = ["site", "sistema", "plataforma", "automacao"];
-/** Sem a IA para escolher o porte */
+/** O porte mais comum de cada tipo. Vale como mínimo, para o mesmo pedido não mudar de faixa. */
 const porteComum = (tipo: Tipo, t: string): Porte => (tipo === "plataforma" ? "grande" : tipo === "site" || /crm simples|landing|institucional/.test(t) ? "basico" : "simples");
 /** O menor porte que o texto da pessoa permite, para a IA não baixar o preço de um projeto grande */
 const porteDoTexto = (t: string): Porte => {
@@ -170,7 +170,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
     locale: "pt-BR",
     tipo,
     comDesign,
-    porte: COM_PORTE.includes(tipo) ? maior(porteDoTexto(todos), escolha?.porte ?? porteComum(tipo, todos)) : null,
+    porte: COM_PORTE.includes(tipo) ? maior(maior(porteDoTexto(todos), porteComum(tipo, todos)), escolha?.porte ?? "basico") : null,
     intent: pagina?.intent ?? "o seu projeto",
     titulo: "Veja como posso resolver isso com você",
     abertura: "Separei o que faço, como trabalho e quanto custa, para você decidir com calma se faz sentido conversar.",
@@ -183,7 +183,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
         : { titulo: "No celular, no computador ou na nuvem", texto: "Faço aplicativos para Android e iOS, sistemas web e plataformas em nuvem. A nossa conversa começa pelo WhatsApp." },
       quando: { titulo: "Uma versão de cada vez", texto: metodo },
       como: comoDe(contrato),
-      quanto: { titulo: "Você escolhe o ritmo", texto: "Meu foco é colocar a primeira versão no ar e evoluir depois. O preço depende do tamanho do projeto, e o ritmo muda só o prazo." },
+      quanto: { titulo: "Você escolhe o ritmo", texto: `${COM_PORTE.includes(tipo) ? "Meu foco é colocar a primeira versão no ar e evoluir depois. " : ""}O preço depende do tamanho do projeto, e o ritmo muda só o prazo.` },
     },
     provas: { servico, casos, tecnologias: tipo === "time" ? ["tec-01", "tec-02"] : [], contrato },
     pergunta: null,
