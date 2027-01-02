@@ -1,6 +1,7 @@
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 import { defineConfig } from "astro/config";
-import iaLocal from "./ia-local.mjs";
+import ia from "./ia.mjs";
 
 // Endereço usado no Google, no sitemap e na prévia de links.
 // Na Vercel ele vem sozinho (VERCEL_PROJECT_PRODUCTION_URL) e acompanha o domínio principal do projeto.
@@ -8,4 +9,4 @@ import iaLocal from "./ia-local.mjs";
 const daVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = process.env.SITE_URL || (daVercel ? `https://${daVercel}` : "http://localhost:4321");
 
-export default defineConfig({ site, integrations: [sitemap(), iaLocal()] });
+export default defineConfig({ site, integrations: [sitemap(), ia()], adapter: vercel({ maxDuration: 20 }) });

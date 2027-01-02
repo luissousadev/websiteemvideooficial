@@ -1,5 +1,5 @@
 // Ponto de ligação com a IA. Sem PUBLIC_ADE_ENDPOINT, a apresentação é escrita por regras, no próprio navegador.
-// No `npm run dev`, ia-local.mjs liga o endpoint quando há uma chave no .env. No site publicado ainda não há endpoint.
+// ia.mjs liga o endpoint quando há GROQ_API_KEY, no computador e na Vercel. A rota fica em src/pages/api/ade.ts.
 // O endpoint recebe { frases, locale } e devolve a apresentação de proposta.ts, ou { mode: "ask" } se não entendeu o pedido.
 import { conferir, propor, type Proposta } from "./proposta";
 import type { Pedido } from "./regras";

@@ -40,11 +40,14 @@ O site tem três formas de ver o mesmo conteúdo: o site completo, as jornadas p
 | Códigos, públicos e data de revisão do conteúdo | `src/ade/catalogo.ts` |
 | Ligação com um modelo de IA | `src/ade/orquestrar.ts` |
 
-No site publicado, a página sob medida é montada por regras, sem modelo de IA.
+Sem uma chave de IA, a página sob medida é montada por regras, no navegador.
 
-Para testar com IA no computador, crie uma chave em [console.groq.com/keys](https://console.groq.com/keys), copie `.env.example` para `.env`, preencha `GROQ_API_KEY` e rode `npm run dev`. A chave fica só no seu computador. Se a IA falhar, demorar ou passar do limite, as regras assumem, e o motivo aparece no terminal. O pedido à IA fica em `src/ade/modelo.ts`, e a rota local, em `ia-local.mjs`.
+Para usar a IA, crie uma chave em [console.groq.com/keys](https://console.groq.com/keys):
 
-Para usar a IA no site publicado, é preciso criar a mesma rota no servidor e informar o caminho em `PUBLIC_ADE_ENDPOINT`.
+- **No computador:** copie `.env.example` para `.env`, preencha `GROQ_API_KEY` e rode `npm run dev`.
+- **No site publicado:** crie a variável `GROQ_API_KEY` no projeto da Vercel e publique de novo. Para desligar a IA, apague a variável e publique de novo.
+
+A chave nunca vai para o navegador nem para o GitHub. Se a IA falhar, demorar ou passar do limite, as regras assumem, e o motivo aparece no terminal ou nos registros da Vercel. A rota fica em `src/pages/api/ade.ts`, e o pedido à IA, em `src/ade/modelo.ts`.
 
 ### Rascunhos
 
