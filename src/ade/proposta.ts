@@ -27,6 +27,7 @@ export interface Proposta {
   /** Escolhidos pela IA ou pelas regras. Deles saem as provas e a estimativa. */
   tipo: Tipo;
   comDesign: boolean;
+  /** Quem decide é o texto da pessoa, não a IA, para o preço não cair sozinho */
   pequeno: boolean;
   /** O problema da pessoa, em poucas palavras. Vai também na mensagem do WhatsApp. */
   intent: string;
@@ -60,7 +61,7 @@ export const tipos = Object.keys(planos) as Tipo[];
 
 const objeto = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 const PROIBIDO =
-  /[<>{}]|https?:|www\.|R\$|%|\breais\b|garant(?:ia|id|o\b|imos)|desconto|promocao|gratis|gratuit|sem custo|ultimas vagas|\b(?:uma?|duas?|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|doze|poucos|poucas)\s+(?:horas?|dias?|semanas?|mes|meses|anos?)\b/i;
+  /[<>{}]|https?:|www\.|R\$|%|\breais\b|garant(?:ia|id|o\b|imos)|desconto|promocao|gratis|gratuit|sem custo|ultimas vagas|\b(?:uma?|duas?|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|doze|poucos|poucas)\s+(?:horas?|dias?|semanas?|mes|meses|anos?)\b|\b(?:primeir|segund|terceir|proxim)[oa]s? (?:horas?|dias?|semanas?|mes|meses)\b/i;
 /** Resultado ou cliente anterior: isso só aparece nos projetos e nas avaliações do site */
 const FEITO_ANTES = /\bja (?:ajud|entreg|reduz|resolv|atend|fiz|cri|melhor|trabalh|implement|desenvolv)|\b(?:ajudei|reduzi|atendi)\b|\b(?:outr[oa]s|divers[oa]s|varias|varios|muit[oa]s) (?:unidades|empresas|clientes|clinicas|equipes|times|lojas|negocios|projetos)|meus clientes/;
 const NUMEROS_DO_SITE = new Set([...inicio.fatos.map((f) => f.valor.replace(/\D/g, "")), "1.0"]);
@@ -84,7 +85,7 @@ const comoDe = (contrato: string): Resposta => {
 /** Junta a resposta da IA com a reserva, campo a campo. Devolve null se pouco se aproveitar. */
 export function conferir(x: unknown, frases: string[]): Proposta | null {
   if (!objeto(x) || !objeto(x.respostas) || !tipos.includes(x.tipo as Tipo)) return null;
-  const p = propor({ frases }, { tipo: x.tipo as Tipo, comDesign: x.comDesign === true, pequeno: x.pequeno === true })!;
+  const p = propor({ frases }, { tipo: x.tipo as Tipo, comDesign: x.comDesign === true })!;
   let trocados = 0;
   const texto = (v: unknown, max: number, reserva: string) => {
     if (textoSeguro(v, max, frases)) return v.trim();
@@ -98,7 +99,7 @@ export function conferir(x: unknown, frases: string[]): Proposta | null {
   for (const q of perguntas) {
     const r = x.respostas[q];
     // Título e texto andam juntos: se um não serve, os dois vêm da reserva
-    if (objeto(r) && textoSeguro(r.titulo, 120, frases) && textoSeguro(r.texto, 620, frases)) p.respostas[q] = { titulo: r.titulo.trim(), texto: r.texto.trim() };
+    if (objeto(r) && textoSeguro(r.titulo, 120, frases) && textoSeguro(r.texto, 620, frases) && !(q === "quanto" && /\bhoras?\b/i.test(r.texto))) p.respostas[q] = { titulo: r.titulo.trim(), texto: r.texto.trim() };
     else trocados++;
   }
   if (trocados > 3) return null;
@@ -137,7 +138,6 @@ const SO_DESIGN: Tipo[] = ["design", "marca", "marketing"];
 interface Escolha {
   tipo: Tipo;
   comDesign: boolean;
-  pequeno: boolean;
 }
 /** Escreve a apresentação com textos do site. Sem entender o pedido, devolve null. */
 export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
@@ -147,7 +147,7 @@ export function propor(pedido: Pedido, escolha?: Escolha): Proposta | null {
   const nomes = assuntos.map((t) => t.nome);
   const todos = simples(pedido.frases.join(" "));
   const tipo = escolha?.tipo ?? POR_ASSUNTO.find(([nome]) => nomes.includes(nome))?.[1] ?? "sistema";
-  const pequeno = escolha?.pequeno || /comecar (com )?(pequeno|menos)|gastar menos|mais barato|pouco dinheiro/.test(todos);
+  const pequeno = /comecar (com )?(pequeno|menos)|gastar menos|mais barato|pouco dinheiro|orcamento (curto|apertado|pequeno)/.test(todos);
   const comDesign = escolha?.comDesign || /design/.test(todos);
 
   const { servico, contrato, tamanho, frentes } = planos[tipo];

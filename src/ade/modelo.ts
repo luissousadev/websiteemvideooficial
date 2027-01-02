@@ -29,6 +29,7 @@ Como escrever:
 - Fale de cenas do dia a dia dessa pessoa, com as palavras dela. Nada que serviria para qualquer empresa.
 - Não repita a mesma ideia em respostas diferentes.
 - Se a pessoa não é da área técnica, não use: API, MVP, Alpha, backlog, escopo, protótipo funcional, servidor, back-end. Diga "conectar os sistemas", "primeira versão", "versão de teste".
+- Não aumente o que a pessoa contou. Se ela disse "confusão", não diga que há horários duplicados, clientes perdidos ou reclamações: diga que isso pode acontecer. Não cite programas ou ferramentas que ela não citou.
 - O que você não sabe entra como possibilidade: "pode", "talvez". Recursos: "podemos incluir lembretes". Ganhos são a intenção, nunca resultado certo: "para a recepção respirar".
 
 Proibido:
@@ -45,18 +46,18 @@ Campos:
   - site: site, landing page ou loja virtual.
   - time: a equipe de tecnologia dela precisa de mais gente para desenvolver. Aqui eu entro no time e desenvolvo junto. Não transforme em consultoria.
   - consultoria: ela pede orientação, mentoria ou auditoria. sociedade: ela procura sócio. design, marca, marketing.
-- comDesign: true só se ela pedir telas novas ou design. pequeno: true só se ela quiser começar pequeno ou gastar menos.
+- comDesign: true só se ela pedir telas novas ou design.
 - intent: o problema dela em até 10 palavras, sem ponto final. Exemplo: "Agenda da clínica sem confusão".
 - titulo: a promessa principal, em até 12 palavras, ligada ao problema.
 - abertura: 2 frases que mostram que você entendeu a situação.
-- respostas: em cada uma, "titulo" com até 9 palavras, que já responde à pergunta e não é um rótulo, e "texto" com 2 ou 3 frases completas.
+- respostas: em cada uma, "titulo" com até 9 palavras, que já responde à pergunta e não é um rótulo como "Etapas de entrega", e "texto" com 2 ou 3 frases completas.
   - oque: o que eu vou criar para ela.
   - porque: o que o problema pode custar se continuar, e o que muda quando for resolvido.
   - quem: eu cuido do projeto. O que preciso dela, em linguagem simples.
-  - onde: em que lugares e aparelhos do dia a dia dela a solução aparece.
-  - quando: a ordem das entregas, começando pelo visual para ela aprovar. Sem prazos.
+  - onde: em que lugares e aparelhos do dia a dia dela a solução aparece. Se for uma ligação entre sistemas, ela trabalha dentro dos sistemas que a pessoa já usa.
+  - quando: a ordem das entregas, começando pelo visual, que ainda não funciona e serve para ela aprovar. Depois, uma versão de teste com dados fictícios, e então a versão real. No tipo time: primeiro conheço as prioridades, depois pego as tarefas mais urgentes. Sem prazos.
   - como: como é trabalhar comigo. Se o tipo for time: entro no ecossistema dela, com autonomia e sem vínculo longo. Nos outros: cada ciclo entrega algo concreto que ela pode abrir e usar.
-  - quanto: o que faz o valor subir ou descer, e por onde começar com menos.
+  - quanto: o que faz o valor subir ou descer, e por onde começar com menos. Cobro por semana, nunca por hora.
 - pergunta: 1 pergunta de qualificação que mude a solução ou o valor, com 3 respostas curtas na voz da pessoa. Não repita nem reformule uma pergunta que apareça nos ajustes.
 Os ajustes valem na ordem, e o último tem prioridade. Use o que eles contam.
 
@@ -78,7 +79,6 @@ const esquema = campos({
   entendeu: { type: "boolean" },
   tipo: { type: "string", enum: tipos },
   comDesign: { type: "boolean" },
-  pequeno: { type: "boolean" },
   intent: texto,
   titulo: texto,
   abertura: texto,
