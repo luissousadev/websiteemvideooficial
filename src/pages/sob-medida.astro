@@ -8,7 +8,7 @@ import Final from "../components/ade/Final.astro";
 import Jornadas from "../components/ade/Jornadas.astro";
 import Secao from "../components/ade/Secao.astro";
 import Icone from "../components/Icone.astro";
-import { etapas, linkWhatsapp } from "../content/site";
+import { etapas, linkWhatsapp, semana } from "../content/site";
 import Base from "../layouts/Base.astro";
 import "../styles/ade.css";
 
@@ -88,6 +88,7 @@ const ajustes = ["Quero começar pequeno", "Já tenho um sistema", "Preciso de d
               </div>
             )}
           </div>
+          {q === "quanto" && <p class="inclui">{semana.reuniao} {semana.hora}</p>}
           {q === "quanto" && <div class="cartoes ritmos-da-proposta">{doGrupo("rit").map((id) => <Bloco id={id} />)}</div>}
         </section>
       ))

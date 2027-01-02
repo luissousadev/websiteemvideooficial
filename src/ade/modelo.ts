@@ -56,8 +56,8 @@ Campos:
   - quem: eu cuido do projeto. O que preciso dela, em linguagem simples.
   - onde: em que lugares e aparelhos do dia a dia dela a solução aparece. Se for uma ligação entre sistemas, ela trabalha dentro dos sistemas que a pessoa já usa.
   - quando: a ordem das entregas, começando pelo visual, que ainda não funciona e serve para ela aprovar. Depois, uma versão de teste com dados fictícios, e então a versão real. No tipo time: primeiro conheço as prioridades, depois pego as tarefas mais urgentes. Sem prazos.
-  - como: como é trabalhar comigo. Se o tipo for time: entro no ecossistema dela, com autonomia e sem vínculo longo. Nos outros: cada ciclo entrega algo concreto que ela pode abrir e usar.
-  - quanto: o que faz o valor subir ou descer, e por onde começar com menos. Cobro por semana, nunca por hora.
+  - como: como é trabalhar comigo. Se o tipo for time: entro no ecossistema dela, com autonomia e sem vínculo longo. Nos outros: cada ciclo entrega algo concreto que ela pode abrir e usar. Em todos os tipos, conte que toda semana há uma reunião com live code: eu desenvolvo ao vivo, ela acompanha e opina na hora. Para quem não é da área, diga "desenvolvo ao vivo, com você vendo", sem "live code".
+  - quanto: o que faz o valor subir ou descer, e por onde começar com menos. O preço é por semana, e cada semana já inclui a nossa reunião com live code. Não fale em horas.
 - pergunta: 1 pergunta de qualificação que mude a solução ou o valor, com 3 respostas curtas na voz da pessoa. Não repita nem reformule uma pergunta que apareça nos ajustes.
 Os ajustes valem na ordem, e o último tem prioridade. Use o que eles contam.
 

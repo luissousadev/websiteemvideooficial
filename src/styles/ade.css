@@ -614,6 +614,11 @@ button.texto:hover {
   margin-top: 14px;
   font-size: 15px;
 }
+.inclui {
+  grid-column: 1 / -1;
+  max-width: 46em;
+  color: #d3dadd;
+}
 .ritmos-da-proposta {
   grid-column: 1 / -1;
 }

@@ -215,6 +215,11 @@ export const ritmos = [
   },
 ];
 export const reais = (valor: number) => `R$ ${valor.toLocaleString("pt-BR")}`;
+/** O que entra no preço de cada semana */
+export const semana = {
+  reuniao: "Toda semana inclui uma reunião de 1 hora com live code: eu desenvolvo ao vivo, e você acompanha.",
+  hora: `A hora é a partir de ${reais(300)}. Por isso, a semana de design começa em ${reais(ritmos[0].precos.Design)}.`,
+};
 export const contratacoes = [
   {
     nome: "Terceirização",

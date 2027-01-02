@@ -1,6 +1,6 @@
 // A apresentação em 5W2H: o formato, a validação e a versão escrita por regras, que serve de reserva.
 // A IA escreve os textos, mas números, prazos, preços e nomes de empresas só entram se vierem do site ou da própria pessoa.
-import { contratacoes, inicio, metodo, motivos, sobre } from "../content/site";
+import { contratacoes, inicio, metodo, motivos, semana, sobre } from "../content/site";
 import { buscar } from "./catalogo";
 import type { Frente, Tamanho } from "./orcamento";
 import { ler, montar, simples, type Pedido } from "./regras";
@@ -79,7 +79,7 @@ export function textoSeguro(x: unknown, max: number, frases: string[]): x is str
 const contratoDe = (c: string) => contratacoes[Number(c.slice(-1)) - 1];
 const comoDe = (contrato: string): Resposta => {
   const c = contratoDe(contrato);
-  return { titulo: c.nome, texto: `${c.texto} ${c.itens.slice(0, 3).join(". ")}.` };
+  return { titulo: c.nome, texto: `${c.texto} ${c.itens.slice(0, 2).join(". ")}. ${semana.reuniao}` };
 };
 
 /** Junta a resposta da IA com a reserva, campo a campo. Devolve null se pouco se aproveitar. */
